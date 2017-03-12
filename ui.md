@@ -1,4 +1,4 @@
-The `ui` folder sits alongside the `app.yml` file in [your application folder](https://github.com/spencerlearning/levure/wiki/Your-Application-Folder). The `ui` folder is where you store the LiveCode binary stacks for your user interface along with their behavior scripts.
+The `ui` folder sits alongside the `app.yml` file in [your application folder](Your-Application-Folder). The `ui` folder is where you store the LiveCode binary stacks for your user interface along with their behavior scripts.
 
 ## Contents
 * [What is a UI component?](#what-is-a-ui-component)

@@ -4,7 +4,7 @@ The primary goals of Levure are the following:
 
 ### A solid foundation for your cross-platform application
 
-The framework provides a solid foundation to build your application upon. It provides the underlying infrastructure you need to create professional-grade applications on Mac, Windows, iOS, and Android platforms. It allows you to focus on making your application unique and valuable instead of spending time working on features common to many applications. Using the framework saves you time and makes you more productive. 
+The framework provides a solid foundation to build your application upon. It provides the underlying infrastructure you need to create professional-grade applications on Mac, Windows, iOS, and Android platforms. It allows you to focus on making your application unique and valuable instead of spending time working on features common to many applications. Using the framework saves you time and makes you more productive.
 
 ### Lightweight and extensible
 
@@ -22,7 +22,7 @@ The Levure framework enables you to easily use Github to develop your applicatio
 
 * Version control with Git
 * Collaboration
-* Wiki documentation 
+* Wiki documentation
 
 ### Works with Sublime Text
 
@@ -34,4 +34,4 @@ Because Levure uses text based script-only stack files, text editors such as Sub
 
 You can learn more about using Sublime Text with Levure here:
 
-* [Using Sublime Text with Levure](https://github.com/spencerlearning/levure/wiki/Using-Sublime-Text-with-Levure)
+* [Using Sublime Text with Levure](Using-Sublime-Text-with-Levure)

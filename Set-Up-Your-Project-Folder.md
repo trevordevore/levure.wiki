@@ -50,4 +50,4 @@ Here is a quick way to set up a new Levure-based project. You will need to have 
 
 [NOTE: Need to make sure the packager and utils paths work for this application folder position.]
 
-Next: [Your Application Folder](https://github.com/spencerlearning/levure/wiki/Your-Application-Folder)
+Next: [Your Application Folder](Your-Application-Folder)

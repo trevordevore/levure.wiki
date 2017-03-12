@@ -42,10 +42,10 @@ If you don't already have Git installed on your computer, follow these steps:
 
 One of the features of Levure is it enables you to use a general purpose text editor such as Sublime Text to create, edit, and manage your LiveCode scripts. You can learn more about using Sublime Text with Levure here:
 
-* [Using Sublime Text with Levure](https://github.com/spencerlearning/levure/wiki/Using-Sublime-Text-with-Levure)
+* [Using Sublime Text with Levure](Using-Sublime-Text-with-Levure)
 
 ## Set up your first Levure project
 
 To get started with your first Levure project, follow these instructions:
 
-* [Set up your project folder](https://github.com/spencerlearning/levure/wiki/Set-Up-Your-Project-Folder)
+* [Set up your project folder](Set-Up-Your-Project-Folder)

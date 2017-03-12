@@ -1,4 +1,4 @@
-The `app.yml` file is a YAML file that describes the configuration settings for your application. This file sits alongside the `standalone.livecode` and `app.livecodescript` stack files in [your application folder](https://github.com/spencerlearning/levure/wiki/Your-Application-Folder).
+The `app.yml` file is a YAML file that describes the configuration settings for your application. This file sits alongside the `standalone.livecode` and `app.livecodescript` stack files in [your application folder](Your-Application-Folder).
 
 The framework uses the configuration settings in `app.yml` when loading your application into the LiveCode IDE as well as when packaging your application for distribution. In the `app.yml` file you can load UI stacks, libraries, helpers, backscripts, and frontscripts from any location on your computer, even the LiveCode User Extensions folder. When your application is packaged all of the necessary resources are brought together to build the final application.
 
