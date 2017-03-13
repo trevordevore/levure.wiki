@@ -10,19 +10,19 @@ The framework provides a solid foundation to build your application upon. It pro
 
 The framework has a minimal amount of code for loading, managing, and packaging your application. Common functionality is added flexibly via libraries and helpers.
 
-### Works with Github and other version control systems
+### Works with Git and Github
 
-The framework is designed for use with version control systems such as Git and Github. Wherever possible scripts and configuration are text based files. LiveCode script-only stack files are used for scripts and YAML (.yml) files are used for configuration.
+Git is not required to use the Levure framework. However, the framework is designed to work well with version control systems such as Git and Github. Wherever possible scripts and configuration are text based files. LiveCode script-only stack files are used for scripts and YAML (.yml) files are used for configuration.
 
 The only place that traditional LiveCode binary stack files (which are unreadable by version control) need to be used is for the visual user interface. Once the UI is designed in a binary stack using the LiveCode development environment, the scripts for the stack and its objects are attached as behaviors.
 
-Behaviors are stored as script-only stack files in a behaviors folder alongside the binary stack. References to the behavior stacks are assigned to the stackFiles property of the binary stack. This makes the script-only stack files automatically available for use as behaviors when the binary stack is opened.
+The advantages of using Git to manage your development are:
 
-The Levure framework enables you to easily use Github to develop your application, and to take advantage of the features that Github provides:
+1. It makes it easy to keep the Levure framework updated to the latest version.
 
-* Version control with Git
-* Collaboration
-* Wiki documentation
+2. It allows you to enjoy the proven benefits of version control to manage your application development.
+
+3. It allows you to use Github and take advantage of industry standard version control, collaboration, and documentation features.
 
 ### Works with Sublime Text
 
