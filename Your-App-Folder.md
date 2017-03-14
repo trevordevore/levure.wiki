@@ -1,6 +1,6 @@
 Your `app` folder is where most of your work takes place when developing a Levure framework application. This folder is where your application-specific stacks, scripts, and resources are stored.
 
-When you set up your project, the [Levure Setup Assistant](Set-Up-Your-Project-Folder) creates an `app` folder with an application skeleton to get you started.
+When you set up your project, the [Levure project creator](Set-Up-Your-Project-Folder) creates an `app` folder with an application skeleton to get you started.
 
 Your `app` folder structure will look similar to this:
 
