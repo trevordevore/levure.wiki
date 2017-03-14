@@ -1,10 +1,12 @@
-To get started with Levure, you will need copies of the LiveCode development environment and the Levure framework. It is also highly recommended that you have Git installed on your computer. Optionally, you can also set up Sublime Text as your programming text editor. Now you are ready to set up your first Levure project.
+To get started with Levure, you will need copies of the LiveCode development environment and the Levure framework.
+
+Optionally, if you want to use Git to manage your application development then you will need to have Git installed on your computer. Also optionally, you can set up Sublime Text as your programming text editor.
 
 ## Contents
 
 * [Get LiveCode](#get-livecode)
 * [Get Levure](#get-levure)
-* [Install Git](#install-git)
+* [Install Git (optional)](#install-git-optional)
 * [Set up Sublime Text (optional)](#set-up-sublime-text-optional)
 * [Set up your first Levure project](#set-up-your-first-levure-project)
 
@@ -16,27 +18,9 @@ You can get LiveCode at [livecode.com](http://www.livecode.com). Levure works wi
 
 You can get the Levure Framework at [https://github.com/trevordevore/levure](https://github.com/trevordevore/levure).
 
-## Install Git
+## Install Git (optional)
 
-Although Git is not required to use Levure, it is highly recommended because it makes it easy to keep the framework updated to the latest version.
-
-If you don't already have Git installed on your computer, follow these steps:
-
-1. [Download and install the latest version of Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
-
-2. On your computer, open the **Terminal** application.
-
-3. Tell Git your *name*. Type everything after the `$` here:
-
-   ```
-   $ git config --global user.name "YOUR NAME"
-   ```
-
-4. Tell Git your *email address*:
-
-   ```
-   git config --global user.email "YOUR EMAIL ADDRESS"
-   ```
+Git is not required to use Levure, however Levure work wells with Git and Github. If you don't already have Git installed on your computer, follow these [installation instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
 ## Set up Sublime Text (optional)
 
