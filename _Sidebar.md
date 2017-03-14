@@ -16,6 +16,6 @@ LEVURE USER GUIDE
 * [Levure Folder](Levure-Folder)
   - [framework](framework)
   - [packager](packager)
-* [Build Folder](Build-Folder)
+* [Builds Folder](Builds-Folder)
 
 LEVURE API
