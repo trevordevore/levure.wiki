@@ -1,11 +1,12 @@
 The `levure/packager` folder contains the `packager.livecodescript` stack. This script uses your application's `app.yml` configuration file to bring together all the necessary resources to package and build the final application ready for distribution.
 
 * :open_file_folder: your_project_folder
+  - :open_file_folder: app
+      - app.yml
+  - :open_file_folder: builds
   - :open_file_folder: levure
     - :open_file_folder: packager
       - packager.livecodescript
-  - :open_file_folder: your_application_folder
-      - app.yml
 
 ## Packaging an Application
 
