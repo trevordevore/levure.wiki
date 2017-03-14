@@ -1,4 +1,4 @@
-The `frontscripts` and `backscripts` folders sit alongside the `app.yml` file in [your application folder](Your-Application-Folder). They hold script-only stack files that will be opened on application startup.
+The `frontscripts` and `backscripts` folders sit alongside the `app.yml` file in [your app folder](Your-App-Folder). They hold script-only stack files that will be opened on application startup.
 
 * Scripts in `frontscripts` are loaded using `insert script of <stack> into front`.
 * Scripts in `backscripts` are loaded using `insert script of <stack> into back`.
