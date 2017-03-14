@@ -23,7 +23,7 @@ The setup assistant will create three folders in your project folder: `app`, `bu
 
 ### Your app folder
 
-Your `app` folder is where you develop your application. The setup assistant provides you with a application skeleton to use as a starting point.
+Your `app` folder is where you develop your application. The setup assistant provides you with an application skeleton to use as a starting point.
 
 To try it out, in a new instance of LiveCode open the `standalone.livecode` stack in the `app` folder and click the button in the stack to load the sample window.
 
