@@ -10,7 +10,7 @@ You can set up a new project using the Levure Setup Assistant, with or without G
 
    The Levure Setup Assistant will download and open in LiveCode on your computer.
 
-3. In the setup assistant, if are managing your project with Git then check the _Use Git_ checkbox. If you are not using Git then leave the _Use Git_ box unchecked.
+3. In the setup assistant, if you are managing your project with Git then check the _Use Git_ checkbox. If you are not using Git then leave the _Use Git_ box unchecked.
 
 4. Click the _Create Levure Application_ button and select the folder you created in step 1.
 
