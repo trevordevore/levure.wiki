@@ -35,7 +35,7 @@ To install via Package Control, do the following:
 
 This screencast by Trevor DeVore shows you some settings you can change in your Sublime Text user preferences to improve your experience while editing and managing your LiveCode script files in a version control system such as Git.
 
-[Configuring Sublime Text User Settings when Working with LiveCode](https://www.youtube.com/watch?v=RkhrHdah0zY)
+* [Configuring Sublime Text User Settings when Working with LiveCode](https://www.youtube.com/watch?v=RkhrHdah0zY)
 
 ## Install LiveCode Linter
 
@@ -43,7 +43,7 @@ The linter plugin for SublimeLinter provides an interface for checking syntax fo
 
 You can get the LiveCode linter and installation instruction here:
 
-[LiveCode linter for Sublime Text](https://github.com/trevordevore/sublimelinter-contrib-livecodelint)
+* [LiveCode linter for Sublime Text](https://github.com/trevordevore/sublimelinter-contrib-livecodelint)
 
 ## Notifying LiveCode of script only stack updates
 
@@ -79,4 +79,4 @@ To send requests to a specified server and port whenever LiveCode files are save
 
 This screencast by Trevor DeVore shows you how to configure a Sublime Text project to send a notification to a Levure application running in the LiveCode IDE every time you save a .livecodescript file.
 
-[Connecting a Sublime Text project to a Levure application running in the LiveCode IDE](https://www.youtube.com/watch?v=gkVo35Tb3ck)
+* [Connecting a Sublime Text project to a Levure application running in the LiveCode IDE](https://www.youtube.com/watch?v=gkVo35Tb3ck)
