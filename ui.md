@@ -17,14 +17,15 @@ The binary stack in a UI component typically contains few or no scripts. Instead
 
 Let's set up a hypothetical UI component named `application_ui` which provides the user interface for an application. In the ui folder it might look something like this:
 
-* :open_file_folder: ui
-  - :open_file_folder: application_ui
-    - application_ui_binary_stack.livecode
-    - :open_file_folder: behaviors
-      - application_ui_stack_behavior.livecodescript
-      - application_ui_card_behavior.livecodescript
-      - application_ui_group_behavior.livecodescript
-      - application_ui_button_behavior.livecodescript
+* :open_file_folder: app
+  * :open_file_folder: ui
+    - :open_file_folder: application_ui
+      - application_ui_binary_stack.livecode
+      - :open_file_folder: behaviors
+        - application_ui_stack_behavior.livecodescript
+        - application_ui_card_behavior.livecodescript
+        - application_ui_group_behavior.livecodescript
+        - application_ui_button_behavior.livecodescript
 
 We see that the UI component is a folder named `application_ui`. In that folder is a binary stack named `application_ui_binary_stack.livecode` which contains the UI for the application without any scripts. Alongside the binary stack is a `behaviors` folder which contains all the scripts.
 
