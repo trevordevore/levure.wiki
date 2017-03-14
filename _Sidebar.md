@@ -3,6 +3,7 @@ LEVURE USER GUIDE
 * [Get Started](Get-Started)
   - [Using Sublime Text](Using-Sublime-Text-with-Levure)
 * [Set Up Your Project Folder](Set-Up-Your-Project-Folder)
+  - [Updating Levure](Updating-Levure)
 * [Your Application Folder](Your-Application-Folder)
   - [standalone.livecode](standalone.livecode)
   - [app.yml](app.yml)
