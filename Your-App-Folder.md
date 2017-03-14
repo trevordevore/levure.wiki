@@ -1,0 +1,20 @@
+Your `app` folder is where most of your work takes place when developing a Levure framework application. This folder is where your application-specific stacks, scripts, and resources are stored.
+
+When you set up your project, the [Levure Setup Assistant](Set-Up-Your-Project-Folder) creates an `app` folder with an application skeleton to get you started.
+
+Your `app` folder structure will look similar to this:
+
+* :open_file_folder: your_project_folder
+  - :open_file_folder: app
+    - [app.yml](app.yml)
+    - [app.livecodescript](app.livecodescript)
+    - [standalone.livecode](standalone.livecode)
+    - :file_folder: [backscripts](frontscripts-and-backscripts)
+    - :file_folder: [behaviors](behaviors)
+    - :file_folder: [extensions](extensions)
+    - :file_folder: [frontscripts](frontscripts-and-backscripts)
+    - :file_folder: [helpers](helpers)
+    - :file_folder: [libraries](libraries)
+    - :file_folder: [ui](ui)
+  - :file_folder: builds
+  - :file_folder: levure
