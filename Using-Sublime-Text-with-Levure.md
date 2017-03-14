@@ -79,4 +79,4 @@ To send requests to a specified server and port whenever LiveCode files are save
 
 This screencast by Trevor DeVore shows you how to configure a Sublime Text project to send a notification to a Levure application running in the LiveCode IDE every time you save a .livecodescript file.
 
-* [Connecting a Sublime Text project to a Levure application running in the LiveCode IDE](https://www.youtube.com/watch?v=gkVo35Tb3ck)
+* [Connecting a Sublime Text project to a Levure application running in LiveCode](https://www.youtube.com/watch?v=gkVo35Tb3ck)
