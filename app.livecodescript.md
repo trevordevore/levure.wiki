@@ -1,4 +1,4 @@
-The `app.livecodescript` stack file must be located directly alongside the `app.yml` file in [your app folder](https://github.com/spencerlearning/levure/wiki/Your-App-Folder). The stack must be named `app` in memory. It has the following handlers for handling framework messages:
+The `app.livecodescript` stack file must be located directly alongside the `app.yml` file in [your app folder](Your-App-Folder). The stack must be named `app` in memory. It has the following handlers for handling framework messages:
 
 * `PreloadApplication`: Perform any operations that need to happen before your application files are loaded into memory.
 
