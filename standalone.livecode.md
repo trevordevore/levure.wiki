@@ -11,8 +11,9 @@ To properly load `levure/framework/levure.livecodescript` as a behavior, two pro
    The above `stackfiles` setting assumes this folder structure:
 
    * :open_file_folder: your_project_folder
+     - :open_file_folder: app
+       - standalone.livecode
+     - :file_folder: builds
      - :open_file_folder: levure
        - :open_file_folder: framework
          - levure.livecodescript
-     - :open_file_folder: your_application_folder
-       - standalone.livecode
