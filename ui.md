@@ -15,7 +15,7 @@ The binary stack in a UI component typically contains few or no scripts. Instead
 
 ## Set up a UI component
 
-Let's set up a hypothetical UI component named `application_ui` which provides the user interface for an application. In the ui folder it might look something like this:
+Let's set up a hypothetical UI component named `app_ui` which provides the user interface for an application. In the ui folder it might look something like this:
 
 * :open_file_folder: app
   * :open_file_folder: ui
