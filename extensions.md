@@ -12,3 +12,36 @@ extensions:
 If your extensions rely on any other modules then put the `.lci` files for the other modules in the same directory as the source file or in an `lci` subfolder.
 
 If you have your extensions installed in your IDE user extensions folder and include those extensions when building your standalone then you don't have to worry about building the extensions with `levureBuildExtensions`. For someone who may be trying to run your application on a different computer without your same IDE setup this tool can build the modules and get them up and running right away.
+
+## Targeting files in the LiveCode user extensions folder.
+
+You can use the `{{USER_EXTENSIONS}}` variable in a any path to use the value returned by `revEnvironmentCustomizationPath()` in the IDE. This allows you to store commonly used resources in your LiveCode User Extension folder.
+
+### Example:
+
+```
+helpers:
+  1: {{USER_EXTENSIONS}}/Helpers"
+```
+
+## file extensions example
+
+```
+file extensions:
+  JPEG Files: jpg,jpeg
+```
+
+## file extension groups example
+
+```
+Media Files:
+    1:
+      name: All Supported Files
+      extensions: png,gif,bmp,txt
+    2:
+      name: Text Files
+      extensions: txt
+    3:
+      name: Image Files
+      extensions: png,gif,bmp
+```
