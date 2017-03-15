@@ -8,7 +8,7 @@ helpers:
     filename: {{FRAMEWORK}}/helpers/preferences
 ```
 
-Any helpers included with the framework automatically has its `preload` flag set to true. That means the helper will be loaded before the `PreloadApplication` message is sent.
+Any helper included with the framework automatically has its `preload` flag set to true. That means the helper will be loaded before the `PreloadApplication` message is sent.
 
 ### ./helpers/files_and_urls
 
