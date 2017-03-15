@@ -1,4 +1,4 @@
-The framework ships with a number of helpers that you can use in your application. To load a helper use the {{FRAMEWORK}} variable. Example:
+The framework ships with a number of helpers in the `levure/framework/helpers` that you can use in your application. To load a helper use the {{FRAMEWORK}} variable. Example:
 
 ```
 helpers:
