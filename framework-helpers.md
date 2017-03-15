@@ -1,4 +1,6 @@
-The framework ships with a number of helpers in the `levure/framework/helpers` that you can use in your application. To load a helper use the {{FRAMEWORK}} variable. Example:
+The framework ships with a number of helpers in the `levure/framework/helpers` folder that you can use in your application. To load a framework helper use the {{FRAMEWORK}} variable in `app.yml`.
+
+For example, this entry in `app.yml` will load the `preferences` framework helper:
 
 ```
 helpers:
