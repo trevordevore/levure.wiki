@@ -4,8 +4,8 @@ The `levure` folder contains a copy of the [Levure master on Github](https://git
   - :file_folder: app
   - :file_folder: builds
   - :open_file_folder: levure
-    - :file_folder: framework
-    - :file_folder: packager
+    - :file_folder: [framework](framework)
+    - :file_folder: [packager](packager)
     - :file_folder: sample_app
     - :file_folder: utils
 
