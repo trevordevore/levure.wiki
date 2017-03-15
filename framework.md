@@ -1,8 +1,7 @@
 The `levure/framework` folder contains the `levure.livecodescript` script-only LiveCode stack which has the Levure library handlers and provides the primary framework functionality. The folder also contains a `helpers` folder which adds additional framework functionality. You should not modify any code in the `levure/framework/levure.livecodescript` stack or in the `levure/framework/helpers` folder.
 
 * :open_file_folder: your_project_folder
-  - :open_file_folder: app
-    - standalone.livecode
+  - :file_folder: app
   - :file_folder: builds
   - :open_file_folder: levure
     - :open_file_folder: framework
