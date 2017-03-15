@@ -29,6 +29,6 @@ The framework logic is located in the `levure.livecodescript` file. The stack mu
 
 ## Framework helpers
 
-The `levure/framework` folder also contains a `helpers` folder which adds additional functionality to the framework. The helpers in the `levure/framework/helpers` folder should normally not be modified.
+The `levure/framework` folder also contains a `helpers` folder which adds additional functionality to the framework.
 
 * [Learn more about framework helpers](framework-helpers)
