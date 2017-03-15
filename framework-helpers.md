@@ -1,4 +1,4 @@
-The framework ships with a number of helpers in the `levure/framework/helpers` folder that you can use in your application.  The helpers in this folder should normally not be modified.
+The framework includes a number of helpers in the `levure/framework/helpers` folder that you can use in your application.  You should not modify the framework helpers.
 
 * :open_file_folder: your_project_folder
   - :file_folder: app
