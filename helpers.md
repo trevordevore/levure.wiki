@@ -34,6 +34,16 @@ If your helper includes an extension then you can also specify a resource folder
 
 If no resource file is specified and a `./resources` folder exists alongside your `app.yml` file then that folder will be used.
 
+```
+extensions:
+  1:
+    filename: myextension.lcm
+    resource folder: ./ext_resources
+    source file: ../../extensions/myextension/myextension.lcb
+```
+
+TODO: example helper.yml file
+
 ## Helper Components Included with Framework
 
 The framework ships with a number of helpers that you can use in your application. To load a helper use the {{FRAMEWORK}} variable. Example:
