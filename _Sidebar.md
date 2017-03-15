@@ -14,6 +14,7 @@ LEVURE USER GUIDE
   - [helpers](helpers)
   - [frontscripts and backscripts](frontscripts-and-backscripts)
   - [extensions](extensions)
+  - [resources](resources)
 * [Levure Folder](Levure-Folder)
   - [framework](framework)
   - [packager](packager)
