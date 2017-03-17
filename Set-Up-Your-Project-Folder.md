@@ -40,6 +40,7 @@ The `builds` folder is where Levure puts your application distribution builds.
 The `levure` folder holds the Levure framework and framework helpers.
 
 * [Learn more about the levure folder](Levure-Folder)
+* [Learn how to update the levure folder](Updating-Levure)
 
 ## If you checked the Use Git checkbox
 
@@ -50,5 +51,3 @@ If you checked the _Use Git_ checkbox then the project creator automatically per
 2. The `levure` folder was added as a Git submodule for easy updating.
 
 3. A `.gitignore` file was added to the project folder.
-
-Next: [Updating Levure](Updating-Levure)
