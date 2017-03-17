@@ -27,21 +27,19 @@ Your `app` folder is where you develop your application. The project creator pro
 
 To try it out, in a new instance of LiveCode open the `standalone.livecode` stack in the `app` folder and click the button in the stack to load the sample window.
 
-Learn more about your `app` folder here:
-
-* [Your App Folder](Your-App-Folder)
+* [Learn more about your app folder](Your-App-Folder)
 
 ### The builds folder
 
-The `builds` folder is where Levure puts your application distribution builds. Learn more about your `builds` folder here:
+The `builds` folder is where Levure puts your application distribution builds.
 
-* [Builds Folder](Builds-Folder)
+* [Learn more about your builds folder](Builds-Folder)
 
 ### The levure folder
 
-The `levure` folder holds the Levure framework and utilities. Learn more about the `levure` folder here:
+The `levure` folder holds the Levure framework and framework helpers.
 
-* [Levure Folder](Levure-Folder)
+* [Learn more about the levure folder](Levure-Folder)
 
 ## If you checked the Use Git checkbox
 
