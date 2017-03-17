@@ -6,6 +6,14 @@ The primary goals of Levure are the following:
 
 The framework provides a solid foundation to build your application upon. It provides the underlying infrastructure you need to create professional-grade applications on Mac, Windows, iOS, and Android platforms. It allows you to focus on making your application unique and valuable instead of spending time working on features common to many applications. Using the framework saves you time and makes you more productive.
 
+The framework helps you by:
+
+* Organizing and loading your application stacks.
+
+* Providing a library to help you with common application tasks and features.
+
+* Providing additional libraries that help with common application features (saving window position between sessions, undo, broadcasting messages, working with proxy servers, etc.)
+
 ### Lightweight and extensible
 
 The framework has a minimal amount of code for loading, managing, and packaging your application. Common functionality is added flexibly via libraries and helpers.
