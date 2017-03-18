@@ -17,6 +17,7 @@ LEVURE USER GUIDE
   - [resources](resources)
 * [Levure Folder](Levure-Folder)
   - [framework](framework)
+    - [levure.livecodescript](levure.livecodescript)
     - [framework helpers](framework-helpers)
   - [packager](packager)
 * [Builds Folder](Builds-Folder)
