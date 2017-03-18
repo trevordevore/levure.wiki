@@ -10,7 +10,7 @@ The `levure/framework` folder contains the `levure.livecodescript` script-only s
     - :file_folder: packager
     - :file_folder: utils
 
-You should not modify any code in the `levure/framework/levure.livecodescript` stack or in the `levure/framework/helpers` folder. These will be updated to the latest version whenever you update Levure in your project folder.
+You should not modify any code in the `levure/framework` folder. Its contents will be updated to the latest version whenever you update Levure in your project folder.
 
 * [Learn about levure.livecodescript](levure.livecodescript)
 * [Learn about framework helpers](framework-helpers)
