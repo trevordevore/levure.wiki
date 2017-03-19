@@ -1,10 +1,6 @@
 ```
-function levureBuildStandalonesForTesting
+command levureBuildStandalonesForTesting
 ```
-
-### Returns
-
-???
 
 ### Description
 
