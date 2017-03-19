@@ -8,7 +8,7 @@
 * [levureApplicationState](API-‐-levureApplicationState)
 * [levureAppSet](API-‐-levureAppSet)
 * [levureAppStackFilename](API-‐-levureAppStackFilename)
-* function levureAppStackName
+* [levureAppStackName](API-‐-levureAppStackName)
 * command levureBuildExtensions
 * function levureBuildFolder
 * function levureBuildProfile
