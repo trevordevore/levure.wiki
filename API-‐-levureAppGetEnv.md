@@ -1,0 +1,11 @@
+```
+function levureAppGetENV
+```
+
+### Returns
+
+???
+
+### Description
+
+???
