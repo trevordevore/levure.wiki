@@ -9,7 +9,8 @@
 * [levureAppSet](API-‐-levureAppSet)
 * [levureAppStackFilename](API-‐-levureAppStackFilename)
 * [levureAppStackName](API-‐-levureAppStackName)
-* command levureBuildExtensions
+>
+* [levureBuildExtensions](API-‐-levureBuildExtensions)
 * function levureBuildFolder
 * function levureBuildProfile
 * command levureBuildStandalonesForTesting
