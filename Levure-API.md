@@ -24,12 +24,12 @@
 * [levureLoadAppConfig](API-‐-levureLoadAppConfig)
 * [levureLoadExternalEditorServer](API-‐-levureLoadExternalEditorServer)
 * [levurePackageApplication](API-‐-levurePackageApplication)
-* function levureRelativeAppFolderPath
+* [levureRelativeAppFolderPath](API-‐-levureRelativeAppFolderPath)
+* [levureRunApplication](API-‐-levureRunApplication)
+* [levureShutdownApplication](API-‐-levureShutdownApplication)
 >
-* command levureRunApplication
-* command levureShutdownApplication
-* function levureStandaloneFilename
-* function levureStandaloneFolder
-* function levureStandaloneStack
-* command levureUnloadApplication
-* function levureVersion
+* [levureStandaloneFilename](API-‐-levureStandaloneFilename)
+* [levureStandaloneFolder](API-‐-levureStandaloneFolder)
+* [levureStandaloneStack](API-‐-levureStandaloneStack)
+* [levureUnloadApplication](API-‐-levureUnloadApplication)
+* [levureVersion](API-‐-levureVersion)
