@@ -47,6 +47,8 @@ You can get the LiveCode linter and installation instruction here:
 
 ## Notifying LiveCode of script only stack updates
 
+**Important** - you should only work on one Levure-based application open in Sublime Text and the LiveCode IDE at a time.
+
 In order for Sublime Text to notify LiveCode that a script has been updated three things need to be in place:
 
 1. The LiveCode language package for Sublime Text must be installed.
