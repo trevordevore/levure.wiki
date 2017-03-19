@@ -1,0 +1,11 @@
+```
+function levureAppGetConfig
+```
+
+### Returns
+
+???
+
+### Description
+
+???
