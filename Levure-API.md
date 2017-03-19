@@ -19,10 +19,12 @@
 * [levureFinishLoadingApplication](API-‐-levureFinishLoadingApplication)
 * [levureFrameworkFolder](API-‐-levureFrameworkFolder)
 * [levureInitializeAndRunApplication](API-‐-levureInitializeAndRunApplication)
-* command levureInitializeFramework pRootFolder
-* command levureLoadAppConfig
-* command levureLoadExternalEditorServer
-* command levurePackageApplication pBuildProfile
+* [levureInitializeFramework](API-‐-levureInitializeFramework)
+>
+* [levureLoadAppConfig](API-‐-levureLoadAppConfig)
+* [levureLoadExternalEditorServer](API-‐-levureLoadExternalEditorServer)
+* [levurePackageApplication](API-‐-levurePackageApplication)
+
 * function levureRelativeAppFolderPath
 * command levureRunApplication
 * command levureShutdownApplication
