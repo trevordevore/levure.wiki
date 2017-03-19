@@ -3,17 +3,18 @@
 * [levureAppGet](API-‐-levureAppGet)
 * [levureAppGetConfig](API-‐-levureAppGetConfig)
 * [levureAppGetENV](API-‐-levureAppGetENV)
-* [levureApplicationDataFolder](API-‐-levureApplicationDataFolder)
 >
+* [levureApplicationDataFolder](API-‐-levureApplicationDataFolder)
 * [levureApplicationState](API-‐-levureApplicationState)
 * [levureAppSet](API-‐-levureAppSet)
 * [levureAppStackFilename](API-‐-levureAppStackFilename)
 * [levureAppStackName](API-‐-levureAppStackName)
 >
 * [levureBuildExtensions](API-‐-levureBuildExtensions)
-* function levureBuildFolder
+* [levureBuildFolder](API-‐-levureBuildFolder)
 * function levureBuildProfile
 * command levureBuildStandalonesForTesting
+>
 * function levureExternalsLoadedInMemory
 * command levurefinishLoadingApplication
 * function levureFrameworkFolder
