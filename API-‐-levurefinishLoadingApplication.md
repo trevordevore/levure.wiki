@@ -1,7 +1,0 @@
-```
-command levurefinishLoadingApplication
-```
-
-### Description
-
-???
