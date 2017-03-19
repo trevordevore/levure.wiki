@@ -24,8 +24,8 @@
 * [levureLoadAppConfig](API-‐-levureLoadAppConfig)
 * [levureLoadExternalEditorServer](API-‐-levureLoadExternalEditorServer)
 * [levurePackageApplication](API-‐-levurePackageApplication)
-
 * function levureRelativeAppFolderPath
+>
 * command levureRunApplication
 * command levureShutdownApplication
 * function levureStandaloneFilename
