@@ -56,7 +56,7 @@ To send requests to a specified server and port whenever LiveCode files are save
         {
             "folder_exclude_patterns":
             [
-                "_builds"
+                "builds"
             ],
             "path": ".",
             "name": "MyProject",
