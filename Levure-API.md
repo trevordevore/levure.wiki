@@ -16,7 +16,7 @@
 * [levureBuildStandalonesForTesting](API-‐-levureBuildStandalonesForTesting)
 >
 * [levureExternalsLoadedInMemory](API-‐-levureExternalsLoadedInMemory)
-* [levurefinishLoadingApplication](API-‐-levurefinishLoadingApplication)
+* [levureFinishLoadingApplication](API-‐-levureFinishLoadingApplication)
 * function levureFrameworkFolder
 * command levureInitializeAndRunApplication
 * command levureInitializeFramework pRootFolder
