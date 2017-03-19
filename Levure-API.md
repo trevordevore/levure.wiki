@@ -12,7 +12,7 @@
 >
 * [levureBuildExtensions](API-‐-levureBuildExtensions)
 * [levureBuildFolder](API-‐-levureBuildFolder)
-* function levureBuildProfile
+* [levureBuildProfile](API-‐-levureBuildProfile)
 * command levureBuildStandalonesForTesting
 >
 * function levureExternalsLoadedInMemory
