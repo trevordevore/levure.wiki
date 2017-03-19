@@ -1,5 +1,5 @@
 ```
-command levurePackageApplication
+command levurePackageApplication pBuildProfile
 ```
 
 ### Description
