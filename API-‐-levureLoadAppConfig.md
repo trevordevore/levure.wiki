@@ -1,5 +1,5 @@
 ```
-command levureAppGet
+command levureLoadAppConfig
 ```
 
 ### Description
