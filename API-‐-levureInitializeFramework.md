@@ -2,10 +2,6 @@
 command levureInitializeFramework pRootFolder
 ```
 
-### Returns
-
-???
-
 ### Parameters
 
 | Name         | Description  |
