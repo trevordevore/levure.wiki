@@ -28,9 +28,9 @@ Helpers consist of a folder with a `helper.yml` file in it. The `helper.yml` fil
 - externals
 - extensions
 
-If no `helper.yml` file is found then the framework will try to load up each file in the folder as a stack.
+If no `helper.yml` file is found then the framework will treat each stack file in the folder as a `ui` stack.
 
-If your helper includes an extension then you can also specify a resource folder for the extension. This is the folder where any resources that your widget loads will come from. For example, if you use `image from resource file mResource` and it is a relative reference then the LiveCode engine will look in the resource folder.
+If your helper includes an extension then you can also specify a resource folder for the extension. This is the folder where any resources that your widget loads will come from. For example, if you use `image from resource file mResource` in your widget code and it is a relative reference then the LiveCode engine will look in the resource folder.
 
 If no resource file is specified and a `./resources` folder exists alongside your `app.yml` file then that folder will be used.
 
