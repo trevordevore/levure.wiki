@@ -1,7 +1,0 @@
-```
-command levureUnloadApplication
-```
-
-### Description
-
-???

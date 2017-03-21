@@ -1,7 +1,0 @@
-```
-command levureInitializeAndRunApplication
-```
-
-### Description
-
-???
