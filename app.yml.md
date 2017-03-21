@@ -11,9 +11,10 @@ encrypt stacks: true|false [If true then create an .env file alongside the app.y
 multiple instances: true|false
 relaunch in background: true|false
 application data:
-  folder: [relative path to app data folder with user or shared data folders on the computer]
-  user: true|false [Set to true to create an application data folder in the current user location on the computer]
-  shared: true|false [Set to true to create an application data folder in the shared location on the computer]
+  user:
+    folder: [relative path to your app data folder within the standard user data folder on the computer]
+  user:
+    folder: [relative path to your app data folder within the standard shared data folder on the computer]
 creator code: [app creator code registered with Apple]
 shutdown when all windows are closed: true|false
 components:
@@ -90,12 +91,12 @@ file extension groups:
     ...
 build folder: ../../myapp-distribution
 build profiles:
-  default:
+  all profiles:
     post build script: [relative path to LiveCode file that will be run post build.
     macos:
       certificate name: [name of certificate to sign OS X applications with]
     copy files:
-      all:
+      all platforms:
         1:
           filename: [relative path to file or folder that should be copied to build folder]
           destination: [relative destination folder without build folder]
