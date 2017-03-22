@@ -3,31 +3,37 @@
 - [levureAppGet](#levureAppGet)
 - [levureAppGetConfig](#levureAppGetConfig)
 - [levureAppGetENV](#levureAppGetENV)
+>
 - [levureApplicationDataFolder](#levureApplicationDataFolder)
 - [levureApplicationState](#levureApplicationState)
 - [levureAppSet](#levureAppSet)
 - [levureAppStackFilename](#levureAppStackFilename)
 - [levureAppStackName](#levureAppStackName)
+>
 - [levureBuildExtensions](#levureBuildExtensions)
 - [levureBuildFolder](#levureBuildFolder)
 - [levureBuildProfile](#levureBuildProfile)
 - [levureBuildStandalonesForTesting](#levureBuildStandalonesForTesting)
 - [levureExternalsLoadedInMemory](#levureExternalsLoadedInMemory)
+>
 - [levureFinishLoadingApplication](#levureFinishLoadingApplication)
 - [levureFrameworkFolder](#levureFrameworkFolder)
 - [levureInitializeAndRunApplication](#levureInitializeAndRunApplication)
 - [levureInitializeFramework](#levureInitializeFramework)
 - [levureLoadAppConfig](#levureLoadAppConfig)
+>
 - [levureLoadExternalEditorServer](#levureLoadExternalEditorServer)
 - [levurePackageApplication](#levurePackageApplication)
 - [levureRelativeAppFolderPath](#levureRelativeAppFolderPath)
 - [levureRunApplication](#levureRunApplication)
 - [levureShutdownApplication](#levureShutdownApplication)
+>
 - [levureStandaloneFilename](#levureStandaloneFilename)
 - [levureStandaloneFolder](#levureStandaloneFolder)
 - [levureStandaloneStackName](#levureStandaloneStackName)
 - [levureVersion](#levureVersion)
 - [packagerDidFinishBuildingStandalone](#packagerDidFinishBuildingStandalone)
+>
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
 - [yamlFileToArray](#yamlFileToArray)
 
