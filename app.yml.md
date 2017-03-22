@@ -17,7 +17,7 @@ application data:
     folder: [relative path to your app data folder within the standard shared data folder on the computer]
 creator code: [app creator code registered with Apple]
 shutdown when all windows are closed: true|false
-components:
+ui:
   1:
     filename: [relative path to a specific component folder or a stack file within components folder]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for this stack.
