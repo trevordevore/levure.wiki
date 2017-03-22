@@ -37,6 +37,7 @@
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
 - [yamlFileToArray](#yamlFileToArray)
 
+<br>
 
 ## <a name="errorDialog"></a>errorDialog
 
