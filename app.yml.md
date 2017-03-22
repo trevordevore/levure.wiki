@@ -13,7 +13,7 @@ relaunch in background: true|false
 application data:
   user:
     folder: [relative path to your app data folder within the standard user data folder on the computer]
-  user:
+  shared:
     folder: [relative path to your app data folder within the standard shared data folder on the computer]
 creator code: [app creator code registered with Apple]
 shutdown when all windows are closed: true|false
