@@ -1,5 +1,3 @@
-# API
-
 - [errorDialog](#errorDialog)
 - [levureAppFolder](#levureAppFolder)
 - [levureAppGet](#levureAppGet)
