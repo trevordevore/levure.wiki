@@ -42,6 +42,9 @@ command generateAPIDocs
     dispatch function "revDocsGroupElements" to stack "revDocsParser" with tElementsA
     put the result into tEntriesA
 
+    if tCounter > 1 and tCounter mod 5 is 1 then
+      put ">" & cr after tHandlerLinks
+    end if
     put "- [" & tHandler & "](#" & tHandler & ")" & cr after tHandlerLinks
 
     put "##" && "<a name=" & quote & tHandler & quote & "></a>" & tHandler & cr & cr after tContent
@@ -94,7 +97,10 @@ command generateAPIDocs
     if tExample is not empty then put tExample & cr & cr after tContent
   end repeat
 
-  put textEncode("# API" & cr & cr & tHandlerLinks & cr & cr & tContent, "utf8") into URL("binfile:" & tDocFolder & "/Levure-API.md")
+  delete the last char of tHandlerLinks
+  if the last char of tHandlerLinks is ">" then delete the last char of tHandlerLinks
+
+  put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & tDocFolder & "/Levure-API.md")
 end generateAPIDocs
 
 
