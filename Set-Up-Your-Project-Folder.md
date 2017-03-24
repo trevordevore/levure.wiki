@@ -51,3 +51,7 @@ If you checked the _Use Git_ checkbox then the project creator automatically per
 2. The `levure` folder was added as a Git submodule for easy updating.
 
 3. A `.gitignore` file was added to the project folder.
+
+<br>
+
+__NEXT:__ [Run Starter App](Run-Starter-App)
