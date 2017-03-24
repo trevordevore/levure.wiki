@@ -6,7 +6,7 @@ The `app.livecodescript` stack file must be located directly alongside the `app.
 
 * `OpenApplication`: Open your application window.
 
-* `PreShutdownApplication`: Sent before the application shuts down. Perform any cleanup.
+* `PreShutdownApplication`: Called before the application shuts down. Perform any cleanup.
 
 * `ProcessURL`: First parameter is line delimited list of urls that your app has been requested to process. Requires the `{{FRAMEWORK}}/helpers/files_and_urls` helper.
 
