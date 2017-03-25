@@ -54,4 +54,4 @@ If you checked the _Use Git_ checkbox then the project creator automatically per
 
 <br>
 
-__NEXT:__ [Run Starter App](Run-Starter-App)
+__NEXT:__ [Run the Starter App](Run-the-Starter-App)
