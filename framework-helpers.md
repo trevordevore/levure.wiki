@@ -10,7 +10,7 @@ The framework includes a number of helpers in the `levure/framework/helpers` fol
         - :file_folder: [broadcaster](#broadcaster)
         - :file_folder: [files_and_urls](#files_and_urls)
         - :file_folder: [logger](#logger)
-        - :file_folder: [preferences](#preferences)
+        - :file_folder: [preferences](preferences)
         - :file_folder: [translate](#translate)
         - :file_folder: [undo_manager](#undo_manager)
         - :file_folder: [window_manager](#window_manager)
