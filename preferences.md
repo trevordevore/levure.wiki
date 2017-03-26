@@ -12,7 +12,7 @@ helpers:
 
 On Macintosh OS X an external is used so that you can set preferences using the OS X APIs. On Windows, Linux, iOS, and Android preferences are stored in a file containing data serialized using arrayEncode.
 
-## How to set a preference to a value
+## Set a preference to a value
 
 You set an application preference to a value with the `appSetPref` command. If the preference does not already exist, it will be created and set to the value.
 
@@ -37,7 +37,7 @@ appSetPref <pKey>, <pValue>, <pUserOrShared>, <pType>
 
 <br>
 
-## How to get a preference value
+## Get a preference value
 
 You get a preference value with the `appGetPref` function.
 
@@ -61,7 +61,7 @@ appGetPref(<pKey>)
 
 <br>
 
-## How to set default preference values
+## Set default preference values
 
 You set default preference values in a `prefs.yml` file that sits alongside `app.yml` in your `app` folder. You specify the default values by entering them as `key: value` pairs, one preference per line.
 
