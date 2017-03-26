@@ -47,7 +47,9 @@ The `levure/framework/helpers/logger` helper provides an API for setting up a lo
 
 ## preferences
 
-The `levure/framework/helpers/preferences` helper provides an API for managing your application preferences. On OS X and external is used so that you can set preferences using the OS X APIs. On Windows and Linux preferences are stored in a file containing data serialized using arrayEncode.
+The `levure/framework/helpers/preferences` helper provides an API for managing your application preferences.
+
+* [Learn about preferences](preferences)
 
 ## translate
 
