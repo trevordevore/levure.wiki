@@ -37,7 +37,7 @@ appSetPref <pKey>, <pValue>, <pUserOrShared>, <pType>
 
 <br>
 
-## How to get a preference
+## How to get a preference value
 
 You get a preference value with the `appGetPref` function.
 
