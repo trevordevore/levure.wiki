@@ -1,10 +1,10 @@
 The `app.livecodescript` stack file must be located directly alongside the `app.yml` file in [your app folder](Your-App-Folder). The stack must be named `app` in memory. It has the following handlers for handling framework messages:
 
-* `PreloadApplication`: Perform any operations that need to happen before your application files are loaded into memory.
+* `PreloadApplication`: Perform operations before stacks, extensions, and externals in app.yml are loaded.
 
-* `InitializeApplication`: Initialize your application. Framework has loaded at this point.
+* `InitializeApplication`: Called after script-only stacks, extensions, and externals in app.yml are loaded. Perform initialization operations before UI stack is opened.
 
-* `OpenApplication`: Open your application window.
+* `OpenApplication`: Called after InitializeApplication. Open UI stack.
 
 * `PreShutdownApplication`: Called before the application shuts down. Perform any cleanup.
 
