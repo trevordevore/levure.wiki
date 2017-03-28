@@ -93,8 +93,9 @@ build folder: ../../myapp-distribution
 build profiles:
   all profiles:
     post build script: [relative path to LiveCode file that will be run post build.
-    macos:
-      certificate name: [name of certificate to sign OS X applications with]
+    certificates:
+      macos:
+        name: [name of certificate to sign OS X applications with]
     copy files:
       all platforms:
         1:
