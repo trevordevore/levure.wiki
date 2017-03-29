@@ -49,7 +49,7 @@ preferences:
 
 ## Set default preferences values
 
-You set default preferences values in a `prefs.yml` file that sits alongside `app.yml` in your `app` folder. You specify the default values by entering them as `key: value` pairs, one preference per line.
+You set default preferences values in a `prefs.yml` file that sits alongside `app.yml` in your `app` folder. You specify the default values by entering them as `name: value` pairs, one preference per line.
 
 **IMPORTANT:** Do not use quote marks around your strings in `prefs.yml`.
 
