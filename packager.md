@@ -16,7 +16,7 @@ Levure will package up an application for distribution. To package your applicat
 levurePackageApplication pBuildProfile
 ```
 
-- Creates a folder named after the build profile in the `build folder`.
+- Creates a folder named after the build profile in the `builds folder`.
 - Within that folder a folder is created using the version and build number.
 - The packaged applications will be placed in folders for each platform you build your application for.
 - Any files in your `copy files` settings will be copied over. Variable replacement will be performed on any files.
