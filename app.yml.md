@@ -81,14 +81,6 @@ preferences:
       filename: [relative path to preference file within shared app data folder]
     windows:
       filename: [relative path to preference file within shared app data folder]
-file extensions:
-  [Description]: [Extensions (comma-delimited)]
-file extension groups:
-  [Group Name]:
-    1:
-      name: [Category Name]
-      extensions: [Extensions (comma-delimited)]
-    ...
 build folder: ../../myapp-distribution
 build profiles:
   all profiles:
