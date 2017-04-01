@@ -14,6 +14,7 @@ The Files and URLs helper adds support for managing files and url protocols. It 
   * [file extensions](#file-extensions)
   * [file extension groups](#file-extension-groups)
   * [url protocols](#url-protocols)
+* [Processing requests to open files or urls](#processing-requests-to-open-files-or-urls)
 * [Recent Files](#recent-files)
 
 ## Activate the files and urls framework helper
@@ -196,11 +197,108 @@ Note: On OS X you need to manually add your protocol to the `Info.plist` file.
 </array>
 ```
 
+## Processing requests to open files or urls
+
+By configuring `file extensions` the Files and URLs helper can help you process requests to open supported files. The helper does two things:
+
+1. Creates a list of supported files that were passed to the application on the command line.
+2. Sends the `ProcessFiles` message to `app.yml` whenever the operating system requests that your application open a supported file.
+
+When an application is launched the command line parameters will be checked for files with supported extensions. A CR-delimited list of files is stored and will be accessible via the `appFilesToProcessOnOpen()` function. You can then check this function in the `OpenApplication` message. Here is an example:
+
+```
+# app.yml
+
+command OpenApplication
+  if appFilesToProcessOnOpen() is not empty then
+    ProcessMyFiles appFilesToProcessOnOpen()
+  end if
+end OpenApplication
+```
+
+If the operating system notifies your application that a supported file should be opened (e.g. the user drops a file on your application) then the `ProcessFiles` message will be sent. Here is an example:
+
+```
+# app.yml
+
+command ProcessFiles pFiles
+  ProcessMyFiles pFiles
+end ProcessFiles
+```
+
+A similiar function and message exist for URLs.
+
+`appURLsToProcessOnOpen()` example:
+
+
+```
+# app.yml
+
+command OpenApplication
+  if appURLsToProcessOnOpen() is not empty then
+    ProcessMyURL appURLsToProcessOnOpen()
+  end if
+end OpenApplication
+```
+
+`ProcessURL` example:
+
+
+```
+# app.yml
+
+command ProcessURL pURL
+  ProcessMyFiles pURL
+end ProcessURL
+```
+
 ## Recent Files
 
-appSetMaxRecentFiles
-appAddToRecentlyOpened
-appRemoveFromRecentlyOpened
-appRecentlyOpened
-appRecentlyOpenedMenuText
-appSecurityBookmarkForRecentlyOpenedFile
+The Files and URLs helper API provides handlers to help manage lists of recent files that your application has opened. There are handlers to add and remove files from a list as well as generate a string suitable for displaying a *File** > **Recent Files** menu.
+
+**Important**: The recent files API handlers assume the presence of the Preferences helper.
+
+Add a file to a list of recently opened files:
+
+```
+answer file "Select file to open:" with type appFileDialogTypeFilterFromGroup("Articles")
+put it into tFilename
+if tFilename is empty then exit to top
+
+# appAddToRecentlyOpened pCategory, pFile, pTag, pSecurityBookmark
+appAddToRecentlyOpened "articles", tFilename, empty, empty
+
+put appRecentlyOpenedMenuText("articles") into tRecentFilesMenu
+# Now add tRecentFilesMenu to your File menu...
+```
+
+To list the recently opened files without any formatting applied for displaying in a menu use `appRecentlyOpened()`. It takes a second parameter that if true will truncate the file paths to their shortest unique length.
+
+```
+# appRecentlyOpened pCategory, pShortVersion
+put true into tShortVersion
+put appRecentlyOpened("articles", tShortVersion) into tRecentFiles
+```
+
+To remove a file from a list call `appRemoveFromRecentlyOpened`.
+
+```
+appRemoveFromRecentlyOpened "articles", tFilename
+```
+
+You can specify the maximum number of files to be stored in a list using `appSetMaxRecentFiles`:
+
+```
+appSetMaxRecentFiles 15
+```
+
+If you are working in a sandboxed environment and need the security bookmark to open a file then use the `appSecurityBookmarkForRecentlyOpenedFile()` function:
+
+```
+# appSecurityBookmarkForRecentlyOpenedFile pCategory, pTag
+put appSecurityBookmarkForRecentlyOpenedFile("articles", tFilename) into tSecurityBookmark
+
+# Use tSecurityBookmark to generate a security scoped filename...
+```
+
+The helper does not currently provide an API for working with security scoped filenames. You will need an external to help you manage them on macos.
