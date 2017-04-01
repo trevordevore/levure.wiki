@@ -25,5 +25,6 @@ LEVURE USER GUIDE
     - [levure.livecodescript](levure.livecodescript)
     - [framework helpers](framework-helpers)
       - [preferences](preferences)
+      - [files and urls](files_and_urls)
   - [packager](packager)
 * [Builds Folder](Builds-Folder)
