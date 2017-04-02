@@ -26,5 +26,6 @@ LEVURE USER GUIDE
     - [framework helpers](framework-helpers)
       - [preferences](preferences)
       - [files and urls](files_and_urls)
+      - [logger](logger)
   - [packager](packager)
 * [Builds Folder](Builds-Folder)
