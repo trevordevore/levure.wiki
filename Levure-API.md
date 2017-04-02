@@ -20,20 +20,22 @@
 - [levureFrameworkFolder](#levureFrameworkFolder)
 - [levureInitializeAndRunApplication](#levureInitializeAndRunApplication)
 - [levureInitializeFramework](#levureInitializeFramework)
-- [levureLoadAppConfig](#levureLoadAppConfig)
+- [levureIsHelperLoaded](#levureIsHelperLoaded)
 >
+- [levureLoadAppConfig](#levureLoadAppConfig)
 - [levureLoadExternalEditorServer](#levureLoadExternalEditorServer)
 - [levurePackageApplication](#levurePackageApplication)
+- [levurePropExists](#levurePropExists)
 - [levureRelativeAppFolderPath](#levureRelativeAppFolderPath)
+>
 - [levureRunApplication](#levureRunApplication)
 - [levureShutdownApplication](#levureShutdownApplication)
->
 - [levureStandaloneFilename](#levureStandaloneFilename)
 - [levureStandaloneFolder](#levureStandaloneFolder)
 - [levureStandaloneStackName](#levureStandaloneStackName)
-- [levureVersion](#levureVersion)
-- [packagerDidFinishBuildingStandalone](#packagerDidFinishBuildingStandalone)
 >
+- [levureVersion](#levureVersion)
+- [packagerDidFinishBuildingStandaloneForTesting](#packagerDidFinishBuildingStandaloneForTesting)
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
 - [yamlFileToArray](#yamlFileToArray)
 
@@ -491,6 +493,29 @@ put tA["version"]
 
 <br>
 
+## <a name="levureIsHelperLoaded"></a>levureIsHelperLoaded
+
+**Type**: function
+
+**Syntax**: `levureIsHelperLoaded(<pHelperFolderName>)`
+
+**Summary**: Returns true if a helper is loaded.
+
+**Returns**: True/False
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pHelperFolderName` |  The name of the helper folder. |
+
+**Example**:
+```
+put levureIsHelperLoaded("preferences") into tUsePrefs
+```
+
+<br>
+
 ## <a name="levureLoadAppConfig"></a>levureLoadAppConfig
 
 **Type**: command
@@ -597,6 +622,18 @@ The `copy files` property determines which files will be copied into the output 
 ```
 levurePackageApplication "release"
 ```
+
+<br>
+
+## <a name="levurePropExists"></a>levurePropExists
+
+**Type**: function
+
+**Syntax**: `levurePropExists(<pProp>)`
+
+**Summary**: Use to check if a property is defined in the application configuration array.
+
+**Returns**: True/False
 
 <br>
 
@@ -728,11 +765,11 @@ put levureStandaloneStackName() into tStackName
 
 <br>
 
-## <a name="packagerDidFinishBuildingStandalone"></a>packagerDidFinishBuildingStandalone
+## <a name="packagerDidFinishBuildingStandaloneForTesting"></a>packagerDidFinishBuildingStandaloneForTesting
 
 **Type**: command
 
-**Syntax**: `packagerDidFinishBuildingStandalone `
+**Syntax**: `packagerDidFinishBuildingStandaloneForTesting `
 
 **Summary**: Message sent from the packager script.
 
