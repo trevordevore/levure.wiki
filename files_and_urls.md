@@ -9,7 +9,7 @@ The Files and URLs helper adds support for managing files and url protocols. It 
 
 ## Contents
 
-* [Activate the files and urls framework helper](#activate-the-files-and-urls-framework-helper)
+* [Activate the Files and URLs framework helper](#activate-the-files-and-urls-framework-helper)
 * [Configuration](#configuration)
   * [file extensions](#file-extensions)
   * [file extension groups](#file-extension-groups)
@@ -17,9 +17,9 @@ The Files and URLs helper adds support for managing files and url protocols. It 
 * [Processing requests to open files or urls](#processing-requests-to-open-files-or-urls)
 * [Recent Files](#recent-files)
 
-## Activate the files and urls framework helper
+## Activate the Files and URLs framework helper
 
-To add the Files and URLs helper to your application add it under the  `helpers` section of the `app.yml` file:
+To add the Files and URLs helper to your application add it under the `helpers` section of the `app.yml` file:
 
 ```
 # app.yml
