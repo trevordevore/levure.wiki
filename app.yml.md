@@ -10,11 +10,19 @@ build: [x]
 encrypt stacks: true|false [If true then create an .env file alongside the app.yml file with PASSWORD=YOUR_PASSWORD_HERE in it. Don't commit the .env file to your version control repository.]
 multiple instances: true|false
 relaunch in background: true|false
-application data:
+application data folder:
   user:
-    folder: [relative path to your app data folder within the standard user data folder on the computer]
+    default: [relative path to your app data folder within the standard user data folder on the computer]
+    macos: [you can optionally customize the folder on a per-platform basis]
+    windows:
+    linux:
+    ios:
+    android:
   shared:
-    folder: [relative path to your app data folder within the standard shared data folder on the computer]
+    default: [relative path to your app data folder within the standard shared data folder on the computer]
+    macos: [you can optionally customize the folder on a per-platform basis]
+    windows:
+    linux:
 creator code: [app creator code registered with Apple]
 shutdown when all windows are closed: true|false
 ui:
