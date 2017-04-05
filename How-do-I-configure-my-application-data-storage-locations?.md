@@ -53,3 +53,13 @@ On Mac OS and iOS, we recommend using your application bundle identifier (`com.m
 From the [Apple docs on "Application Support"](https://developer.apple.com/library/content/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html#//apple_ref/doc/uid/TP40010672-CH2-SW1):
 
 > All content in this (Application Support) directory should be placed in a custom subdirectory whose name is that of your app’s bundle identifier or your company.
+
+## Get the path with levureApplicationDataFolder
+
+Once your application is running, you can get the full path of your user or shared application data folder by calling the function `levureApplicationDataFolder`.
+
+```
+put levureApplicationDataFolder("user") into tUserApplicationDataFolder
+```
+
+* [Learn about levureApplicationDataFolder](Levure-API#levureApplicationDataFolder)
