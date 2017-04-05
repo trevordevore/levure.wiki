@@ -2,6 +2,13 @@ The Levure Framework makes it easy to create and use application data folders fo
 
 The application data folder stores all app data files except those associated with the user’s documents. For example, you might use this directory to store app-created data files, configuration files, templates, or other fixed or modifiable resources that are managed by the app. An app might use this directory to store a modifiable copy of resources contained initially in the app’s bundle. A game might use this directory to store new levels purchased by the user and downloaded from a server.
 
+## Contents
+
+* [Set application data folder locations in app.yml](#set-application-data-folder-locations-in-appyml)
+* [Examples](#examples)
+* [Set macos and ios to the bundle identifier](#set-macos-and-ios-to-the-bundle-identifier)
+* [Get the path with levureApplicationDataFolder](#get-the-path-with-levureapplicationdatafolder)
+
 ## Set application data folder locations in app.yml
 
 You set your application data folder settings in `app.yml`:
@@ -46,9 +53,9 @@ Will cause your application to create and use these user application data folder
 | iOS |  ~/Library/Application Support/com.mycompany.myapplication |
 | Android |  ~/Documents/Application Support/com.mycompany.myapplication |
 
-## Mac OS and iOS application data folders
+## Set macos and ios to the bundle identifier
 
-On Mac OS and iOS, we recommend using your application bundle identifier (`com.mycompany.myapplication`) for your application data folder name.
+For Mac OS and iOS, we recommend setting your application data folder to your application bundle identifier (`com.mycompany.myapplication`).
 
 From the [Apple docs on "Application Support"](https://developer.apple.com/library/content/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html#//apple_ref/doc/uid/TP40010672-CH2-SW1):
 
