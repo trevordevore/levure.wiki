@@ -17,26 +17,29 @@
 - [levureExternalsLoadedInMemory](#levureExternalsLoadedInMemory)
 >
 - [levureFinishLoadingApplication](#levureFinishLoadingApplication)
+- [levureFrameworkFilename](#levureFrameworkFilename)
 - [levureFrameworkFolder](#levureFrameworkFolder)
 - [levureInitializeAndRunApplication](#levureInitializeAndRunApplication)
 - [levureInitializeFramework](#levureInitializeFramework)
-- [levureIsHelperLoaded](#levureIsHelperLoaded)
 >
+- [levureIsHelperLoaded](#levureIsHelperLoaded)
 - [levureLoadAppConfig](#levureLoadAppConfig)
 - [levureLoadExternalEditorServer](#levureLoadExternalEditorServer)
 - [levurePackageApplication](#levurePackageApplication)
 - [levurePropExists](#levurePropExists)
-- [levureRelativeAppFolderPath](#levureRelativeAppFolderPath)
 >
+- [levureRelativeAppFolderPath](#levureRelativeAppFolderPath)
+- [levureReloadRegisteredKey](#levureReloadRegisteredKey)
 - [levureRunApplication](#levureRunApplication)
 - [levureShutdownApplication](#levureShutdownApplication)
 - [levureStandaloneFilename](#levureStandaloneFilename)
+>
 - [levureStandaloneFolder](#levureStandaloneFolder)
 - [levureStandaloneStackName](#levureStandaloneStackName)
->
 - [levureVersion](#levureVersion)
 - [packagerDidFinishBuildingStandaloneForTesting](#packagerDidFinishBuildingStandaloneForTesting)
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
+>
 - [yamlFileToArray](#yamlFileToArray)
 
 <br>
@@ -95,7 +98,7 @@ was loaded.
 put levureAppGet("multiple instances")
 
 # Get a multi-dimensional value
-put "preferences" into tLookupA[1]
+put "preferences filename" into tLookupA[1]
 put "shared" into tLookupA[2]
 put "macos" into tLookupA[3]
 put "filename" into tLookupA[4]
@@ -238,7 +241,7 @@ file is not updated.
 levureAppSet "multiple instances", true
 
 # Set a multi-dimensional property
-put "preferences" into tLookupA[1]
+put "preferences filename" into tLookupA[1]
 put "shared" into tLookupA[2]
 put "macos" into tLookupA[3]
 put "filename" into tLookupA[4]
@@ -422,6 +425,23 @@ in your code.
 
 <br>
 
+## <a name="levureFrameworkFilename"></a>levureFrameworkFilename
+
+**Type**: function
+
+**Syntax**: `levureFrameworkFilename()`
+
+**Summary**: Returns the path to the levureFramework.livecodescript file.
+
+**Returns**: Path to stack file
+
+**Example**:
+```
+put the levureFrameworkFilename() into tFile
+```
+
+<br>
+
 ## <a name="levureFrameworkFolder"></a>levureFrameworkFolder
 
 **Type**: function
@@ -536,7 +556,7 @@ When calling this command in the IDE the app.yml file will be read into memory.
 When calling this command in a standalone the configuration information is stored as a
 custom property of the `app` stack.
 
-The app.yml file can contain relative folder and file references. All relative referneces
+The app.yml file can contain relative folder and file references. All relative references
 will be resolved when calling this handler.
 
 **Example**:
@@ -659,6 +679,28 @@ If standalone.livecode and app.yml are in the same directory then this function 
 ```
 put levureRelativeAppFolderPath() into tRelativePath
 ```
+
+<br>
+
+## <a name="levureReloadRegisteredKey"></a>levureReloadRegisteredKey
+
+**Type**: command
+
+**Syntax**: `levureReloadRegisteredKey <pKey>`
+
+**Summary**: Sends message to helpers that need to process a registered key.
+
+**Returns**: error
+
+**Description**:
+
+Dispatches the `LoadRegisteredKeyFile` message to the stack specified by the helper
+in the `register component` > `callback stack` setting. The message allows the helper
+to process the file in some way. For example, if the helper works with yaml files
+then the helper can read the yaml files when this message is sent.
+
+The helper can add data to the internal array by marking the parameter as being passed
+by reference in the handler definition.
 
 <br>
 
@@ -788,7 +830,7 @@ Move along. Nothing to see here.
 
 **Type**: command
 
-**Syntax**: `packagerDidFinishPackagingApplication `
+**Syntax**: `packagerDidFinishPackagingApplication <pStandaloneStackFilename>,<pBuildProfile>`
 
 **Summary**: Message sent from the packager script.
 
