@@ -55,12 +55,12 @@ You can set an optional default preferences filename for all platforms and then 
 ```
 preferences filename:
   user:
-    default: My Application Preferences
-    macos: com.mycompany.myapplication
-    windows:
-    linux:
+    default: com.mycompany.myapplication
+    macos:
+    windows: My Application Preferences
+    linux: My Application Preferences
     ios:
-    android: Preferences
+    android:
 ```
 
 Will cause your application to create and use these user preferences file names:
@@ -70,8 +70,8 @@ Will cause your application to create and use these user preferences file names:
 | Mac OS |  com.mycompany.myapplication |
 | Windows |  My Application Preferences |
 | Linux |  My Application Preferences |
-| iOS |  My Application Preferences |
-| Android |  Preferences |
+| iOS |  com.mycompany.myapplication |
+| Android |  com.mycompany.myapplication |
 
 ## Set default preferences values
 
