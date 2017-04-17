@@ -26,23 +26,19 @@ application data folder:
     macos: [you can optionally customize the folder on a per-platform basis]
     windows:
     linux:
-preferences:
+preferences filename:
   user:
-    macos:
-      filename: [com.mycompany.myproduct]
-    windows:
-      filename: [MyApplicationName Preferences or com.mycompany.myproduct]
-    linux:
-      filename:
-    ios:
-      filename: [com.mycompany.myproduct]
-    android:
-      filename: [com.mycompany.myproduct]
+    default: [optional default user preferences file name]
+    macos: [com.mycompany.myapplication]
+    windows: [MyApplication Preferences or com.mycompany.myapplication]
+    linux: [MyApplication Preferences or com.mycompany.myapplication]
+    ios: [com.mycompany.myapplication]
+    android: [com.mycompany.myapplication]
   shared:
-    macos:
-      filename: [com.mycompany.myproduct]
-    windows:
-      filename: [MyApplicationName Preferences or com.mycompany.myproduct]
+    default: [optional default shared preferences file name]
+    macos: [com.mycompany.myapplication]
+    windows: [MyApplication Preferences or com.mycompany.myapplication]
+    linux: [MyApplication Preferences or com.mycompany.myapplication]
 ui:
   1:
     filename: [relative path to a specific `ui` folder or a stack file within `ui` folder]
