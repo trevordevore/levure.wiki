@@ -26,32 +26,58 @@ helpers:
 
 ## Specify the preferences file name
 
-You specify the preferences file name for the platforms your application supports in `app.yml`. For any platforms your application does not support just leave the `filename:` entry blank.
+You specify the preferences file name for the platforms your application supports in `app.yml`. You can provide an optional default file name for all platforms and then override it for specific platforms.
 
-**IMPORTANT:** Do not use quote marks around your strings in `app.yml`.
+IMPORTANT: Do not use quote marks around your strings in `app.yml`.
 
 ```
 # app.yml
 
-preferences:
+preferences filename:
   user:
-    macos:
-      filename: My Mac OS Application Preferences
+    default:
+    macos: 
     windows:
-      filename: My Windows Application Preferences
-    ios:
-      filename: My iOS Application Preferences
-    android:
-      filename: My Android Application Preferences
     linux:
-      filename: My Linux Application Preferences
+    ios:
+    android:
+  shared:
+    default:
+    macos:
+    windows:
+    linux:
 ```
+
+### Examples
+
+You can set an optional default preferences filename for all platforms and then override it for specific platforms. So this:
+
+```
+preferences filename:
+  user:
+    default: My Application Preferences
+    macos: com.mycompany.myapplication
+    windows:
+    linux:
+    ios:
+    android: Preferences
+```
+
+Will cause your application to create and use these user preferences file names:
+
+| Platform | Preferences File Name |
+| ---- | ----------- |
+| Mac OS |  com.mycompany.myapplication |
+| Windows |  My Application Preferences |
+| Linux |  My Application Preferences |
+| iOS |  My Application Preferences |
+| Android |  Preferences |
 
 ## Set default preferences values
 
 You set default preferences values in a `prefs.yml` file that sits alongside `app.yml` in your `app` folder. You specify the default values by entering them as `name: value` pairs, one preference per line.
 
-**IMPORTANT:** Do not use quote marks around your strings in `prefs.yml`.
+IMPORTANT: Do not use quote marks around your strings in `prefs.yml`.
 
 ```
 my preference 1: my preference 1 default value
