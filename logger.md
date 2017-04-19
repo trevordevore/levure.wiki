@@ -33,12 +33,14 @@ You configure the Logger helper by specifying two settings:
 
 ### Specifying which types of messages to log
 
-The Logger helper can log `developer`, `network`, `msg`, and `extensions` messages.
+You can specify which categories of messages will be logged. The categories are `developer`, `network`, `msg`, and `extensions`.
 
-`developer`: Any message logged using `appLogMsg`.
-`network`: Messages logged by libURL.
-`msg`: Any `put` statements that do not have a target. E.g. `put "testing"`
-`extensions`: Messages logged by an extension using the `log` command in LiveCode Builder.
+|  Category  |  Description  |
+|------------|---------------|
+| `developer` | messages logged with `appLogMsg`|
+| `network` | messages logged by libURL |
+| `msg` | `put` messages with no target |
+| `extensions` | `log` messages from LiveCode builder extensions. |
 
 There are two commands you can use to configure the types of messages to log:
 
@@ -46,6 +48,11 @@ There are two commands you can use to configure the types of messages to log:
 * `appAddLogType pType`: Specify that a specific type of message should be logged.
 
 You can also remove a type of message from logging by calling `appRemoveLogType pType`. `appGetLogTypes()` returns a CR-delimited list of types that are being logged.
+
+```
+# Only log developer and internet log messages
+appSetLogTypes "developer,network"
+```
 
 ### Specifying where to log messages
 
