@@ -69,4 +69,13 @@ Call `appLogMsg pMsg` to log messages. Calls to `appLogMsg` can be added to your
 
 Logging internet traffic can be useful when troubleshooting certain issues. You or your customers may have sensitive information the is passing through libURL. libURL log messages will run the regex filters specified using `appSetNetworkTrafficLogFilters` on any data prior to adding the data to the log. Use this feature to remove the sensitive data before it is ever stored in your log files.
 
+### Example:
+
+```
+# Remove username/password from url
+put ":\/\/[^:]*:([^@]*)@" & tab & "://USERNAME:PASSWORD@" into tFilter
+appSetNetworkTrafficLogFilters tFilter
+```
+
+
 You can see what the current filters are by calling the `appGetNetworkTrafficLogFilters()` function.
