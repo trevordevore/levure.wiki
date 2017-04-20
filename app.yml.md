@@ -140,3 +140,7 @@ When the `relaunch` message is processed by the levure standalone, a `RelaunchAp
 ## preferences
 
 * [Learn about setting up your preferences](preferences)
+
+## copy files
+
+* [Learn about including additional files and folders in your application builds](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F)
