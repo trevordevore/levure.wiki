@@ -28,7 +28,7 @@ helpers:
 
 You specify the preferences file name for the platforms your application supports in `app.yml`. You can provide an optional default file name for all platforms and then override it for specific platforms.
 
-The preferences file is stored in the `application data folder` on all platforms except macOS, where it is stored in `~/Library/Preferences`, so you should specify only the name of the preferences file without any other path information.
+The preferences file is stored in the folder returned by `levureApplicationDataFolder()` on all platforms except macOS, where it is stored in `~/Library/Preferences`, so you should specify only the name of the preferences file without any other path information.
 
 IMPORTANT: Do not use quote marks around your strings in `app.yml`.
 
@@ -38,7 +38,7 @@ IMPORTANT: Do not use quote marks around your strings in `app.yml`.
 preferences filename:
   user:
     default:
-    macos: 
+    macos:
     windows:
     linux:
     ios:
@@ -59,8 +59,8 @@ preferences filename:
   user:
     default: com.mycompany.myapplication
     macos:
-    windows: My Application Preferences
-    linux: My Application Preferences
+    windows: My Application.prefs
+    linux: My Application.prefs
     ios:
     android:
 ```
