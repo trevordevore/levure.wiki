@@ -1,9 +1,8 @@
-script "levureGenerateAPIDocs"
+script "levureGenerateDocs"
 # To generate API docs open this stack in the LiveCode IDE and run the following script:
-# dispatch "generateAPIDocs" to stack "levuregenerateapidocs"
-command generateAPIDocs
-  local tRootFolder, tDocFolder, tFilename, tScript, tAPIData, tLibraryA
-  local tElementsA, tEntriesA, tCounter
+# dispatch "generateDocs" to stack "levuregenerateapidocs"
+command generateDocs
+  local tRootFolder, tDocFolder
 
   set the itemdelimiter to "/"
   put the effective filename of this stack into tRootFolder
@@ -14,13 +13,68 @@ command generateAPIDocs
     exit to top
   end if
 
-  put tRootFolder & "/framework/levure.livecodescript" into tFilename
+  generateLevureAPIDocs tRootFolder, tDocFolder
+
+  generateHelpersDocs tRootFolder, tDocFolder
+
+  beep
+end generateDocs
+
+
+command generateLevureAPIDocs pRootFolder, pDocFolder
+  local tFilename, tScript
+  local tHandlerLinks, tContent
+
+  put pRootFolder & "/framework/levure.livecodescript" into tFilename
   put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
 
-  dispatch "revDocsExtractDocBlocks" to stack "revDocsParser" with tScript, tFilename, tAPIData, tLibraryA
+  _extractDocs tFilename, tScript, tHandlerLinks, tContent
+
+  put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & pDocFolder & "/Levure-API.md")
+end generateLevureAPIDocs
+
+
+private command generateHelpersDocs pRootFolder, pDocFolder
+  local tHelperDocsFolder, tHelperDocFile, tHelpersFolder, tHelpers, tHelper
+  local tFilename, tScript
+  local tHandlerLinks, tContent
+
+  put pDocFolder & "/helpers" into tHelperDocsFolder
+  put pRootFolder & "/framework/helpers" into tHelpersFolder
+
+  put files(tHelperDocsFolder) into tHelpers
+
+  repeat for each line tHelperDocFile in tHelpers
+    put tHelperDocsFolder & "/" & tHelperDocFile into tFilename
+    put tHelperDocFile into tHelper
+    replace "helper_" with empty in tHelper
+    replace ".md" with empty in tHelper
+
+    if there is a folder (tHelpersFolder & "/" & tHelper) then
+      put url("binfile:" & tFilename) into tContent
+      put "#" & tHelper & cr & cr before tContent
+      put tContent into url("binfile:" & tHelpersFolder & "/" & tHelper & "/README.md")
+    end if
+  end repeat
+
+
+  -- put pRootFolder & "/framework/levure.livecodescript" into tFilename
+  -- put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
+
+  -- _extractDocs tFilename, tScript, tHandlerLinks, tContent
+
+  -- put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & pDocFolder & "/Levure-API.md")
+end generateHelpersDocs
+
+
+private command _extractDocs pFilename, pScript, @rHandlerLinks, @rMarkdown
+  local tAPIData, tLibraryA
+  local tElementsA, tEntriesA, tCounter
+
+  dispatch "revDocsExtractDocBlocks" to stack "revDocsParser" with pScript, pFilename, tAPIData, tLibraryA
 
   local tHandlers, tHandler
-  local tHandlerLinks, tContent, i
+  local i
   local tSummary, tReturns, tDescription, tExample, tParameters
 
   put the keys of tAPIData into tHandlers
@@ -29,7 +83,7 @@ command generateAPIDocs
   repeat for each line tHandler in tHandlers
     add 1 to tCounter
 
-    if tCounter > 1 then put "<br>" & cr & cr after tContent
+    if tCounter > 1 then put "<br>" & cr & cr after rMarkdown
 
     put empty into tSummary
     put empty into tReturns
@@ -43,13 +97,13 @@ command generateAPIDocs
     put the result into tEntriesA
 
     if tCounter > 1 and tCounter mod 5 is 1 then
-      put ">" & cr after tHandlerLinks
+      put ">" & cr after rHandlerLinks
     end if
-    put "- [" & tHandler & "](#" & tHandler & ")" & cr after tHandlerLinks
+    put "- [" & tHandler & "](#" & tHandler & ")" & cr after rHandlerLinks
 
-    put "##" && "<a name=" & quote & tHandler & quote & "></a>" & tHandler & cr & cr after tContent
-    put "**Type**:" && tAPIData[tHandler]["type"] & cr & cr after tContent
-    put "**Syntax**:" && "`" & tAPIData[tHandler]["syntax"][1] & "`" & cr & cr after tContent
+    put "##" && "<a name=" & quote & tHandler & quote & "></a>" & tHandler & cr & cr after rMarkdown
+    put "**Type**:" && tAPIData[tHandler]["type"] & cr & cr after rMarkdown
+    put "**Syntax**:" && "`" & tAPIData[tHandler]["syntax"][1] & "`" & cr & cr after rMarkdown
 
     repeat with i = 1 to the number of elements of tElementsA
       switch tElementsA[i]["name"]
@@ -90,18 +144,18 @@ command generateAPIDocs
             "|:---- |:----------- |" & cr before tParameters
     end if
 
-    put tSummary & cr & cr after tContent
-    if tReturns is not empty then put tReturns & cr & cr after tContent
-    if tParameters is not empty then put tParameters & cr & cr after tContent
-    if tDescription is not empty then put tDescription & cr & cr after tContent
-    if tExample is not empty then put tExample & cr & cr after tContent
+    put tSummary & cr & cr after rMarkdown
+    if tReturns is not empty then put tReturns & cr & cr after rMarkdown
+    if tParameters is not empty then put tParameters & cr & cr after rMarkdown
+    if tDescription is not empty then put tDescription & cr & cr after rMarkdown
+    if tExample is not empty then put tExample & cr & cr after rMarkdown
   end repeat
 
-  delete the last char of tHandlerLinks
-  if the last char of tHandlerLinks is ">" then delete the last char of tHandlerLinks
+  delete the last char of rHandlerLinks
+  if the last char of rHandlerLinks is ">" then delete the last char of rHandlerLinks
 
-  put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & tDocFolder & "/Levure-API.md")
-end generateAPIDocs
+  return empty
+end _extractDocs
 
 
 private function _esc pStr
