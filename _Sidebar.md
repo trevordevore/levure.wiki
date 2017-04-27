@@ -25,6 +25,7 @@ LEVURE USER GUIDE
     - [levure.livecodescript](levure.livecodescript)
     - [framework helpers](framework-helpers)
       - [preferences](helper-preferences)
+        - [preferences API](helper-preferences-API)
       - [files and urls](helper-files_and_urls)
       - [font loader](helper-font_loader)
       - [logger](helper-logger)
