@@ -28,15 +28,16 @@ command generateLevureAPIDocs pRootFolder, pDocFolder
   put pRootFolder & "/framework/levure.livecodescript" into tFilename
   put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
 
-  _extractDocs tFilename, tScript, tHandlerLinks, tContent
+  _extractDocs tFilename, tScript, tContent, tHandlerLinks
 
   put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & pDocFolder & "/Levure-API.md")
 end generateLevureAPIDocs
 
 
 private command generateHelpersDocs pRootFolder, pDocFolder
-  local tHelperDocsFolder, tHelperDocFile, tHelpersFolder, tHelpers, tHelper
-  local tFilename, tScript
+  local tHelperDocsFolder, tHelperDocFile
+  local tHelperFolder, tHelpersFolder, tHelpers, tHelper
+  local tFilename, tAPIFilename, tAPIDocs, tAPIHandlerLinks
   local tHandlerLinks, tContent
 
   put pDocFolder & "/helpers" into tHelperDocsFolder
@@ -47,13 +48,28 @@ private command generateHelpersDocs pRootFolder, pDocFolder
   repeat for each line tHelperDocFile in tHelpers
     put tHelperDocsFolder & "/" & tHelperDocFile into tFilename
     put tHelperDocFile into tHelper
-    replace "helper_" with empty in tHelper
+
+    # Create API filename for helper
+    put pDocFolder & "/helpers-api/" & tHelperDocFile into tAPIFilename
+    set the itemDelimiter to "."
+    put "-API" after item -2 of tAPIFilename
+    set the itemDelimiter to ","
+
+    replace "Helper-" with empty in tHelper
     replace ".md" with empty in tHelper
 
-    if there is a folder (tHelpersFolder & "/" & tHelper) then
+    put tHelpersFolder & "/" & tHelper into tHelperFolder
+
+    if there is a folder tHelperFolder then
       put url("binfile:" & tFilename) into tContent
-      put "#" & tHelper & cr & cr before tContent
-      put tContent into url("binfile:" & tHelpersFolder & "/" & tHelper & "/README.md")
+      put "#" && tHelper & cr & cr before tContent
+
+      extractAPIDocsFromHelperFolder tHelperFolder, tAPIDocs, tAPIHandlerLinks
+
+      put textEncode(tAPIHandlerLinks & cr & cr & "<br>" & cr & cr & tAPIDocs, "utf8") into URL("binfile:" & tAPIFilename)
+      -- put cr & cr & "# API" & cr & cr & tAPIDocs after tContent
+
+      put tContent into url("binfile:" & tHelperFolder & "/README.md")
     end if
   end repeat
 
@@ -61,13 +77,36 @@ private command generateHelpersDocs pRootFolder, pDocFolder
   -- put pRootFolder & "/framework/levure.livecodescript" into tFilename
   -- put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
 
-  -- _extractDocs tFilename, tScript, tHandlerLinks, tContent
+  -- _extractDocs tFilename, tScript, tContent, tHandlerLinks
 
   -- put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & pDocFolder & "/Levure-API.md")
 end generateHelpersDocs
 
 
-private command _extractDocs pFilename, pScript, @rHandlerLinks, @rMarkdown
+private command extractAPIDocsFromHelperFolder pHelperFolder, @rMarkdown, @rHandlerLinks
+  local tFiles, tFile, tFilename
+  local tScript, tHandlerLinks, tContent
+
+  put empty into rMarkdown
+  put empty into rHandlerLinks
+
+  put files(pHelperFolder) into tFiles
+  filter tFiles with "*.livecodescript"
+  repeat for each line tFile in tFiles
+    put pHelperFolder & "/" & tFile into tFilename
+    put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
+
+    _extractDocs tFilename, tScript, tContent, tHandlerLinks
+
+    put tHandlerLinks & cr after rHandlerLinks
+    put tContent & cr & cr after rMarkdown
+  end repeat
+
+  return empty
+end extractAPIDocsFromHelperFolder
+
+
+private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
   local tAPIData, tLibraryA
   local tElementsA, tEntriesA, tCounter
 
