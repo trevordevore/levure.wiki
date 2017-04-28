@@ -15,6 +15,8 @@ The Logger helper provides an API for managing how debug messages are logged in 
 
 To add the Logger helper to your application add it under the `helpers` section of the `app.yml` file:
 
+# Test Anchor ‡ﬂÎÏÓ 传/傳
+
 ```
 # app.yml
 
