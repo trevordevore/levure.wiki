@@ -1,6 +1,6 @@
 script "levureGenerateDocs"
 # To generate API docs open this stack in the LiveCode IDE and run the following script:
-# dispatch "generateDocs" to stack "levuregenerateapidocs"
+# dispatch "generateDocs" to stack "levuregeneratedocs"
 command generateDocs
   local tRootFolder, tDocFolder
 
@@ -37,8 +37,8 @@ end generateLevureAPIDocs
 private command generateHelpersDocs pRootFolder, pDocFolder
   local tHelperDocsFolder, tHelperDocFile
   local tHelperFolder, tHelpersFolder, tHelpers, tHelper
-  local tFilename, tAPIFilename, tAPIDocs, tAPIHandlerLinks
-  local tHandlerLinks, tContent
+  local tFilename, tAPIDocs, tAPIHandlerLinks
+  local tHandlerLinks, tContent, tLineNo
 
   put pDocFolder & "/helpers" into tHelperDocsFolder
   put pRootFolder & "/framework/helpers" into tHelpersFolder
@@ -49,27 +49,30 @@ private command generateHelpersDocs pRootFolder, pDocFolder
     put tHelperDocsFolder & "/" & tHelperDocFile into tFilename
     put tHelperDocFile into tHelper
 
-    # Create API filename for helper
-    put pDocFolder & "/helpers-api/" & tHelperDocFile into tAPIFilename
-    set the itemDelimiter to "."
-    put "-API" after item -2 of tAPIFilename
-    set the itemDelimiter to ","
-
     replace "Helper-" with empty in tHelper
     replace ".md" with empty in tHelper
 
     put tHelpersFolder & "/" & tHelper into tHelperFolder
 
     if there is a folder tHelperFolder then
-      put url("binfile:" & tFilename) into tContent
-      put "#" && tHelper & cr & cr before tContent
+      put textDecode(url("binfile:" & tFilename), "utf8") into tContent
 
+      # Get helper API docs
       extractAPIDocsFromHelperFolder tHelperFolder, tAPIDocs, tAPIHandlerLinks
 
-      put textEncode(tAPIHandlerLinks & cr & cr & "<br>" & cr & cr & tAPIDocs, "utf8") into URL("binfile:" & tAPIFilename)
-      -- put cr & cr & "# API" & cr & cr & tAPIDocs after tContent
+      if tAPIDocs is not empty then
+        # Look for `# [API](#api)`. If found then insert API
+        put lineOffset("## API", tContent) into tLineNo
+        if tLineNo > 0 then
+          delete line tLineNo to -1 of tContent
+        end if
 
-      put tContent into url("binfile:" & tHelperFolder & "/README.md")
+        put "## API" & cr & cr & tAPIHandlerLinks & cr & cr & "<br>" & cr & cr & tAPIDocs after tContent
+
+        put textEncode(tContent, "utf8") into url("binfile:" & tFilename)
+      end if
+
+      put textEncode("#" && tHelper & cr & cr & tContent, "utf8") into url("binfile:" & tHelperFolder & "/README.md")
     end if
   end repeat
 
@@ -98,8 +101,10 @@ private command extractAPIDocsFromHelperFolder pHelperFolder, @rMarkdown, @rHand
 
     _extractDocs tFilename, tScript, tContent, tHandlerLinks
 
-    put tHandlerLinks & cr after rHandlerLinks
-    put tContent & cr & cr after rMarkdown
+    if tHandlerLinks is not empty then
+      put tHandlerLinks & cr after rHandlerLinks
+      put tContent & cr & cr after rMarkdown
+    end if
   end repeat
 
   return empty
