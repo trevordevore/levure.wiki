@@ -58,10 +58,10 @@ You can set an optional default preferences filename for all platforms and then 
 ```
 preferences filename:
   user:
-    default: com.mycompany.myapplication
-    macos:
-    windows: My Application.prefs
-    linux: My Application.prefs
+    default: My Application.prefs
+    macos: com.mycompany.myapplication
+    windows:
+    linux:
     ios:
     android:
 ```
@@ -70,11 +70,13 @@ Will cause your application to create and use these user preferences file names:
 
 | Platform | Preferences File Name |
 | ---- | ----------- |
-| Mac OS |  com.mycompany.myapplication |
-| Windows |  My Application Preferences |
-| Linux |  My Application Preferences |
-| iOS |  com.mycompany.myapplication |
-| Android |  com.mycompany.myapplication |
+| macOS |  com.mycompany.myapplication |
+| Windows |  My Application.prefs |
+| Linux |  My Application.prefs |
+| iOS |  My Application.prefs |
+| Android |  My Application.prefs |
+
+Note that in this example the `default:` preferences file name is used for all platforms except for macOS where it is overridden with the `macos:` file name.
 
 ## Set default preferences values
 
@@ -93,23 +95,10 @@ my preference 3: true
 While your application is running you can set an application preference to a value with the `appSetPref` command. If the preference does not already exist, it will be created and set to the value.
 
 ```
-appSetPref "my preference name", "my preference value"
+appSetPref "my preference 1", "a string value"
+appSetPref "my preference 2", 80
+appSetPref "my preference 3", false
 ```
-
-The full syntax is:
-
-```
-appSetPref <pKey>, <pValue>, <pUserOrShared>, <pType>
-```
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `pKey` |  Pass in name of preference to set. |
-| `pValue` |  Pass in value to set preference to. This can be a string or an array. |
-| `pUserOrShared` |  Pass in "shared" to set a pref in shared preferences. Leave empty for default behavior. |
-| `pType` |  Pass in "binary" to force pref to be stored as binary (OS X). By default if value contains NULL then it will be stored as binary. |
 
 ## Get a preference value
 
@@ -119,19 +108,7 @@ While your application is running you can get a preference value with the `appGe
 put appGetPref("my preference name") into tPreferenceValue
 ```
 
-The syntax is:
-
-```
-appGetPref(<pKey>)
-```
-
-**Returns:** Value of a preference.
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `pKey` |  Pass in name of preference whose value you want to get. |
+<br>
 
 ## API
 
