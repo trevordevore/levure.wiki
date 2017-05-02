@@ -304,6 +304,8 @@ put appSecurityBookmarkForRecentlyOpenedFile("articles", tFilename) into tSecuri
 
 The helper does not currently provide an API for working with security scoped filenames. You will need an external to help you manage them on macos.
 
+<br>
+
 ## API
 
 - [appAddToRecentlyOpened](#appAddToRecentlyOpened)

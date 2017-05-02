@@ -88,6 +88,8 @@ appSetNetworkTrafficLogFilters tFilter
 
 You can see what the current filters are by calling the `appGetNetworkTrafficLogFilters()` function.
 
+<br>
+
 ## API
 
 - [appAddLogType](#appAddLogType)
