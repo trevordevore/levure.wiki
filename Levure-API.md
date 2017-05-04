@@ -586,7 +586,7 @@ an external editor. The handler loads a stack into the IDE that starts a server 
 for requests notifying the server that a script only stack has been updated. The server will then update the script
 of the matching stack in memory.
 
-This handler is typically called in the `PreloadApplication` message that is sent to the `app` stack.
+This handler is typically called in the `InitializeApplication` message that is sent to the `app` stack.
 
 Currently Sublime Text is the only editor that will work using this setup. If you have the LiveCode language module
 installed for LiveCode then each time you save a LiveCode file in Sublime Text a request is sent to the server.

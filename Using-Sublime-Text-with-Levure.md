@@ -7,17 +7,13 @@
 * [Notifying LiveCode of script-only stack updates in Sublime Text](#notifying-livecode-of-script-only-stack-updates)
 
 ## Overview
-With the introduction of text based script-only stacks in LiveCode, and the ability to use them for object behaviors as well as libraries, it is now practical to write, edit, and manage all LiveCode scripts with a text editor such as Sublime Text. This article describes how to set up Sublime Text as a LiveCode script editor. As of March 18, 2017 Sublime Text is the only text editor where you can save LiveCode script files and the LiveCode IDE will update the script in memory. This allows you to edit in the text editor while working on your Levure application in the IDE.
+With the introduction of text based script-only stacks in LiveCode, and the ability to use them for object behaviors as well as libraries, it is now practical to write, edit, and manage all LiveCode scripts with a text editor such as Sublime Text. This article describes how to set up Sublime Text as a LiveCode script editor. As of March 18, 2017 Sublime Text is the only text editor that will notify the Levure IDE plug-in when saving a script only stack so that the script can be updated in memory. This allows you to edit in the text editor while working on your Levure application in the IDE.
 
 Levure provides support for Sublime Text in the following ways:
 
 * A LiveCode language package
 * A LiveCode linter
 * Integration of Sublime Text with LiveCode
-
-You can learn more about using Sublime Text with Levure here:
-
-* [Using Sublime Text with Levure](Using-Sublime-Text-with-Levure)
 
 ## Get Sublime Text
 
@@ -51,13 +47,13 @@ This screencast by Trevor DeVore shows you some settings you can change in your 
 
 The linter plug-in for SublimeLinter provides an interface for checking syntax for LiveCode scripts in Sublime Text. The linter will be used with files that are using the “LiveCode” syntax in Sublime Text.
 
-You can get the LiveCode linter and installation instruction here:
+You can get the LiveCode linter and installation instructions here:
 
 * [LiveCode linter for Sublime Text](https://github.com/trevordevore/sublimelinter-contrib-livecodelint)
 
 ## Notifying LiveCode of script only stack updates
 
-**Important** - you should only work on one Levure-based application open in Sublime Text and the LiveCode IDE at a time.
+**Important** - you should only work on one Levure-based application in Sublime Text and the LiveCode IDE at a time.
 
 In order for Sublime Text to notify LiveCode that a script has been updated three things need to be in place:
 
@@ -67,15 +63,15 @@ In order for Sublime Text to notify LiveCode that a script has been updated thre
 
 With the above setup the LiveCode IDE will be acting as a server and Sublime Text will be a client. Whenever you save a LiveCode file in Sublime Text a request will be sent from Sublime Text (the client) to the LiveCode IDE (the server). A Levure application script running in the LiveCode IDE will find the stack that was updated in Sublime Text and update the script in the IDE.
 
-A good place to call `levureLoadExternalEditorServer` is in the `PreloadApplication` command in the `app.livecodescript` stack file. For example:
+A good place to call `levureLoadExternalEditorServer` is in the `InitializeApplication` command in the `app.livecodescript` stack file. For example:
 
 ```
-command PreloadApplication
+command InitializeApplication
   # Listen for updates from Sublime Text
   if the environment is "development" then
     levureLoadExternalEditorServer
   end if
-end PreloadApplication
+end InitializeApplication
 ```
 
 ### Example Sublime Text project settings

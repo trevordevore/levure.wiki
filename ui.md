@@ -41,17 +41,15 @@ For the script-only stacks in the UI component's `behaviors` folder to load prop
 
 ## Update ui section in app.yml
 
-Whenever you add or remove UI components be sure to update the `ui` section of the `app.yml` file. This enables the framework to properly load your UI components at startup.
+The default `app.yml` file that is created for a new application will automatically load any `ui` components located in the `app/ui` folder. You will only need to update the `app.yml` file if you need to change the load order, the encryption setting, or if you have stored the `ui` component elsewhere. Here are some syntax examples:
 
 ```
 # app.yml
 ...
 ui:
-  1:
-    filename: [relative path to a specific component folder or a stack file within components folder]
+  - filename: [relative path to a specific component folder or a stack file within components folder]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for this stack.
-  2:
-    folder: [path to folder containing components]
+  - folder: [path to folder containing components]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
 ...
 ```
@@ -70,8 +68,7 @@ To load all UI components in the `ui` folder, specify this in your `app.yml`:
 
 ```
 ui:
-  1:
-    folder: ./ui
+  - folder: ./ui
 ```
 
 ### Example 2
@@ -82,8 +79,7 @@ For example, to load an `about` UI component, specify this in your `app.yml`:
 
 ```
 ui:
-  1:
-    folder: ./ui/about
+  - folder: ./ui/about
 ```
 
 ### Example 3
@@ -94,11 +90,9 @@ For example, if your application is encrypted with a password but you have a UI 
 
 ```
 ui:
-  1:
-    filename: ./ui/about/about.livecode
+  - filename: ./ui/about/about.livecode
     encrypt: false
-  2:
-    folder: ./ui
+  - folder: ./ui
 ```
 
 The stack you target with `filename` will be added to the list of stack files first along with the encryption setting. Then the folder of UI components will be loaded. The framework will see that the `ui/about/about.livecode` stack file has already been loaded and will skip it when loading the stack files in the `./ui` folder thus leaving it unencrypted.

@@ -4,8 +4,7 @@ In the following example the `filename` points to the actual extension module. T
 
 ```
 extensions:
-  1:
-    filename: extensions/animated_progress_dots.lcm
+  - filename: extensions/animated_progress_dots.lcm
     source: ../extensions_source/animated_progress_dots.lcb
 ```
 
@@ -15,13 +14,13 @@ If you have your extensions installed in your IDE user extensions folder and inc
 
 ## Targeting files in the LiveCode user extensions folder.
 
-You can use the `{{USER_EXTENSIONS}}` variable in a any path to use the value returned by `revEnvironmentCustomizationPath()` in the IDE. This allows you to store commonly used resources in your LiveCode User Extension folder.
+You can use the `[[USER_EXTENSIONS]]` variable in a any path to use the value returned by `revEnvironmentCustomizationPath()` in the IDE. This allows you to store commonly used resources in your LiveCode User Extension folder.
 
 ### Example:
 
 ```
 helpers:
-  1: {{USER_EXTENSIONS}}/Helpers"
+  - [[USER_EXTENSIONS]]/Helpers"
 ```
 
 ## file extensions example
@@ -35,13 +34,10 @@ file extensions:
 
 ```
 Media Files:
-    1:
-      name: All Supported Files
+    - name: All Supported Files
       extensions: png,gif,bmp,txt
-    2:
-      name: Text Files
+    - name: Text Files
       extensions: txt
-    3:
-      name: Image Files
+    - name: Image Files
       extensions: png,gif,bmp
 ```

@@ -13,19 +13,15 @@ Whenever you add frontscripts or backscripts be sure to update the corresponding
 # app.yml
 ...
 frontscripts:
-  1:
-    filename: [relative path to stack file within frontscripts folder]
+  - filename: [relative path to stack file within frontscripts folder]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for this stack.
-  2:
-    folder: [relative path a folder with frontscript stack files]
+  - folder: [relative path a folder with frontscript stack files]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
   ...
 backscripts:
-  1:
-    filename: [relative path to stack file within backscript folder]
+  - filename: [relative path to stack file within backscript folder]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for this stack.
-  2:
-    folder: [relative path a folder with backscript stack files]
+  - folder: [relative path a folder with backscript stack files]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
   ...
 ...

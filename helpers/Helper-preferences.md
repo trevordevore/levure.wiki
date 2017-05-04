@@ -19,10 +19,8 @@ The `levure/framework/helpers/preferences` helper provides an API for managing y
 # app.yml
 
 helpers:
-  1:
-    folder: ./helpers
-  2:
-    filename: {{FRAMEWORK}}/helpers/preferences
+  - folder: ./helpers
+  - filename: "[[FRAMEWORK]]/helpers/preferences"
 ```
 
 ## Specify the preferences file name
@@ -92,44 +90,44 @@ my preference 3: true
 
 ## Set a preference to a value
 
-While your application is running you can set an application preference to a value with the `appSetPref` command. If the preference does not already exist, it will be created and set to the value.
+While your application is running you can set an application preference to a value with the `prefsSetPref` command. If the preference does not already exist, it will be created and set to the value.
 
 ```
-appSetPref "my preference 1", "a string value"
-appSetPref "my preference 2", 80
-appSetPref "my preference 3", false
+prefsSetPref "my preference 1", "a string value"
+prefsSetPref "my preference 2", 80
+prefsSetPref "my preference 3", false
 ```
 
 ## Get a preference value
 
-While your application is running you can get a preference value with the `appGetPref` function.
+While your application is running you can get a preference value with the `prefsGetPref` function.
 
 ```
-put appGetPref("my preference name") into tPreferenceValue
+put prefsGetPref("my preference name") into tPreferenceValue
 ```
 
 <br>
 
 ## API
 
-- [appGetDefaultPrefs](#appGetDefaultPrefs)
-- [appGetPref](#appGetPref)
-- [appGetPreferenceFile](#appGetPreferenceFile)
-- [appPrefIsSet](#appPrefIsSet)
-- [appReloadPrefs](#appReloadPrefs)
+- [prefsGetDefaults](#prefsGetDefaults)
+- [prefsGetPref](#prefsGetPref)
+- [prefsGetPreferenceFile](#prefsGetPreferenceFile)
+- [prefsIsPrefSet](#prefsIsPrefSet)
+- [prefsReload](#prefsReload)
 >
-- [appResetPrefs](#appResetPrefs)
-- [appSavePrefs](#appSavePrefs)
-- [appSetPref](#appSetPref)
+- [prefsReset](#prefsReset)
+- [prefsSave](#prefsSave)
+- [prefsSetPref](#prefsSetPref)
 
 
 <br>
 
-## <a name="appGetDefaultPrefs"></a>appGetDefaultPrefs
+## <a name="prefsGetDefaults"></a>prefsGetDefaults
 
 **Type**: function
 
-**Syntax**: `appGetDefaultPrefs(<pUserOrShared>)`
+**Syntax**: `prefsGetDefaults(<pUserOrShared>)`
 
 **Summary**: Returns the entire array of default preferences.
 
@@ -143,11 +141,11 @@ put appGetPref("my preference name") into tPreferenceValue
 
 <br>
 
-## <a name="appGetPref"></a>appGetPref
+## <a name="prefsGetPref"></a>prefsGetPref
 
 **Type**: function
 
-**Syntax**: `appGetPref(<pKey>,<pUserOrShared>)`
+**Syntax**: `prefsGetPref(<pKey>,<pUserOrShared>)`
 
 **Summary**: Gets an application preference.
 
@@ -162,11 +160,11 @@ put appGetPref("my preference name") into tPreferenceValue
 
 <br>
 
-## <a name="appGetPreferenceFile"></a>appGetPreferenceFile
+## <a name="prefsGetPreferenceFile"></a>prefsGetPreferenceFile
 
 **Type**: function
 
-**Syntax**: `appGetPreferenceFile(<pUserOrShared>)`
+**Syntax**: `prefsGetPreferenceFile(<pUserOrShared>)`
 
 **Summary**: Returns the file where preferences are stored.
 
@@ -186,11 +184,11 @@ then empty will be returned.
 
 <br>
 
-## <a name="appPrefIsSet"></a>appPrefIsSet
+## <a name="prefsIsPrefSet"></a>prefsIsPrefSet
 
 **Type**: function
 
-**Syntax**: `appPrefIsSet(<pKey>,<pUserOrShared>)`
+**Syntax**: `prefsIsPrefSet(<pKey>,<pUserOrShared>)`
 
 **Summary**: Checks if a preference has been set on the computer the application is running on.
 
@@ -205,11 +203,11 @@ then empty will be returned.
 
 <br>
 
-## <a name="appReloadPrefs"></a>appReloadPrefs
+## <a name="prefsReload"></a>prefsReload
 
 **Type**: command
 
-**Syntax**: `appReloadPrefs <pUserOrShared>`
+**Syntax**: `prefsReload <pUserOrShared>`
 
 **Summary**: Reloads preferences from the file on disk.
 
@@ -232,11 +230,11 @@ APIs.
 
 <br>
 
-## <a name="appResetPrefs"></a>appResetPrefs
+## <a name="prefsReset"></a>prefsReset
 
 **Type**: command
 
-**Syntax**: `appResetPrefs <pUserOrShared>`
+**Syntax**: `prefsReset <pUserOrShared>`
 
 **Summary**: Resets all values in in preferences to empty.
 
@@ -258,11 +256,11 @@ Note that on OS X this command currently does not work.
 
 <br>
 
-## <a name="appSavePrefs"></a>appSavePrefs
+## <a name="prefsSave"></a>prefsSave
 
 **Type**: command
 
-**Syntax**: `appSavePrefs <pUserOrShared>`
+**Syntax**: `prefsSave <pUserOrShared>`
 
 **Summary**: Saves preferences to disk.
 
@@ -282,11 +280,11 @@ store changes on disk use this command.
 
 <br>
 
-## <a name="appSetPref"></a>appSetPref
+## <a name="prefsSetPref"></a>prefsSetPref
 
 **Type**: command
 
-**Syntax**: `appSetPref <pKey>,<pValue>,<pUserOrShared>,<pType>`
+**Syntax**: `prefsSetPref <pKey>,<pValue>,<pUserOrShared>,<pType>`
 
 **Summary**: Sets an application preference.
 

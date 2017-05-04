@@ -1,7 +1,7 @@
 The Logger helper provides an API for managing how debug messages are logged in an application. It provides the following features:
 
 * Sends log output to `console`, a file, or a field.
-* Optionally logs libURL messages, `put` statements with no target, `log` messages in LiveCode Builder modules, and messages logged using the `appLogMsg` command.
+* Optionally logs libURL messages, `put` statements with no target, `log` messages in LiveCode Builder modules, and messages logged using the `loggerLogMsg` command.
 * Allows regex patterns to be defined for replacing content in libURL messages. This allows you to remove sensitive data if need be.
 
 ## Contents
@@ -19,10 +19,8 @@ To add the Logger helper to your application add it under the `helpers` section 
 # app.yml
 
 helpers:
-  1:
-    folder: ./helpers
-  2:
-    filename: {{FRAMEWORK}}/helpers/logger
+  - folder: ./helpers
+  - filename: "[[FRAMEWORK]]/helpers/logger"
 ```
 
 ## Configuring Logging
@@ -38,79 +36,79 @@ You can specify which categories of messages will be logged. The categories are 
 
 |  Category  |  Description  |
 |------------|---------------|
-| `developer` | messages logged with `appLogMsg`|
+| `developer` | messages logged with `loggerLogMsg`|
 | `network` | messages logged by libURL |
 | `msg` | `put` messages with no target |
 | `extensions` | `log` messages from LiveCode builder extensions. |
 
 There are two commands you can use to configure the types of messages to log:
 
-* `appSetLogTypes pTypes`: Pass in a comma-delimted list of types of messages to log.
-* `appAddLogType pType`: Specify that a specific type of message should be logged.
+* `loggerSetTypes pTypes`: Pass in a comma-delimted list of types of messages to log.
+* `loggerAddType pType`: Specify that a specific type of message should be logged.
 
-You can also remove a type of message from logging by calling `appRemoveLogType pType`. `appGetLogTypes()` returns a CR-delimited list of types that are being logged.
+You can also remove a type of message from logging by calling `loggerRemoveType pType`. `loggerGetTypes()` returns a CR-delimited list of types that are being logged.
 
 ```
 # Only log developer and internet log messages
-appSetLogTypes "developer,network"
+loggerSetTypes "developer,network"
 ```
 
 ### Specifying where to log messages
 
-Call `appSetLogTarget pTarget` to specify where messages should be logged to. Set the target to `console`, `<filename>`, or the long id  of a field. If the value is empty then messages will be discarded without logging them anywhere.
+Call `loggerSetTarget pTarget` to specify where messages should be logged to. Set the target to `console`, `<filename>`, or the long id  of a field. If the value is empty then messages will be discarded without logging them anywhere.
 
 Examples:
 
 ```
-appSetLogTarget "console"
-appSetLogTarget specialFolderPath("desktop") & "/log_file.txt"
-sppSetLogTarget the long id of field "Log" of me
+loggerSetTarget "console"
+loggerSetTarget specialFolderPath("desktop") & "/log_file.txt"
+loggerSetTarget the long id of field "Log" of me
 ```
 
-You can check where log messages are being sent using the `appGetLogTarget()` function.
+You can check where log messages are being sent using the `loggerGetTarget()` function.
 
 ## Logging your own messages
 
-Call `appLogMsg pMsg` to log messages. Calls to `appLogMsg` can be added to your code to help troubleshoot issues in your application when it is running on a user's computer. Logging can be turned off by default but you provide a way for user's to turn logging on. When the user turns logging on in your application than all `appLogMsg` handler calls when add troubleshooting information to the log file.
+Call `loggerLogMsg pMsg` to log messages. Calls to `loggerLogMsg` can be added to your code to help troubleshoot issues in your application when it is running on a user's computer. Logging can be turned off by default but you provide a way for user's to turn logging on. When the user turns logging on in your application than all `loggerLogMsg` handler calls when add troubleshooting information to the log file.
 
 ## Filtering network traffic
 
-Logging internet traffic can be useful when troubleshooting certain issues. You or your customers may have sensitive information the is passing through libURL. libURL log messages will run the regex filters specified using `appSetNetworkTrafficLogFilters` on any data prior to adding the data to the log. Use this feature to remove the sensitive data before it is ever stored in your log files.
+Logging internet traffic can be useful when troubleshooting certain issues. You or your customers may have sensitive information the is passing through libURL. libURL log messages will run the regex filters specified using `loggerSetNetworkTrafficFilters` on any data prior to adding the data to the log. Use this feature to remove the sensitive data before it is ever stored in your log files.
 
 ### Example:
 
 ```
 # Remove username/password from url
 put ":\/\/[^:]*:([^@]*)@" & tab & "://USERNAME:PASSWORD@" into tFilter
-appSetNetworkTrafficLogFilters tFilter
+loggerSetNetworkTrafficFilters tFilter
 ```
 
 
-You can see what the current filters are by calling the `appGetNetworkTrafficLogFilters()` function.
+You can see what the current filters are by calling the `loggerGetNetworkTrafficFilters()` function.
 
 <br>
 
 ## API
 
-- [appAddLogType](#appAddLogType)
-- [appGetLogTarget](#appGetLogTarget)
-- [appGetLogTypes](#appGetLogTypes)
-- [appGetNetworkTrafficLogFilters](#appGetNetworkTrafficLogFilters)
-- [appLogMsg](#appLogMsg)
+- [loggerAddType](#loggerAddType)
+- [loggerGetNetworkTrafficFilters](#loggerGetNetworkTrafficFilters)
+- [loggerGetTarget](#loggerGetTarget)
+- [loggerGetTypes](#loggerGetTypes)
+- [loggerLogMsg](#loggerLogMsg)
 >
-- [appRemoveLogType](#appRemoveLogType)
-- [appSetLogTarget](#appSetLogTarget)
-- [appSetLogTypes](#appSetLogTypes)
-- [appSetNetworkTrafficLogFilters](#appSetNetworkTrafficLogFilters)
+- [loggerRemoveType](#loggerRemoveType)
+- [loggerSetNetworkTrafficFilters](#loggerSetNetworkTrafficFilters)
+- [loggerSetTarget](#loggerSetTarget)
+- [loggerSetTypes](#loggerSetTypes)
 
 
 <br>
 
-## <a name="appAddLogType"></a>appAddLogType
+## <a name="loggerAddType"></a>loggerAddType
 
 **Type**: command
 
-**Syntax**: `appAddLogType <pType>`
+**Syntax**: `loggerAddType <pType>`
 
 **Summary**: Start logging a specific message type.
 
@@ -124,11 +122,21 @@ You can see what the current filters are by calling the `appGetNetworkTrafficLog
 
 <br>
 
-## <a name="appGetLogTarget"></a>appGetLogTarget
+## <a name="loggerGetNetworkTrafficFilters"></a>loggerGetNetworkTrafficFilters
 
 **Type**: function
 
-**Syntax**: `appGetLogTarget()`
+**Syntax**: `loggerGetNetworkTrafficFilters()`
+
+**Summary**: Returns the list of filters that are being applied to libURL messages.
+
+<br>
+
+## <a name="loggerGetTarget"></a>loggerGetTarget
+
+**Type**: function
+
+**Syntax**: `loggerGetTarget()`
 
 **Summary**: Returns the current target where log messages are sent.
 
@@ -136,11 +144,11 @@ You can see what the current filters are by calling the `appGetNetworkTrafficLog
 
 <br>
 
-## <a name="appGetLogTypes"></a>appGetLogTypes
+## <a name="loggerGetTypes"></a>loggerGetTypes
 
 **Type**: function
 
-**Syntax**: `appGetLogTypes()`
+**Syntax**: `loggerGetTypes()`
 
 **Summary**: Returns the types of messages that are being logged.
 
@@ -148,21 +156,11 @@ You can see what the current filters are by calling the `appGetNetworkTrafficLog
 
 <br>
 
-## <a name="appGetNetworkTrafficLogFilters"></a>appGetNetworkTrafficLogFilters
-
-**Type**: function
-
-**Syntax**: `appGetNetworkTrafficLogFilters()`
-
-**Summary**: Returns the list of filters that are being applied to libURL messages.
-
-<br>
-
-## <a name="appLogMsg"></a>appLogMsg
+## <a name="loggerLogMsg"></a>loggerLogMsg
 
 **Type**: command
 
-**Syntax**: `appLogMsg <pMsg>`
+**Syntax**: `loggerLogMsg <pMsg>`
 
 **Summary**: Logs a message. The message is of type `developer`.
 
@@ -176,11 +174,11 @@ You can see what the current filters are by calling the `appGetNetworkTrafficLog
 
 <br>
 
-## <a name="appRemoveLogType"></a>appRemoveLogType
+## <a name="loggerRemoveType"></a>loggerRemoveType
 
 **Type**: command
 
-**Syntax**: `appRemoveLogType <pType>`
+**Syntax**: `loggerRemoveType <pType>`
 
 **Summary**: Stop logging a specific message type.
 
@@ -194,11 +192,33 @@ You can see what the current filters are by calling the `appGetNetworkTrafficLog
 
 <br>
 
-## <a name="appSetLogTarget"></a>appSetLogTarget
+## <a name="loggerSetNetworkTrafficFilters"></a>loggerSetNetworkTrafficFilters
 
 **Type**: command
 
-**Syntax**: `appSetLogTarget <pTarget>`
+**Syntax**: `loggerSetNetworkTrafficFilters <pFilters>`
+
+**Summary**: Registers regex filters that will be applied to libURL messages that are logged.
+
+**Returns**: Empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pFilters` |  A CR-delimited list of filters to apply to libURL messages. Each line is a tab-delimited list where item 1 is a regex pattern and item 2 is the value to use as a replacement. |
+
+**Description**:
+
+You can set network traffic log filters to remove sensitive data from logs that you generate.
+
+<br>
+
+## <a name="loggerSetTarget"></a>loggerSetTarget
+
+**Type**: command
+
+**Syntax**: `loggerSetTarget <pTarget>`
 
 **Summary**: Sets the field where log messages will be sent.
 
@@ -216,11 +236,11 @@ You can target the "console", a file, or a field. "console" writes the log messa
 
 <br>
 
-## <a name="appSetLogTypes"></a>appSetLogTypes
+## <a name="loggerSetTypes"></a>loggerSetTypes
 
 **Type**: command
 
-**Syntax**: `appSetLogTypes <pTypes>`
+**Syntax**: `loggerSetTypes <pTypes>`
 
 **Summary**: Set the type of messages to log.
 
@@ -236,32 +256,10 @@ You can target the "console", a file, or a field. "console" writes the log messa
 
 Use this command to filter the types of messages that are logged.
 
-`developer`: Any message logged using `appLogMsg`.
+`developer`: Any message logged using `loggerLogMsg`.
 `network`: Messages logged by libURL.
 `msg`: Any `put` statements that do not have a target. E.g. `put "testing"`
 `extensions`: Messages logged by an extension using the `log` command in LiveCode Builder.
-
-<br>
-
-## <a name="appSetNetworkTrafficLogFilters"></a>appSetNetworkTrafficLogFilters
-
-**Type**: command
-
-**Syntax**: `appSetNetworkTrafficLogFilters <pFilters>`
-
-**Summary**: Registers regex filters that will be appliedd to libURL messages that are logged.
-
-**Returns**: Empty
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `pFilters` |  A CR-delimited list of filters to apply to libURL messages. Each line is a tab-delimited list where item 1 is a regex pattern and item 2 is the value to use as a replacement. |
-
-**Description**:
-
-You can set network traffic log filters to remove sensitive data from logs that you generate.
 
 
 

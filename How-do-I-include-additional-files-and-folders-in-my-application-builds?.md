@@ -1,4 +1,4 @@
-To include additional files and folders in your application builds created using `levurePackageApplication`, for example database and media files, use the `copy files` section in `app.yml`. `copy files` is part of the `build profiles` section. This allows you to target the files and folders you want to copy in a very general or very specific way. 
+To include additional files and folders in your application builds created using `levurePackageApplication`, for example database and media files, use the `copy files` section in `app.yml`. `copy files` is part of the `build profiles` section. This allows you to target the files and folders you want to copy in a very general or very specific way.
 
 ```
 # app.yml
@@ -28,8 +28,7 @@ build profiles:
   all profiles:
     copy files:
       all platforms:
-        1:
-          filename: assets
+        - filename: assets
 ```
 
 IMPORTANT: Do not use the "Copy Files" pane in the LiveCode Standalone Application Settings, because it may not copy nested folders and subfolders properly. Always use the `copy files` section in `app.yml` to include additional files and folders in your builds.
@@ -60,10 +59,8 @@ build profiles:
   all profiles:
     copy files:
       all platforms:
-        1:
-          filename: ./file_to_copy_1.ext
-        2:
-          filename: ./file_to_copy_2.ext
+        - filename: ./file_to_copy_1.ext
+        - filename: ./file_to_copy_2.ext
       macos:
       windows:
       linux:
@@ -82,11 +79,9 @@ build profiles:
       windows:
       linux:
       ios:
-        1:
-          filename: ./file_to_copy_1.ext
+        - filename: ./file_to_copy_1.ext
       android:
-        1:
-          filename: ./file_to_copy_2.ext
+        - filename: ./file_to_copy_2.ext
 ```
 
 ## Include files in nested folders in app folder
@@ -110,11 +105,9 @@ build profiles:
   all profiles:
     copy files:
       all platforms:
-        1:
-          filename: ./nested_folder_1/file_to_copy_1.ext
+        - filename: ./nested_folder_1/file_to_copy_1.ext
           destination: ./nested_folder_1
-        2:
-          filename: ./nested_folder_2/sub_folder/file_to_copy_2.ext
+        - filename: ./nested_folder_2/sub_folder/file_to_copy_2.ext
           destination: ./nested_folder_2/sub_folder
       macos:
       windows:
@@ -141,10 +134,8 @@ build profiles:
   all profiles:
     copy files:
       all platforms:
-        1:
-          filename: ./folder_to_copy_1
-        2:
-          filename: ./folder_to_copy_2
+        - filename: ./folder_to_copy_1
+        - filename: ./folder_to_copy_2
       macos:
       windows:
       linux:
@@ -172,11 +163,9 @@ build profiles:
   all profiles:
     copy files:
       all platforms:
-        1:
-          filename: ./nested_folder/sub_folder_to_copy_1
+        - filename: ./nested_folder/sub_folder_to_copy_1
           destination: ./nested_folder
-        2:
-          filename: ./nested_folder/sub_folder_to_copy_2
+        - filename: ./nested_folder/sub_folder_to_copy_2
           destination: ./nested_folder
       macos:
       windows:
@@ -189,7 +178,7 @@ NOTE: The above settings will only copy `sub_folder_to_copy_1` and `sub_folder_t
 
 ## Copy files into the folder where the application is being packaged
 
-For situations where you need to copy files into the folder where the application is being packaged use the `package folder` section. This will place files one level above the folders where the operating system-specific builds are placed. 
+For situations where you need to copy files into the folder where the application is being packaged use the `package folder` section. This will place files one level above the folders where the operating system-specific builds are placed.
 
 To copy specific files stored outside of the `app` folder into the target packaging folder...
 
@@ -209,10 +198,8 @@ build profiles:
   all profiles:
     copy files:
       package folder:
-        1:
-          filename: ../build files/psvince.dll
-        2:
-          filename: ../build files/MyApp.iss
+        - filename: ../build files/psvince.dll
+        - filename: ../build files/MyApp.iss
 ```
 
 The above example copies files for buildling a Windows installer using Inno Setup.

@@ -10,11 +10,9 @@ Whenever you add or remove library stacks be sure to update the `libraries` sect
 # app.yml
 ...
 libraries:
-  1:
-    filename: [relative path to stack file within libraries folder]
+  - filename: [relative path to stack file within libraries folder]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for this stack.
-  2:
-    folder: [relative path a folder with library stack files]
+  - folder: [relative path a folder with library stack files]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
     ...
 ...
@@ -24,8 +22,6 @@ libraries:
 
 ```
 libraries:
-  1:
-    filename: ../../shared/mylibrary.livecodescript
-  2:
-    folder: ./libraries
+  - filename: ../../shared/mylibrary.livecodescript
+  - folder: ./libraries
 ```

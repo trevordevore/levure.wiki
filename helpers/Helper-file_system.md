@@ -1,4 +1,4 @@
-The Files and URLs helper adds support for managing files and url protocols. It adds the following features:
+The File System helper adds support for managing files and url protocols. It adds the following features:
 
 * Allows you to define file extensions that your application supports.
 * Allows you to organize file extensions into groups that can be used with the `answer file with type` command in LiveCode.
@@ -9,7 +9,7 @@ The Files and URLs helper adds support for managing files and url protocols. It 
 
 ## Contents
 
-* [Activate the Files and URLs framework helper](#activate-the-files-and-urls-framework-helper)
+* [Activate the File System framework helper](#activate-the-file-system-framework-helper)
 * [Configuration](#configuration)
   * [file extensions](#file-extensions)
   * [file extension groups](#file-extension-groups)
@@ -18,18 +18,16 @@ The Files and URLs helper adds support for managing files and url protocols. It 
 * [Recent Files](#recent-files)
 * [API](#api)
 
-## Activate the Files and URLs framework helper
+## Activate the File System framework helper
 
-To add the Files and URLs helper to your application add it under the `helpers` section of the `app.yml` file:
+To add the File System helper to your application add it under the `helpers` section of the `app.yml` file:
 
 ```
 # app.yml
 
 helpers:
-  1:
-    folder: ./helpers
-  2:
-    filename: {{FRAMEWORK}}/helpers/files_and_urls
+  - folder: ./helpers
+  - filename: "[[FRAMEWORK]]/helpers/files_and_urls"
 ```
 
 ## Configuration
@@ -49,8 +47,7 @@ file extensions:
   [Type]: [Extensions (comma-delimited)]
 file extension groups:
   [Group Name]:
-    1:
-      name: [Category Name]
+    - name: [Category Name]
       extensions: [Extensions (comma-delimited)]
     ...
 url protocols:
@@ -108,14 +105,11 @@ Example entry in `app.yml`:
 ```
 file extension groups:
   Media Files:
-    1:
-      name: All Files
+    - name: All Files
       extensions: jpg,jpeg,png,bmp,gif,mp4,mp3
-    2:
-      name: Image Files
+    - name: Image Files
       extensions: jpg,jpeg,png,bmp,gif
-    3:
-      name: Audio Files
+    - name: Audio Files
       extensions: mp4,mp3
 ```
 
@@ -200,7 +194,7 @@ Note: On OS X you need to manually add your protocol to the `Info.plist` file.
 
 ## Processing requests to open files or urls
 
-By configuring `file extensions` the Files and URLs helper can help you process requests to open supported files. The helper does two things:
+By configuring `file extensions` the File System helper can help you process requests to open supported files. The helper does two things:
 
 1. Creates a list of supported files that were passed to the application on the command line.
 2. Sends the `ProcessFiles` message to `app.yml` whenever the operating system requests that your application open a supported file.
@@ -255,7 +249,7 @@ end ProcessURL
 
 ## Recent Files
 
-The Files and URLs helper API provides handlers to help manage lists of recent files that your application has opened. There are handlers to add and remove files from a list as well as generate a string suitable for displaying a *File** > **Recent Files** menu.
+The File System helper API provides handlers to help manage lists of recent files that your application has opened. There are handlers to add and remove files from a list as well as generate a string suitable for displaying a *File** > **Recent Files** menu.
 
 **Important**: The recent files API handlers assume the presence of the Preferences helper.
 
@@ -308,34 +302,52 @@ The helper does not currently provide an API for working with security scoped fi
 
 ## API
 
-- [appAddToRecentlyOpened](#appAddToRecentlyOpened)
-- [appFileDialogTypeFilterFromExtension](#appFileDialogTypeFilterFromExtension)
-- [appFileDialogTypeFilterFromGroup](#appFileDialogTypeFilterFromGroup)
-- [appFileExtensionGroupExtensions](#appFileExtensionGroupExtensions)
-- [appFileExtensionGroupExtensionsForCategory](#appFileExtensionGroupExtensionsForCategory)
->
-- [appFileExtensionsForTypes](#appFileExtensionsForTypes)
-- [appFilesToProcessOnOpen](#appFilesToProcessOnOpen)
 - [appleEvent](#appleEvent)
-- [appRecentlyOpened](#appRecentlyOpened)
-- [appRecentlyOpenedMenuText](#appRecentlyOpenedMenuText)
+- [fileSystemAddToRecentlyOpened](#fileSystemAddToRecentlyOpened)
+- [fileSystemFileDialogTypeFilterFromExtension](#fileSystemFileDialogTypeFilterFromExtension)
+- [fileSystemFileDialogTypeFilterFromGroup](#fileSystemFileDialogTypeFilterFromGroup)
+- [fileSystemFileExtensionGroupExtensions](#fileSystemFileExtensionGroupExtensions)
 >
-- [appRegisterURLProtocol](#appRegisterURLProtocol)
-- [appRemoveFromRecentlyOpened](#appRemoveFromRecentlyOpened)
-- [appSecurityBookmarkForRecentlyOpenedFile](#appSecurityBookmarkForRecentlyOpenedFile)
-- [appSetMaxRecentFiles](#appSetMaxRecentFiles)
-- [appURLsToProcessOnOpen](#appURLsToProcessOnOpen)
+- [fileSystemFileExtensionGroupExtensionsForCategory](#fileSystemFileExtensionGroupExtensionsForCategory)
+- [fileSystemFileExtensionsForTypes](#fileSystemFileExtensionsForTypes)
+- [fileSystemFilesToProcessOnOpen](#fileSystemFilesToProcessOnOpen)
+- [fileSystemRecentlyOpened](#fileSystemRecentlyOpened)
+- [fileSystemRecentlyOpenedMenuText](#fileSystemRecentlyOpenedMenuText)
+>
+- [fileSystemRegisterURLProtocol](#fileSystemRegisterURLProtocol)
+- [fileSystemRemoveFromRecentlyOpened](#fileSystemRemoveFromRecentlyOpened)
+- [fileSystemSecurityBookmarkForRecentlyOpenedFile](#fileSystemSecurityBookmarkForRecentlyOpenedFile)
+- [fileSystemSetMaxRecentFiles](#fileSystemSetMaxRecentFiles)
+- [fileSystemURLsToProcessOnOpen](#fileSystemURLsToProcessOnOpen)
 >
 - [ProcessCommandLineParameters](#ProcessCommandLineParameters)
 
 
 <br>
 
-## <a name="appAddToRecentlyOpened"></a>appAddToRecentlyOpened
+## <a name="appleEvent"></a>appleEvent
 
 **Type**: command
 
-**Syntax**: `appAddToRecentlyOpened <pCategory>,<pFile>,<pTag>,<pSecurityBookmark>`
+**Syntax**: `appleEvent <pClass>,<pID>,<pSender>`
+
+**Summary**: Processes files and urls that are sent to the application via appleEvents on macOS.
+
+**Description**:
+
+On macOS appleEvents are sent when an application should open a file or url. URLs and supported files
+will be extracted from the message. If the application is running then `ProcessFiles` or `ProcessURL`
+will be sent to the `app` stack. If the application is still loading then the files and urls will
+be accessible using the `fileSystemFilesToProcessOnOpen()` and `fileSystemURLsToProcessOnOpen()` functions.
+
+
+<br>
+
+## <a name="fileSystemAddToRecentlyOpened"></a>fileSystemAddToRecentlyOpened
+
+**Type**: command
+
+**Syntax**: `fileSystemAddToRecentlyOpened <pCategory>,<pFile>,<pTag>,<pSecurityBookmark>`
 
 **Summary**: Adds a file to the list of recently opened files for a specific category.
 
@@ -347,7 +359,7 @@ The helper does not currently provide an API for working with security scoped fi
 |:---- |:----------- |
 | `pCategory` |  The category to add the file to. This is simply a string that helps you organize multiple lists of recent files. |
 | `pFile` |  The full path to the file to add to the recent file list. |
-| `pTag` |  This will be used as the tag in the menu that is generated by appRecentlyOpenedMenuText. If empty then pFile is used. A tag can be useful if you are opening something other than a file. For example, perhaps it is a database record and you want to store the record id. |
+| `pTag` |  This will be used as the tag in the menu that is generated by fileSystemRecentlyOpenedMenuText. If empty then pFile is used. A tag can be useful if you are opening something other than a file. For example, perhaps it is a database record and you want to store the record id. |
 | `pSecurityBookmark` |  Pass in any security related bookmark data. Security bookmarks are required when opening a file in a sandboxed environment on macos. This will be stored with the entry as it may be needed to open the file. |
 
 **Description**:
@@ -357,11 +369,11 @@ Calling this handler will save preferences.
 
 <br>
 
-## <a name="appFileDialogTypeFilterFromExtension"></a>appFileDialogTypeFilterFromExtension
+## <a name="fileSystemFileDialogTypeFilterFromExtension"></a>fileSystemFileDialogTypeFilterFromExtension
 
 **Type**: function
 
-**Syntax**: `appFileDialogTypeFilterFromExtension(<pExtensionName>)`
+**Syntax**: `fileSystemFileDialogTypeFilterFromExtension(<pExtensionName>)`
 
 **Summary**: Creates a file type filter string from an extension that is suitable for use with `ask file with type`.
 
@@ -390,18 +402,18 @@ file extensions:
   JPEG File: jpeg,jpg
 
 #
-put appFileDialogTypeFilterFromExtension("JPEG File") into theTypeFilter
+put fileSystemFileDialogTypeFilterFromExtension("JPEG File") into theTypeFilter
 ask files "Select JPEG Files" with theTypeFilter
 
 ```
 
 <br>
 
-## <a name="appFileDialogTypeFilterFromGroup"></a>appFileDialogTypeFilterFromGroup
+## <a name="fileSystemFileDialogTypeFilterFromGroup"></a>fileSystemFileDialogTypeFilterFromGroup
 
 **Type**: function
 
-**Syntax**: `appFileDialogTypeFilterFromGroup(<pFileExtGroupName>)`
+**Syntax**: `fileSystemFileDialogTypeFilterFromGroup(<pFileExtGroupName>)`
 
 **Summary**: Creates a file type filter string from a file extension group that is suitable for use with `ask file with type`.
 
@@ -430,15 +442,16 @@ GIF file|gif|GIF
 # app.yml
 file extension groups:
   Media Files:
+    - name: All Files
 ```
 
 <br>
 
-## <a name="appFileExtensionGroupExtensions"></a>appFileExtensionGroupExtensions
+## <a name="fileSystemFileExtensionGroupExtensions"></a>fileSystemFileExtensionGroupExtensions
 
 **Type**: function
 
-**Syntax**: `appFileExtensionGroupExtensions(<pFileExtGroupName>)`
+**Syntax**: `fileSystemFileExtensionGroupExtensions(<pFileExtGroupName>)`
 
 **Summary**: Returns a list of file extensions for a File Type Filter Group.
 
@@ -452,7 +465,7 @@ file extension groups:
 
 **Example**:
 ```
-put appFileExtensionGroupExtensions("Select Image", "Image Files") into theExtensions
+put fileSystemFileExtensionGroupExtensions("Select Image", "Image Files") into theExtensions
 jpeg
 jpg
 png
@@ -463,11 +476,11 @@ gif
 
 <br>
 
-## <a name="appFileExtensionGroupExtensionsForCategory"></a>appFileExtensionGroupExtensionsForCategory
+## <a name="fileSystemFileExtensionGroupExtensionsForCategory"></a>fileSystemFileExtensionGroupExtensionsForCategory
 
 **Type**: function
 
-**Syntax**: `appFileExtensionGroupExtensionsForCategory(<pFileExtGroupName>,<pCategoryName>)`
+**Syntax**: `fileSystemFileExtensionGroupExtensionsForCategory(<pFileExtGroupName>,<pCategoryName>)`
 
 **Summary**: Returns a list of extensions for a specific category within a file extension group.
 
@@ -485,15 +498,16 @@ gif
 # app.yml
 file extension groups:
   Media Files:
+    - name: All Files
 ```
 
 <br>
 
-## <a name="appFileExtensionsForTypes"></a>appFileExtensionsForTypes
+## <a name="fileSystemFileExtensionsForTypes"></a>fileSystemFileExtensionsForTypes
 
 **Type**: function
 
-**Syntax**: `appFileExtensionsForTypes(<pTypes>)`
+**Syntax**: `fileSystemFileExtensionsForTypes(<pTypes>)`
 
 **Summary**: Returns a CR delimited list of extensions associated with a given type.
 
@@ -514,7 +528,7 @@ file extensions:
 You can get a list of JPEG extensions using the following code:
 
 ```
-put appFileExtensionsForTypes("jpeg file") into tExtensions
+put fileSystemFileExtensionsForTypes("jpeg file") into tExtensions
 ```
 
 `tExtensions` now contains the following value:
@@ -527,11 +541,11 @@ jpg
 
 <br>
 
-## <a name="appFilesToProcessOnOpen"></a>appFilesToProcessOnOpen
+## <a name="fileSystemFilesToProcessOnOpen"></a>fileSystemFilesToProcessOnOpen
 
 **Type**: function
 
-**Syntax**: `appFilesToProcessOnOpen()`
+**Syntax**: `fileSystemFilesToProcessOnOpen()`
 
 **Summary**: Returns a list of files that the operating system passed to your application at launch.
 
@@ -546,29 +560,11 @@ in the `app.yml` file.
 
 <br>
 
-## <a name="appleEvent"></a>appleEvent
-
-**Type**: command
-
-**Syntax**: `appleEvent <pClass>,<pID>,<pSender>`
-
-**Summary**: Processes files and urls that are sent to the application via appleEvents on macOS.
-
-**Description**:
-
-On macOS appleEvents are sent when an application should open a file or url. URLs and supported files
-will be extracted from the message. If the application is running then `ProcessFiles` or `ProcessURL`
-will be sent to the `app` stack. If the application is still loading then the files and urls will
-be accessible using the `appFilesToProcessOnOpen()` and `appURLsToProcessOnOpen()` functions.
-
-
-<br>
-
-## <a name="appRecentlyOpened"></a>appRecentlyOpened
+## <a name="fileSystemRecentlyOpened"></a>fileSystemRecentlyOpened
 
 **Type**: function
 
-**Syntax**: `appRecentlyOpened(<pCategory>,<pShortVersion>)`
+**Syntax**: `fileSystemRecentlyOpened(<pCategory>,<pShortVersion>)`
 
 **Summary**: Returns a list of recently opened files for a particular category.
 
@@ -583,11 +579,11 @@ be accessible using the `appFilesToProcessOnOpen()` and `appURLsToProcessOnOpen(
 
 <br>
 
-## <a name="appRecentlyOpenedMenuText"></a>appRecentlyOpenedMenuText
+## <a name="fileSystemRecentlyOpenedMenuText"></a>fileSystemRecentlyOpenedMenuText
 
 **Type**: function
 
-**Syntax**: `appRecentlyOpenedMenuText(<pCategory>)`
+**Syntax**: `fileSystemRecentlyOpenedMenuText(<pCategory>)`
 
 **Summary**: Returns a list of recently opened files for a particular category which has been encoded for display in a menu.
 
@@ -607,11 +603,11 @@ for display in a menu.
 
 <br>
 
-## <a name="appRegisterURLProtocol"></a>appRegisterURLProtocol
+## <a name="fileSystemRegisterURLProtocol"></a>fileSystemRegisterURLProtocol
 
 **Type**: command
 
-**Syntax**: `appRegisterURLProtocol <pProtocol>,<pDescription>`
+**Syntax**: `fileSystemRegisterURLProtocol <pProtocol>,<pDescription>`
 
 **Summary**: Registers the application to process a particular URL handler on Windows.
 
@@ -626,11 +622,11 @@ Calling this handler on platforms other than Windows does nothing.
 
 <br>
 
-## <a name="appRemoveFromRecentlyOpened"></a>appRemoveFromRecentlyOpened
+## <a name="fileSystemRemoveFromRecentlyOpened"></a>fileSystemRemoveFromRecentlyOpened
 
 **Type**: command
 
-**Syntax**: `appRemoveFromRecentlyOpened <pCategory>,<pFile>`
+**Syntax**: `fileSystemRemoveFromRecentlyOpened <pCategory>,<pFile>`
 
 **Summary**: Removes a file from the list of recently opened files for a specific category.
 
@@ -650,11 +646,11 @@ Calling this handler will save preferences.
 
 <br>
 
-## <a name="appSecurityBookmarkForRecentlyOpenedFile"></a>appSecurityBookmarkForRecentlyOpenedFile
+## <a name="fileSystemSecurityBookmarkForRecentlyOpenedFile"></a>fileSystemSecurityBookmarkForRecentlyOpenedFile
 
 **Type**: function
 
-**Syntax**: `appSecurityBookmarkForRecentlyOpenedFile(<pCategory>,<pTag>)`
+**Syntax**: `fileSystemSecurityBookmarkForRecentlyOpenedFile(<pCategory>,<pTag>)`
 
 **Summary**: Returns the security scoped bookmark data for a file.
 
@@ -669,11 +665,11 @@ Calling this handler will save preferences.
 
 <br>
 
-## <a name="appSetMaxRecentFiles"></a>appSetMaxRecentFiles
+## <a name="fileSystemSetMaxRecentFiles"></a>fileSystemSetMaxRecentFiles
 
 **Type**: command
 
-**Syntax**: `appSetMaxRecentFiles <pMax>`
+**Syntax**: `fileSystemSetMaxRecentFiles <pMax>`
 
 **Summary**: Sets the maximum number of files that will be stored in the recent files list.
 
@@ -692,11 +688,11 @@ Once the threshold is met the last file in the list will be removed when another
 
 <br>
 
-## <a name="appURLsToProcessOnOpen"></a>appURLsToProcessOnOpen
+## <a name="fileSystemURLsToProcessOnOpen"></a>fileSystemURLsToProcessOnOpen
 
 **Type**: function
 
-**Syntax**: `appURLsToProcessOnOpen()`
+**Syntax**: `fileSystemURLsToProcessOnOpen()`
 
 **Summary**: Returns a list of URLs that the operating system passed to your application at launch.
 
@@ -723,7 +719,7 @@ extensions are extracted and made available to the application for processing.
 
 If the application is running then `ProcessFiles` or `ProcessURL`
 will be sent to the `app` stack. If the application is still loading then the files and urls will
-be accessible using the `appFilesToProcessOnOpen()` and `appURLsToProcessOnOpen()` functions.
+be accessible using the `fileSystemFilesToProcessOnOpen()` and `fileSystemURLsToProcessOnOpen()` functions.
 
 
 

@@ -40,57 +40,43 @@ preferences filename:
     windows: [MyApplication Preferences or com.mycompany.myapplication]
     linux: [MyApplication Preferences or com.mycompany.myapplication]
 ui:
-  1:
-    filename: [relative path to a specific `ui` folder or a stack file within `ui` folder]
+  - filename: [relative path to a specific `ui` folder or a stack file within `ui` folder]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for this stack]
-  2:
-    folder: [path to folder containing `ui` components]
+  - folder: [path to folder containing `ui` components]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
 libraries:
-  1:
-    filename: [relative path to stack file within libraries folder]
+  - filename: [relative path to stack file within libraries folder]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for this stack]
-  2:
-    folder: [relative path a folder with library stack files]
+  - folder: [relative path a folder with library stack files]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
   ...
 frontscripts:
-  1:
-    filename: [relative path to stack file within frontscripts folder]
+  - filename: [relative path to stack file within frontscripts folder]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for this stack]
-  2:
-    folder: [relative path a folder with frontscript stack files]
+  - folder: [relative path a folder with frontscript stack files]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
   ...
 backscripts:
-  1:
-    filename: [relative path to stack file within backscript folder]
+  - filename: [relative path to stack file within backscript folder]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for this stack]
-  2:
-    folder: [relative path a folder with backscript stack files]
+  - folder: [relative path a folder with backscript stack files]
     encrypt: true|false [optional that can override the `encrypt stacks` setting for all stacks in the folder]
   ...
 helpers:
-  1:
-    filename: [relative path to folder containing helper]
+  - filename: [relative path to folder containing helper]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for this stack]
-  2:
-    folder: [relative path a folder with helper folders]
+  - folder: [relative path a folder with helper folders]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
   ...
 behaviors:
-  1:
-    filename: [relative path to stack file within behaviors folder]
+  - filename: [relative path to stack file within behaviors folder]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for this stack]
-  2:
-    folder: [relative path a folder with behavior stack files]
+  - folder: [relative path a folder with behavior stack files]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
   ...
 extensions:
-  1:
-    filename: [relative path to .lcm extension file]
-  2:
-    folder: [relative path to folder containing .lcm extensions]
+  - filename: [relative path to .lcm extension file]
+  - folder: [relative path to folder containing .lcm extensions]
   ...
 build folder: [relative path to your distribution builds folder. default is ../builds]
 build profiles:
@@ -101,8 +87,7 @@ build profiles:
         name: [name of certificate to sign OS X applications with]
     copy files:
       all platforms:
-        1:
-          filename: [relative path to file or folder that should be copied to build folder]
+        - filename: [relative path to file or folder that should be copied to build folder]
           destination: [relative destination folder without build folder]
         ...
       macos:

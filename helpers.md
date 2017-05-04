@@ -16,44 +16,35 @@ A `helper.yml` file looks like this:
 
 ```
 ui:
-  1:
-    filename: [relative path to stack file]
+  - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
 libraries:
-  1:
-    filename: [relative path to stack file]
+  - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
     autoload: [set to false if you want the stack loaded into memory but not put in use]
 frontscripts:
-  1:
-    filename: [relative path to stack file]
+  - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
     autoload: [set to false if you want the stack loaded into memory but not inserted into front]
 backscripts:
-  1:
-    filename: [relative path to stack file]
+  - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
     autoload: [set to false if you want the stack loaded into memory but not inserted into back]
 behaviors:
-  1:
-    filename: [relative path to stack file]
+  - filename: [relative path to stack file]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
 externals:
   macos:
-    1:
-      filename: [relative path to bundle]
+    - filename: [relative path to bundle]
       name: [name of external that appears in the externalPackages]
   windows:
-    1:
-      filename: [relative path to dll]
+    - filename: [relative path to dll]
       name: [name of external that appears in the externalPackages]
   linux:
-    1:
-      filename: [relative path to library]
+    - filename: [relative path to library]
       name: [name of external that appears in the externalPackages]
 extensions:
-  1:
-    filename: [relative path to .lcm file]
+  - filename: [relative path to .lcm file]
     resource folder: [optional relative path to folder containing resources that extension relies on]
     source file: [optional relative path to .lcb file]
 ```
@@ -74,11 +65,9 @@ You can customize how `helpers` are loaded by modifying the `helpers` section of
 # app.yml
 ...
 helpers:
-  1:
-    filename: [relative path to folder an individual `helper` folder]
+  - filename: [relative path to folder an individual `helper` folder]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the `helper` folder.
-  2:
-    folder: [relative path a folder containing helper folders]
+  - folder: [relative path a folder containing helper folders]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in each `helper` folder.
   ...
 ...

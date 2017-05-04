@@ -13,10 +13,8 @@ To add the Font Loader helper to your application add it under the `helpers` sec
 # app.yml
 
 helpers:
-  1:
-    folder: ./helpers
-  2:
-    filename: {{FRAMEWORK}}/helpers/font_loader
+  - folder: ./helpers
+  - filename: "[[FRAMEWORK]]/helpers/font_loader"
 ```
 
 ## Adding a font to your application
@@ -27,8 +25,7 @@ You configure fonts by adding a `fonts` key to the `app.yml` file. The following
 # app.yml
 
 fonts:
-  1:
-    filename: resources/PasswordEntry.ttf
+  - filename: resources/PasswordEntry.ttf
     global: false
 ```
 

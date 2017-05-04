@@ -17,14 +17,13 @@ The framework includes a number of helpers in the `levure/framework/helpers` fol
 
 ## How to load a framework helper
 
-To load a framework helper use the {{FRAMEWORK}} variable in `app.yml`.
+To load a framework helper use the [[FRAMEWORK]] variable in `app.yml`.
 
 For example, this entry in `app.yml` will load the `preferences` framework helper:
 
 ```
 helpers:
-  1:
-    filename: {{FRAMEWORK}}/helpers/preferences
+  - filename: "[[FRAMEWORK]]/helpers/preferences"
 ```
 
 Any helper included with the framework automatically has its `preload` flag set to true. That means the helper will be loaded before the `PreloadApplication` message is sent to the `app` stack.

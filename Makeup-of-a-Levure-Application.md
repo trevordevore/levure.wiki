@@ -1,23 +1,3 @@
-After you have [set up your project folder](Set-Up-Your-Project-Folder), you can run the starter application to load a minimal Levure application and learn the basics.
-
-To run the starter app, run `standalone.livecode` in the `app` folder and click the *Open Application* button. A Sample Window stack will open. Now a minimal application is running using the Levure framework .
-
-**IMPORTANT:** Whenever you work with a Levure application, always start by running the standalone. Starting with the standalone ensures that all the stacks in the Levure framework system are properly activated.
-
-Open your LiveCode Project Browser (Tools > Project Browser) and view the open stacks. The list of open stacks should look something like this:
-
-* app
-* Levure Sample Window Card Behavior
-* LevureFramework
-* LevureSampleWindow
-* LevureStandalone
-
-The two Sample Window stacks will be replaced by your stacks when you develop your application, so let's ignore them. The three remaining stacks are the core of the Levure framework:
-
-* app
-* LevureFramework
-* LevureStandalone
-
 The Levure framework is a system of three Livecode stacks and one YAML text file. Each stack has a file name that you see in your project folder and a stack name that is used when the stack is open in your application.
 
 | File Name | Stack Name |
@@ -31,9 +11,11 @@ Let's look at each part of the system:
 
 ## LevureStandalone
 
-`LevureStandalone` is the stack name of the standalone you run to start your application. The standalone file can be either `standalone.livecode` in development or a standalone executable built from `standalone.livecode`.
+`LevureStandalone` is the stack name of the `standalone.livecode` stack file you run to start your application. The standalone file can be either `standalone.livecode` in development or a standalone executable built from `standalone.livecode`.
 
 The purpose of `LevureStandalone` is to load the `LevureFramework` stack as a behavior. This is why you must always start a Levure application with the standalone. Once `LevureFramework` is loaded it takes over and handles the application startup from there.
+
+If you would like, you can rename `LevureStandlone` to something else. For example, you might what to rename it to `MyAppStandalone` where `MyApp` is the name of your application.
 
 * [Learn about LevureStandalone](standalone.livecode)
 
@@ -65,7 +47,7 @@ When `LevureFramework` is first loaded it manages the startup of your applicatio
 
 ## app
 
-The purpose of the `app` script-only stack is to allow you to control the startup and shutdown operations for your application. The `app` stack receives messages from `LevureFramework` during application startup and shutdown. 
+The purpose of the `app` script-only stack is to allow you to control the startup and shutdown operations for your application. The `app` stack receives messages from `LevureFramework` during application startup and shutdown.
 
 During startup, `LevureFramework` sends `app` a series of messages. Each message is sent at a different stage of the startup, enabling you to control the timing of your application initialization operations.
 
@@ -89,14 +71,16 @@ The `OpenApplication` handler in `app` is where you open your visible UI stack. 
 
 ## app.yml
 
-The `app.yml` file is a YAML text file where you specify all the configuration settings for your application. This file sits alongside the `standalone.livecode` and `app.livecodescript` stack files in [your app folder](Your-App-Folder). To modify this file for your application, you will use the text editor of your choice (we suggest [Sublime Text](Using-Sublime-Text-with-Levure)).
+The `app.yml` file is a YAML text file where you specify all the configuration settings for your application. This file sits alongside the `standalone.livecode` and `app.livecodescript` stack files in [your app folder](Your-App-Folder). To modify this file for your application, you will use the text editor of your choice.
 
 `LevureFramework` reads the settings in `app.yml` into an array when your application first starts up. `LevureFramework` then uses these settings when loading your application as well as when packaging your application for distribution.
 
 In `app.yml` you specify your application UI stacks, libraries, helpers, backscripts, and frontscripts to be loaded. You can also specify any extensions and externals to be used and define settings for building and packaging your application distributions.
 
+You can add arbitrary settings to the `app.yml` file. Any settings you add will be available via the `levureAppGet()` function.
+
 * [Learn about app.yml](app.yml)
 
 <br>
 
-__NEXT:__ [Your App Folder](Your-App-Folder)
+__NEXT:__ [Adding to an Application](Adding-to-an-Application)

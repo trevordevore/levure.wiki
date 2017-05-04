@@ -12,11 +12,9 @@ Whenever you add or remove behavior stacks be sure to update the `behaviors` sec
 # app.yml
 ...
 behaviors:
-  1:
-    filename: [relative path to stack file within behaviors folder]
+  - filename: [relative path to stack file within behaviors folder]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for this stack.
-  2:
-    folder: [relative path a folder with behavior stack files]
+  - folder: [relative path a folder with behavior stack files]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
   ...
 ...
@@ -26,9 +24,7 @@ behaviors:
 
 ```
 behaviors:
-  1:
-    filename: ./behaviors/my_unencrypted_behavior.livecodescript
+  - filename: ./behaviors/my_unencrypted_behavior.livecodescript
     encrypt: false
-  2:
-    folder: ./behaviors
+  - folder: ./behaviors
 ```

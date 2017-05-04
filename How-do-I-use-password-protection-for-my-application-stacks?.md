@@ -16,10 +16,8 @@ To encrypt stacks in your distribution builds, do the following:
 
    ```
    libraries:
-    1:
-      filename: my_unencrypted_library.livecodescript
+    - filename: my_unencrypted_library.livecodescript
       encrypt: false
-    2:
-      folder: my_folder_of_unencrypted_libraries
+    - folder: my_folder_of_unencrypted_libraries
       encrypt: false
    ```
