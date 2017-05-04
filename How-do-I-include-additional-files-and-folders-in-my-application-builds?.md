@@ -15,13 +15,13 @@ build profiles:
       android:
 ```
 
-When packaging an application the folder structure you specify in the `copy files` instructions will be maintained in the packaged application. This allows you to use the same code for referencing your database, media, and other files regardless of whether you are running your app in the IDE or as a standalone application. For example, if you store your media files in a `resources` folder that sits alongside the `app.yml` file then you would reference those media files as follows:
+When packaging an application the folder structure you specify in the `copy files` instructions will be maintained in the packaged application. This allows you to use the same code for referencing your database, media, and other files regardless of whether you are running your app in the IDE or as a standalone application. For example, if you store your media files in an `assets` folder that sits alongside the `app.yml` file then you would reference those media files as follows:
 
 ```
-put levureAppFolder() & "/resources/MyMediaFile.png" into tFilename
+put levureAppFolder() & "/assets/MyMediaFile.png" into tFilename
 ```
 
-You would use the following `copy files` rule to make sure the `resources` folder is copied over.
+You would use the following `copy files` rule to make sure the `assets` folder is copied over.
 
 ```
 build profiles:
@@ -29,7 +29,7 @@ build profiles:
     copy files:
       all platforms:
         1:
-          filename: resources
+          filename: assets
 ```
 
 IMPORTANT: Do not use the "Copy Files" pane in the LiveCode Standalone Application Settings, because it may not copy nested folders and subfolders properly. Always use the `copy files` section in `app.yml` to include additional files and folders in your builds.
