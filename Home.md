@@ -2,7 +2,7 @@ Levure is an application development framework for LiveCode. It helps you organi
 
 Why should you build your application on top of Levure? Let's take a look.
 
-### Levure provides a solid foundation
+### Levure provides a solid foundation for your
 
 - The framework provides the underlying infrastructure you need to create professional-grade applications on Mac, Windows, iOS, and Android platforms. It allows you to focus on making your application unique and valuable instead of spending time working on features common to many applications. Using the framework saves you time and makes you more productive.
 - Includes helpers for adding preferences, managing application windows across sessions, logging, managing recently opened files, opening files and URLs, loading fonts, adding undo/redo, and message broadcasting within the application.
@@ -15,7 +15,7 @@ Why should you build your application on top of Levure? Let's take a look.
 
 ### Levure uses text-based YAML files for configuration
 
-- The application configuration file is written in YAML (.yml). YAML files which are human readable and don't require you to open up the LiveCode IDE to peruse and edit them. Your file will look something (like this)[https://github.com/trevordevore/levure/blob/master/utils/create_levure_app_files/app.yml].
+- The application configuration file is written in YAML (.yml). YAML files which are human readable and don't require you to open up the LiveCode IDE to peruse and edit them. Your file will look something [like this](https://github.com/trevordevore/levure/blob/master/utils/create_levure_app_files/app.yml).
 - Define all files that will be packaged with your application for distribution using YAML. Easy to write. Easy to read.
 
 ### Levure is efficient when it comes to loading your user interface stacks
@@ -39,3 +39,7 @@ Why should you build your application on top of Levure? Let's take a look.
 - A helper is a folder with a configuration file, stacks, externals, modules, and assets.
 - A helper adds a specific feature to your application. Just drop the helper folder into your application folder and the new feature is available.
 - A helper can make libraries, front scripts, back scripts, externals, modules, or user interface stacks available to your application. Anything that is needed in order to implement the feature can be a part of the helper folder.
+
+### Try it out
+
+Ready to try Levure out? Head over to the [Getting Started](https://github.com/trevordevore/levure/wiki/Get-Started) page.
