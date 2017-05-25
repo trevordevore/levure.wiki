@@ -40,6 +40,6 @@ Why should you build your application on top of Levure? Let's take a look.
 - A helper adds a specific feature to your application. Just drop the helper folder into your application folder and the new feature is available.
 - A helper can make libraries, front scripts, back scripts, externals, modules, or user interface stacks available to your application. Anything that is needed in order to implement the feature can be a part of the helper folder.
 
-### Try it out
+## Try it out
 
 Ready to try Levure out? Head over to the [Getting Started](https://github.com/trevordevore/levure/wiki/Get-Started) page.
