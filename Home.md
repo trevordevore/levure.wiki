@@ -1,45 +1,41 @@
-Levure is an application development framework for LiveCode. It is suitable for intermediate to advanced developers who want to develop cross-platform LiveCode applications using the same tools as other programming languages. In particular, Levure makes it practical to develop LiveCode applications using Github and a general purpose text editor such as Sublime Text.
+Levure is an application development framework for LiveCode. It helps you organize, develop, and package your application for distribution. It is suitable for intermediate to advanced developers who want to develop cross-platform LiveCode applications.
 
-The primary goals of Levure are the following:
+Why should you build your application on top of Levure? Let's take a look.
 
-### A solid foundation for your cross-platform application
+### Levure provides a solid foundation
 
-The framework provides a solid foundation to build your application upon. It provides the underlying infrastructure you need to create professional-grade applications on Mac, Windows, iOS, and Android platforms. It allows you to focus on making your application unique and valuable instead of spending time working on features common to many applications. Using the framework saves you time and makes you more productive.
+- The framework provides the underlying infrastructure you need to create professional-grade applications on Mac, Windows, iOS, and Android platforms. It allows you to focus on making your application unique and valuable instead of spending time working on features common to many applications. Using the framework saves you time and makes you more productive.
+- Includes helpers for adding preferences, managing application windows across sessions, logging, managing recently opened files, opening files and URLs, loading fonts, adding undo/redo, and message broadcasting within the application.
 
-The framework helps you by:
+### Levure organizes your application into discrete parts using the file system
 
-* Organizing and loading your application stacks.
+- Each library, user interface stack, front script, and back script is an individual file in the file system. Levure gathers everything up when you open your application in the LiveCode IDE.
+- You can browse the contents of your application using your favorite file browser.
+- You can add stacks and assets to your application by adding them to your application folder.
 
-* Providing a library to help you with common application tasks and features.
+### Levure uses text-based YAML files for configuration
 
-* Providing additional libraries that help with common application features (saving window position between sessions, undo, broadcasting messages, working with proxy servers, etc.)
+- The application configuration file is written in YAML (.yml). YAML files which are human readable and don't require you to open up the LiveCode IDE to peruse and edit them. Your file will look something (like this)[https://github.com/trevordevore/levure/blob/master/utils/create_levure_app_files/app.yml].
+- Define all files that will be packaged with your application for distribution using YAML. Easy to write. Easy to read.
 
-### Lightweight and extensible
+### Levure is efficient when it comes to loading your user interface stacks
 
-The framework has a minimal amount of code for loading, managing, and packaging your application. Common functionality is added flexibly via libraries and helpers.
+- User interface stacks are loaded on an as-needed basis.
+- All user interface stacks can be referenced by name, no need to specify the file path.
+- Set the destroyStack of your user interface stacks to `true` and they will be removed from memory when closed.
 
-### Works with Git and Github
+### Levure works with version control systems
 
-Git is not required to use the Levure framework. However, the framework is designed to work well with version control systems such as Git and Github. Wherever possible scripts and configuration are text based files. LiveCode script-only stack files are used for scripts and YAML (.yml) files are used for configuration.
+- Configuration files are text based.
+- Encourages you to use script only stacks for all application logic.
+- The only place that traditional LiveCode binary stack files (which are unreadable by version control) need to be used is for the visual user interface. Each user interface stack is stored individually. Once the UI is designed in a binary stack using the LiveCode development environment, the scripts for the stack and its objects are attached as behaviors.
+- Create a detailed history of changes made to your application using your favorite version control software. Every change to your code can be recorded and rolled back if necessary.
+- Never accidentally save changes made to your code while debugging. Every change is seen by your version control software.
+- Work on multiple features at the same time in isolated work areas using your version control software. Only bring the changes into your application when they are complete.
+- Have multiple developers work on your project.
 
-The only place that traditional LiveCode binary stack files (which are unreadable by version control) need to be used is for the visual user interface. Once the UI is designed in a binary stack using the LiveCode development environment, the scripts for the stack and its objects are attached as behaviors.
+### Levure is extensible via Helpers
 
-The advantages of using Git to manage your development are:
-
-1. It makes it easy to keep the Levure framework updated to the latest version.
-
-2. It allows you to enjoy the proven benefits of version control to manage your application development.
-
-3. It allows you to use Github and take advantage of industry standard version control, collaboration, and documentation features.
-
-### Works with Sublime Text
-
-Because Levure uses text based script-only stack files, text editors such as Sublime Text can be used to create, edit, and manage all or most of your LiveCode scripts. Levure provides support for Sublime Text in the following ways:
-
-* A LiveCode language package
-* A LiveCode linter
-* Integration of Sublime Text with LiveCode
-
-You can learn more about using Sublime Text with Levure here:
-
-* [Using Sublime Text with Levure](Using-Sublime-Text-with-Levure)
+- A helper is a folder with a configuration file, stacks, externals, modules, and assets.
+- A helper adds a specific feature to your application. Just drop the helper folder into your application folder and the new feature is available.
+- A helper can make libraries, front scripts, back scripts, externals, modules, or user interface stacks available to your application. Anything that is needed in order to implement the feature can be a part of the helper folder.
