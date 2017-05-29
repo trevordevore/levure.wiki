@@ -5,7 +5,7 @@
 LEVURE USER GUIDE
 * [Home](./)
 * [Get Started](Get-Started)
-  - [Creating an Application](Creating-an-Application.md)
+  - [Creating an Application](Creating-an-Application)
   - [Loading the Application in the IDE](Loading-the-Application-in-the-IDE)
   - [Makeup of a Levure Application](Makeup-of-a-Levure-Application)
   - [Adding to an Application](Adding-to-an-Application)
