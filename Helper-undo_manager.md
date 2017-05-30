@@ -1,6 +1,4 @@
-Levure provides your LiveCode application with a preferences management system.
-
-On Macintosh OS X an external is used so you can set preferences using the OS X APIs. On Windows, Linux, iOS, and Android preferences are stored in a file containing data serialized using arrayEncode.
+The Undo Manager is an API that manages an undo/redo queue for your application.
 
 ## Contents
 
