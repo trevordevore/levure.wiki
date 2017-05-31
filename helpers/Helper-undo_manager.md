@@ -214,8 +214,7 @@ end undoRestoreMementos
 
 ## API
 
-- [undoLogEditFieldUndo](#undoLogEditFieldUndo)
-- [undoLogEditFieldUndo](#undoLogEditFieldUndo)- [undoAddAction](#undoAddAction)
+- [undoAddAction](#undoAddAction)
 - [undoCanRedo](#undoCanRedo)
 - [undoCanUndo](#undoCanUndo)
 - [undoCleanupStack](#undoCleanupStack)
@@ -240,34 +239,6 @@ end undoRestoreMementos
 
 
 <br>
-
-## <a name="undoLogEditFieldUndo"></a>undoLogEditFieldUndo
-
-**Type**: command
-
-**Syntax**: `undoLogEditFieldUndo <pMsg>`
-
-**Summary**: * \brief Logs an undo for field editing.
-*
-* \param pMsg The label to use for the undo action.
-*
-* \return empty
-
-
-
-
-## <a name="undoLogEditFieldUndo"></a>undoLogEditFieldUndo
-
-**Type**: command
-
-**Syntax**: `undoLogEditFieldUndo <pMsg>`
-
-**Summary**: * \brief Logs an undo for field editing.
-*
-* \param pMsg The label to use for the undo action.
-*
-* \return empty
-
 
 ## <a name="undoAddAction"></a>undoAddAction
 
