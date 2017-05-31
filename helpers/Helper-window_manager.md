@@ -57,7 +57,7 @@ Tells the Window Manager library to manage all properties discussed below.
 ### messages
 
 The library will dispach additional messages to a stack. `PreOpenWindow`/`OpenWindow`
-mimic `preOpenStack`/`openStack`. The message is sent after the window and menu have been resized, however.
+mimic `preOpenStack`/`openStack`. The messages are sent after the window and menu group have been resized, however.
 A parameter specifying whether or not the stack has been opened during the current sessions is also sent.
 `PreOpenView`/`OpenView` mimic `preOpenCard`/`openCard` except that a parameter specifying whether
 or not the stack has been opened during the current sessions is also sent.
