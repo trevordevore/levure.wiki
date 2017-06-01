@@ -1,4 +1,4 @@
-After you have [created a new application](Create-an-Application), you can load it into the IDE.
+After you have [created a new application](Creating-an-Application), you can load it into the IDE.
 
 To load a Levure application in the LiveCode IDE, open the `app/standalone.livecode` stack, switch to the **Browse** tool, and click the *Open Application* button. The Levure framework will be activated and the application will be loaded into the IDE.
 
