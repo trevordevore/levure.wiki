@@ -15,7 +15,7 @@ Let's look at each part of the system:
 
 The purpose of `LevureStandalone` is to load the `LevureFramework` stack as a behavior. This is why you must always start a Levure application with the standalone. Once `LevureFramework` is loaded it takes over and handles the application startup from there.
 
-If you would like, you can rename `LevureStandlone` to something else. For example, you might what to rename it to `MyAppStandalone` where `MyApp` is the name of your application.
+If you like, you can rename `LevureStandalone` to something else. For example, you could rename it to `MyAppStandalone` where `MyApp` is the name of your application.
 
 * [Learn about LevureStandalone](standalone.livecode)
 
