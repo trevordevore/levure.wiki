@@ -5,7 +5,6 @@ Optionally, if you want to use Git to manage your application development then y
 ## Contents
 
 * [Get LiveCode](#get-livecode)
-* [Get Levure](#get-levure)
 * [Install Git (optional)](#install-git-optional)
 * [Set up your first Levure project](#set-up-your-first-levure-project)
 
