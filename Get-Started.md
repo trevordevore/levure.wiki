@@ -1,6 +1,4 @@
-To get started with Levure, you will need copies of the LiveCode development environment and the Levure framework.
-
-Optionally, if you want to use Git to manage your application development then you will need to have Git installed on your computer.
+To get started with Levure, you will need a copy of the LiveCode development environment. Optionally, if you want to use Git to manage your application development then you will need to have Git installed on your computer. Then you can create your first Levure application.
 
 ## Contents
 
