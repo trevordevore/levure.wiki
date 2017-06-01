@@ -77,7 +77,7 @@ The `app.yml` file is a YAML text file where you specify all the configuration s
 
 In `app.yml` you specify your application UI stacks, libraries, helpers, backscripts, and frontscripts to be loaded. You can also specify any extensions and externals to be used and define settings for building and packaging your application distributions.
 
-You can add arbitrary settings to the `app.yml` file. Any settings you add will be available via the `levureAppGet()` function.
+You can also add your own arbitrary custom settings to the `app.yml` file. Any settings you add will be available via the `levureAppGet()` function.
 
 * [Learn about app.yml](app.yml)
 
