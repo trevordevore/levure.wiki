@@ -46,7 +46,7 @@ The `levure` folder holds the Levure framework and framework helpers.
 
 If you checked the _Use Git_ checkbox then the project creator automatically performed some additional actions:
 
-1. A new Git repository was created in your project folder.
+1. A new Git repository was created in your application project folder.
 
 2. The `levure` folder was added as a Git submodule for easy updating.
 
