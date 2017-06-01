@@ -25,8 +25,6 @@ Three folders will be created in your application project folder: `app`, `builds
 
 Your `app` folder is where you develop your application. The project creator provides you with an application skeleton to use as a starting point.
 
-To try it out, in a new instance of LiveCode open the `standalone.livecode` stack in the `app` folder and click the button in the stack to load the sample window.
-
 * [Learn about your app folder](Your-App-Folder)
 
 ### The builds folder
@@ -50,7 +48,7 @@ If you checked the _Use Git_ checkbox then the project creator automatically per
 
 2. The `levure` folder was added as a Git submodule for easy updating.
 
-3. A `.gitignore` file was added to the project folder.
+3. A `.gitignore` file was added to the application project folder.
 
 <br>
 
