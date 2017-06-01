@@ -4,7 +4,7 @@ When you set up your project, the [Levure application project creator](Creating-
 
 Your `app` folder structure will look similar to this:
 
-* :open_file_folder: your_project_folder
+* :open_file_folder: your_application_project_folder
   - :open_file_folder: app
     - [app.yml](app.yml)
     - [app.livecodescript](app.livecodescript)
