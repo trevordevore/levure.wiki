@@ -1,4 +1,4 @@
-Once you have created an application you can start adding content to it. The Levure framework will automatically load stacks for you based on where the stack files are stored in your `app` folder. This page
+Once you have created an application you can start adding content to it. The Levure framework will automatically load stacks for you based on where the stack files are stored in your `app` folder.
 
 Note that currently if you add, remove, or move files or folders around you will need to restart the LiveCode IDE.
 
