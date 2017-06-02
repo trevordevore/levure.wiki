@@ -18,7 +18,7 @@ The two Sample Window stacks will be replaced by your stacks when you develop yo
 * LevureFramework
 * LevureStandalone
 
-Now that you have created an application and opened it in the IDE you can learn more about [the makeup](Makeup-of-a-Levure-Application) of an application built with Levure.
+Now that you have created an application and opened it in the LiveCode IDE you can learn more about [the makeup](Makeup-of-a-Levure-Application) of an application built with Levure.
 
 <br>
 
