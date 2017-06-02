@@ -29,7 +29,7 @@ If you are updating without Git, the easiest way is to download a copy of the la
 
 ## How to update Levure with Git
 
-If you are using Git, you can easily update your `levure` folder as a submodule. If you originally created your application project using the [Levure project creator](Set-Up-Your-Project-Folder) with the Git option checked, then your `levure` folder is already a submodule.
+If you are using Git, you can easily update your `levure` folder as a submodule. If you originally created your application project using the [Levure project creator](Set-Up-Your-Project-Folder) with the _Use Git_ option checked, then your `levure` folder is already a submodule.
 
 To update your `levure` folder to the latest Github master, open the Terminal application on your computer and change directories into the root of your project folder.
 
