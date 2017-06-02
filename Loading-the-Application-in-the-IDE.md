@@ -4,7 +4,7 @@ To load a Levure application in the LiveCode IDE, open the `app/standalone.livec
 
 If you haven't made any changes to the `app` folder that was created then the Sample Window stack will open.
 
-Open your LiveCode Project Browser (Tools > Project Browser) and view the open stacks. The list of open stacks should look something like this:
+Open your LiveCode Project Browser (__Tools > Project Browser__) and view the open stacks. The list of open stacks should look something like this:
 
 * app
 * Levure Sample Window Card Behavior
