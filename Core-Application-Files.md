@@ -83,4 +83,4 @@ You can also add your own arbitrary custom settings to the `app.yml` file. Any s
 
 <br>
 
-__NEXT:__ [Adding to an Application](Adding-to-an-Application)
+__NEXT:__ [Updating Levure](Updating-Levure)
