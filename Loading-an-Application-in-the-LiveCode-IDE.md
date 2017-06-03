@@ -1,8 +1,12 @@
 After you have [created a new application](Creating-an-Application), you can load it in the LiveCode IDE.
 
-To load a Levure application in the LiveCode IDE, open the `app/standalone.livecode` stack, switch to the **Browse** tool, and click the *Open Application* button. The Levure framework will be activated and the application will be loaded into the IDE.
+To load a Levure application in the LiveCode IDE, do the following:
 
-If you haven't made any changes to the `app` folder that was created then the Sample Window stack will open.
+1. Open the `standalone.livecode` stack in the `app` folder of your project folder.
+
+2. Switch to the __Browse__ tool, and click the _Open Application_ button. The Levure framework will be activated and the application will be loaded into the IDE.
+
+If you haven't made any changes to the `app` folder that was created by the application project creator then the Sample Window stack will open.
 
 Open your LiveCode Project Browser (__Tools > Project Browser__) and view the open stacks. The list of open stacks should look something like this:
 
@@ -18,8 +22,8 @@ The two Sample Window stacks will be replaced by your stacks when you develop yo
 * LevureFramework
 * LevureStandalone
 
-Now that you have created an application and opened it in the LiveCode IDE you can learn more about [the makeup](Makeup-of-a-Levure-Application) of an application built with Levure.
+Now that you have created an application and opened it in the LiveCode IDE you can learn more about the [core files](Core-Application-Files) of an application built with Levure.
 
 <br>
 
-__NEXT:__ [Makeup of a Levure Application](Makeup-of-a-Levure-Application)
+__NEXT:__ [Core Application Files](Core-Application-Files)
