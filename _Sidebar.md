@@ -6,7 +6,7 @@ LEVURE USER GUIDE
 * [Home](./)
 * [Get Started](Get-Started)
   - [Creating an Application](Creating-an-Application)
-  - [Loading the Application in the IDE](Loading-the-Application-in-the-IDE)
+  - [Loading an Application in the LiveCode IDE](Loading-an-Application-in-the-LiveCode-IDE)
   - [Core Application Files](Core-Application-Files)
   - [Adding to an Application](Adding-to-an-Application)
   - [Updating Levure](Updating-Levure)
