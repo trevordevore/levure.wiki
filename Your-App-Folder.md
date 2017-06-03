@@ -9,6 +9,7 @@ Your `app` folder structure will look similar to this:
     - [app.yml](app.yml)
     - [app.livecodescript](app.livecodescript)
     - [standalone.livecode](standalone.livecode)
+    - :file_folder: [assets](assets)
     - :file_folder: [backscripts](frontscripts-and-backscripts)
     - :file_folder: [behaviors](behaviors)
     - :file_folder: [extensions](extensions)
