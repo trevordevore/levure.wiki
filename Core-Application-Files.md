@@ -1,4 +1,4 @@
-A Levure application employs four core files when it is running: three LiveCode stacks and a YAML text file named `app.yml`. Each core stack has a file name that you see in your application project folder and a stack name that is used when the stack is open in your application.
+A Levure application employs at least four core files when it is running: three LiveCode stacks and a YAML text file named `app.yml`. Each core stack has a file name that you see in your application project folder and a stack name that is used when the stack is open in your application.
 
 | File Name | Stack Name |
 | -------- | ----------- |
