@@ -13,6 +13,7 @@ LEVURE USER GUIDE
   - [Your App Folder](Your-App-Folder)
   - [standalone.livecode](standalone.livecode)
   - [app.yml](app.yml)
+    - [application data folder](application-data-folder)
   - [app.livecodescript](app.livecodescript)
   - [ui](ui)
   - [libraries](libraries)
