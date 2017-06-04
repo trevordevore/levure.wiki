@@ -42,4 +42,4 @@ Why should you build your application on top of Levure? Let's take a look.
 
 ## Try it out
 
-Ready to try Levure out? Head over to the [Getting Started](https://github.com/trevordevore/levure/wiki/Get-Started) page.
+Ready to try Levure out? Head over to the [Getting Started](Getting-Started) page.
