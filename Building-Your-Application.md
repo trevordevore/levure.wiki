@@ -43,9 +43,13 @@ To open a user interface (ui) stack when the application launches add a `go stac
 Example:
 
 ```
+script "app"
+# This is the app.livecodescript script
+...
 on OpenApplication
   go stack "Document Editor"
 end OpenApplication
+...
 ````
 
 ## Customize app.livecodescript
