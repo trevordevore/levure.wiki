@@ -4,6 +4,8 @@ By default the `standalone.livecode` file has the stack name `LevureStandalone` 
 
 Normally you do not need to modify the standalone stack. It is a bare launcher stack whose purpose is to load `levure.livecodescript` as its behavior. Once the framework is loaded it handles everything from there.
 
+If you like, you can rename `LevureStandalone` to something else. For example, you could rename it to `MyAppStandalone` where `MyApp` is the name of your application.
+
 ## Loading your application with the standalone
 
 To open your application for an editing session do the following:
