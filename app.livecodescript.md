@@ -4,12 +4,12 @@ The `app` stack receives messages from `LevureFramework` during application star
 
 ## Handlers
 
-* [PreloadApplication](#PreloadApplication)
-* [InitializeApplication](#InitializeApplication)
-* [OpenApplication](#OpenApplication)
-* [PreShutdownApplication](#PreShutdownApplication)
-* [ProcessURL](#ProcessURL)
-* [ProcessFiles](#ProcessFiles)
+* [PreloadApplication](app.livecodescript#PreloadApplication)
+* [InitializeApplication](app.livecodescript#InitializeApplication)
+* [OpenApplication](app.livecodescript#OpenApplication)
+* [PreShutdownApplication](app.livecodescript#PreShutdownApplication)
+* [ProcessURL](app.livecodescript#ProcessURL)
+* [ProcessFiles](app.livecodescript#ProcessFiles)
 
 ## PreloadApplication
 
