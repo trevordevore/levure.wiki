@@ -6,9 +6,9 @@ Normally you do not need to modify the standalone stack. It is a bare launcher s
 
 ## Loading your application with the standalone
 
-To open your application for an editing session do the following:
+Whenever you are working with your application in the LiveCode IDE, you should always use the standalone to load your application by doing the following:
 
-1. Open the `standalone.livecode` stack in the LiveCode IDE.
+1. Open the `standalone.livecode` stack in the IDE.
 
 2. With the __Browse__ tool active, click on the _Open Application_ button. The Levure framework will initialize and run the application in the IDE and you can begin editing your stacks.
 
