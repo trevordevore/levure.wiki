@@ -52,4 +52,4 @@ If you checked the _Use Git_ checkbox then the project creator automatically per
 
 <br>
 
-__NEXT:__ [Loading the Application in the IDE](Loading-the-Application-in-the-IDE)
+__NEXT:__ [Loading the Application in the LiveCode IDE](Loading-the-Application-in-the-LiveCode-IDE)
