@@ -1,4 +1,4 @@
-After you have [created a new application](Creating-an-Application), you can load it in the LiveCode IDE.
+After you have [created an application](Creating-an-Application), you can load it in the LiveCode IDE.
 
 To load a Levure application in the LiveCode IDE, do the following:
 
