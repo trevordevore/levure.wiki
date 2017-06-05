@@ -54,25 +54,19 @@ end OpenApplication
 
 ## Customize app.livecodescript
 
-TODO
+In addition to opening a user interface stack, you will typically edit and customize `app.livecodescript` to perform other actions during your application startup and shutdown. For example, you might want to perform initialization operations during application startup and cleanup operations during application shutdown.
+
+* [Learn about customizing app.livecodescript](app.livecodescript)
 
 ## Add libraries, behaviors, frontscripts and backscripts
 
-### Adding a library
+You add libraries, behaviors, frontscripts and backscripts to your application simply by adding the script-only or binary stacks to the corresponding folder in your `app` folder. Library stacks go in the `app/libraries` folder, behaviors go in `app/behaviors`, frontscripts go in `app/frontscripts`, and backscripts go in `app/backscripts`.
 
-To add a library to the application add the stack or script only stack directly to the `app/libraries` folder. The next time you open your application in the IDE any stacks in the `app/libraries` folder will be put in use and all public handlers will be in the LiveCode message path.
+The next time you open your application in the LiveCode IDE the stacks will be loaded correctly based on the folder they are in.
 
-* :open_file_folder: app
-  * :open_file_folder: libraries
-    - my_common_handlers.livecodescript
-
-[Learn more](libraries) about `library` components
-
-### Adding frontscripts or backscripts
-
-You can add frontscripts and backscripts by adding a stack or script only stack to the `app/frontscripts` and `app/backscripts` folders respectively.
-
-[Learn more](frontscripts-and-backscripts) about `frontscripts` and `backscripts` components
+* [Learn about adding libraries](libraries)
+* [Learn about adding behaviors](behaviors)
+* [Learn about adding frontscripts and backscripts](frontscripts-and-backscripts)
 
 ## Add helpers
 
