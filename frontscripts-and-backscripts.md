@@ -1,3 +1,8 @@
+## Adding frontscripts or backscripts
+
+You can add frontscripts and backscripts by adding a stack or script only stack to the `app/frontscripts` and `app/backscripts` folders respectively.
+
+
 The `frontscripts` and `backscripts` folders sit alongside the `app.yml` file in [your app folder](Your-App-Folder). They hold script-only stack files that will be opened on application startup.
 
 * Scripts in `frontscripts` are loaded using `insert script of <stack> into front`.
