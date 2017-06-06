@@ -10,7 +10,7 @@ Whenever you are working with your application in the LiveCode IDE, you should a
 
 1. Open the `standalone.livecode` stack in the IDE.
 
-2. With the __Browse__ tool active, click on the _Open Application_ button. The Levure framework will initialize and run the application in the IDE and you can begin editing your stacks.
+2. With the __Browse__ tool active, click the _Open Application_ button. The Levure framework will initialize and run the application in the IDE and you can begin editing your stacks.
 
 ## Building an executable with the standalone
 
