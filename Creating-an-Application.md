@@ -1,4 +1,4 @@
-You can create a new application using the Levure project creator, with or without Git.
+You create a new application by using the Levure project creator, with or without Git.
 
 1. Create a new folder for your application project.
 
