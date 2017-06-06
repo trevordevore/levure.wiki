@@ -2,7 +2,7 @@ The `standalone.livecode` file is in [your app folder](Your-App-Folder). This is
 
 By default the `standalone.livecode` file has the stack name `LevureStandalone` when it is open in memory. If you like, you can rename `LevureStandalone` to something else. For example, you could rename it `MyAppStandalone` where `MyApp` is your application name.
 
-Normally you will not modify any scripts or objects in the standalone stack. It is a bare launcher stack whose purpose is to load the `levure.livecodescript` framework as a behavior and then hide. After the framework script is loaded as a behavior it handles everything from there.
+Normally you will not modify any scripts or objects in the standalone stack. It is a bare launcher stack whose purpose is to load the `levure.livecodescript` framework as a behavior. After the framework script is loaded as a behavior it handles everything from there.
 
 ## Loading your application with the standalone
 
