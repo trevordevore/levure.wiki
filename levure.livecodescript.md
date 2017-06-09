@@ -17,7 +17,7 @@ When `LevureFramework` is first loaded it manages the startup of your applicatio
 
 1. Load the contents of the `app.yml` file into a script local array so its configuration settings are accessible to the framework.
 
-2. Load `app.livecodescript` which has the stack name `app` in memory from the folder containing the `app.yml` file.
+2. Load `app.livecodescript` which has the stack name `app` from the folder containing the `app.yml` file.
 
 3. Load any externals specified in `app.yml`.
 
