@@ -25,7 +25,7 @@ The `OpenApplication` handler is called after `InitializeApplication`. This is w
 
 ## PreShutdownApplication
 
-The `PreShutdownApplication` handler is called before the application shuts down. This is where you perform any cleanup operations before shutdown.
+The `PreShutdownApplication` handler is called right before the application quits. This is where you perform any cleanup operations.
 
 ## ProcessURL
 
