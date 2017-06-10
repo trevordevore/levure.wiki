@@ -20,7 +20,7 @@ The Levure framework automatically loads stacks for you based on where the stack
 
 A common first step in building your application is to set the `application data folder` value in the `app.yml` file. This is required if you are using preferences in your application.
 
-* [Learn about setting the application data folder](application-data-folder)
+* [Learn about setting the application data folder](How-do-I-configure-my-application-data-storage-locations%3F)
 
 ## Set preferences filename in app.yml
 
