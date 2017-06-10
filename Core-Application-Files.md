@@ -23,7 +23,7 @@ The purpose of `LevureStandalone` is to load the `LevureFramework` stack as a be
 
 When `LevureFramework` is first loaded it reads the settings in the `app.yml` file into an array and uses that information to manage the startup of your application. The framework loads libraries, behaviors, frontscripts, backscripts, helpers, extensions, externals, and user interface stacks based on the settings in `app.yml`.
 
-You interact with `LevureFramework` handlers and functions through the [Levure API](Levure-API).
+After startup, while your application is running, you interact with `LevureFramework` handlers and functions through the [Levure API](Levure-API).
 
 * [Learn about LevureFramework](levure.livecodescript)
 
