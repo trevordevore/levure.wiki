@@ -43,4 +43,4 @@ When your application quits, `levureFramework` handles the LiveCode `shutdown` m
 
 ## Packaging your application distribution builds
 
-When you [package your application for distribution](Packaging-Your-Application), you call the `levurePackageApplication` handler in `levureFramework` to invoke the packaging process.
+When you [package your application for distribution](packager), you call the `levurePackageApplication` handler in `levureFramework` to invoke the packaging process.
