@@ -1,6 +1,6 @@
 The `levure.livecodescript` script-only stack file provides the primary framework functionality. It has the stack name `levureFramework` when it is open in memory while your application is running.
 
-You should not edit the `levure.livecodescript` file. You can keep it updated to latest version by [updating the levure folder](Updating-Levure) in your application project folder.
+You should not edit the `levure.livecodescript` file. You can keep it updated to the latest version by [updating the levure folder](Updating-Levure) in your application project folder.
 
 The `levure.livecodescript` script plays a key role for your application in the following areas:
 
