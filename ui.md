@@ -109,8 +109,6 @@ ui:
 You can modify the `ui` section in `app.yml` to only load one UI stack folder instead of all of them. For example, if you only want to load the UI stack(s) in the `ui/document_editor` folder, do this:
 
 ```
-# app.yml
-
 ui:
   - folder: ./ui/document_editor
 ```
@@ -122,8 +120,6 @@ Another reason you might want to modify the `ui` section in `app.yml` is to over
 For example, if your application is encrypted with a password but you have a UI stack that you don't want to be password protected then you could do this:
 
 ```
-# app.yml
-
 ui:
   - filename: ./ui/document_editor/document_editor.livecode
     encrypt: false
@@ -136,9 +132,8 @@ The stack you target with `filename` will be added to the list of stack files fi
 # app.yml
 
 ui:
-  - filename: [relative path to a specific component folder or a stack file within components folder]
-    encrypt: Optional parameter that can override the `encrypt stacks` setting for this stack.
-  - folder: [path to folder containing components]
-    encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
-
+  - filename: [relative path to a specific `ui` stack folder or a stack file within `ui` stack folder]
+    encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for this stack]
+  - folder: [path to folder containing `ui` stack folders]
+    encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
 ```
