@@ -1,5 +1,3 @@
-## Add externals
-
 Externals are often part of the LiveCode IDE and added to your standalones using the standalone builder settings. If your application uses custom externals that you would like to handle independently of the IDE then you can load them by creating a **helper**.
 
 1. In the `app/helpers` folder create a folder named `externals`.
