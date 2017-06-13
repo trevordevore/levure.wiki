@@ -2,7 +2,7 @@ The `app.yml` file is a [YAML](https://en.wikipedia.org/wiki/YAML) file that des
 
 The framework uses the configuration settings in `app.yml` when loading your application into the LiveCode IDE as well as when packaging your application for distribution. In the `app.yml` file you can load UI stacks, libraries, helpers, backscripts, and frontscripts from any location on your computer, even the LiveCode User Extensions folder. When your application is packaged all of the necessary resources are brought together to build the final application.
 
-IMPORTANT: Make sure you use the same number of spaces for each indentation level in the YAML file. The current YAML parser is rather limited and may not load your configuration file correctly if you use two spaces to indent one level but three spaces to indicate indentation in a different level.
+**IMPORTANT:** Make sure you use 2 spaces for each indentation level in the YAML file.
 
 ```
 name:
