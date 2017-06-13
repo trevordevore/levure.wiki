@@ -83,7 +83,7 @@ PACKAGING
 
 <br>
 
-## name
+### name
 
 You set `name` to the name of your application.
 
@@ -91,7 +91,7 @@ You set `name` to the name of your application.
 name: My Application
 ```
 
-## version
+### version
 
 You set `version` to the version number of your application. The version format is `x[.x[.x]]`
 
@@ -99,7 +99,7 @@ You set `version` to the version number of your application. The version format 
 version: 1.0.0
 ```
 
-## build
+### build
 
 You set `build` to the build number of your application.
 
@@ -107,7 +107,7 @@ You set `build` to the build number of your application.
 build: 5
 ```
 
-## encrypt stacks
+### encrypt stacks
 
 You set `encrypt stacks` to true or false.
 
@@ -119,13 +119,13 @@ If you set `encrypt stacks` to true, then you will need to create an `.env` file
 
 * [Learn about encrypting and unencrypting your application stacks](How-do-I-use-password-protection-for-my-application-stacks%3F)
 
-## multiple instances / relaunch in background (Windows only)
+### multiple instances / relaunch in background (Windows only)
 
 Set `multiple instances` to `true` if you want your application to support multiple instances when it is relaunched. If `multiple instances` is `false` and you don't want the defaultStack to come forward when the user relaunches the application then set `relaunch in background` to true.
 
 When the `relaunch` message is sent to the standalone and processed by the framework, a `RelaunchApplication` message will be dispatched to the `app` stack. If your application requires any special logic for bringing windows forward then it should be handled here. If any command line parameters are passed to `relaunch` then the `ProcessCommandLineParameters` message will be dispatched to the `app` stack as well.
 
-## creator code
+### creator code
 
 If you have a creator code for your application registered with Apple, set it here. Otherwise leave it blank.
 
@@ -133,19 +133,19 @@ If you have a creator code for your application registered with Apple, set it he
 creator code:
 ```
 
-## application data folder
+### application data folder
 
 In the `application data folder` section you set your `user` and `shared` application data storage locations.
 
 * [Learn about setting up your application data folder](How-do-I-configure-my-application-data-storage-locations%3F)
 
-## preferences filename
+### preferences filename
 
 In the `preferences filename` section you set your `user` and `shared` preferences file names.
 
 * [Learn about setting up your preferences](Helper-preferences)
 
-## build folder
+### build folder
 
 You set `build folder` to the path to your distribution builds folder relative to your `app` folder. The default is `../builds`, which puts the folder next to your `app` and `levure` folders in your application project folder.
  
