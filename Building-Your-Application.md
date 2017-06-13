@@ -70,11 +70,11 @@ The next time you open your application in the LiveCode IDE the stacks will be l
 
 ## Add helpers
 
-TODO
+* [Learn about adding helpers](helpers)
 
 ## Add externals
 
-Externals are often part of the LiveCode IDE and added to your standalones using the standalone builder settings. If your application uses custom externals that you would like to handle independetly of the IDE then you can load them by creating a **helper**.
+Externals are often part of the LiveCode IDE and added to your standalones using the standalone builder settings. If your application uses custom externals that you would like to handle independently of the IDE then you can load them by creating a **helper**.
 
 1. In the `app/helpers` folder create a folder named `externals`.
 2. Place all of the externals required by your application in the `externals` folder.
@@ -110,11 +110,11 @@ externals:
 
 ## Add extensions
 
-TODO
+* [Learn about adding extensions](extensions)
 
 ## Add other assets
 
-TODO
+* [Learn about including additional files and folders in your application builds](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F)
 
 <br>
 
