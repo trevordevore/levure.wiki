@@ -1,6 +1,12 @@
+## Overview
+
 The `app.yml` file is a [YAML](https://en.wikipedia.org/wiki/YAML) file that describes the configuration settings for your application. This file sits alongside the `standalone.livecode` and `app.livecodescript` stack files in [your app folder](Your-App-Folder).
 
 The framework uses the configuration settings in `app.yml` when loading your application into the LiveCode IDE as well as when packaging your application for distribution. In the `app.yml` file you can load UI stacks, libraries, helpers, backscripts, and frontscripts from any location on your computer, even the LiveCode User Extensions folder. When your application is packaged all of the necessary resources are brought together to build the final application.
+
+## Levure Settings
+
+Below you will find a listing of properties that Levure looks for in the `app.yml` file. 
 
 **IMPORTANT:** Make sure you use 2 spaces for each indentation level in the YAML file.
 
@@ -111,9 +117,9 @@ build profiles:
 
 * [Learn about encrypting and unencrypting your application stacks](How-do-I-use-password-protection-for-my-application-stacks%3F)
 
-## multiple instances / relaunch in background
+## multiple instances / relaunch in background (Windows only)
 
-Set `multiple instances` to `true` if you want your application to support multiple instances when it is relaunched. If `multiple instances` is `false` and you don't want the defaultStack to come forward when the user relaunches the application then set `relaunch in background` to true.
+Set `multiple instances` to `true` if you want your application to support multiple instances when it is relaunched. If `multiple instances` is `false` and you don't want the defaultStack to come forward when the user relaunches the application then set `relaunch in background` to true. 
 
 When the `relaunch` message is processed by the levure standalone, a `RelaunchApplication` message will be dispatched to the `app` stack. If your application requires any special logic for bringing windows forward then it should be handled here. If any command line parameters are passed to `relaunch` then the `ProcessCommandLineParameters` message will be dispatched to the `app` stack as well.
 
@@ -128,3 +134,9 @@ When the `relaunch` message is processed by the levure standalone, a `RelaunchAp
 ## copy files
 
 * [Learn about including additional files and folders in your application builds](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F)
+
+## Additional Properties
+
+The properties defined in the `app.yml` file can be expanded beyond those listed above. For example, Helpers that you include with your application may use the `app.yml` file to store configuration information. You can also add properties specific to your application to the `app.yml` file. You can access the properties by using the `levureAppGet(pProp)` function. 
+
+Note that if you try to access a property using `levureAppGet()` and that property is not defined in the `app.yml` file then an error will be thrown.
