@@ -1,5 +1,13 @@
 You can configure LiveCode Builder (LCB) library and widget extensions used by the application in `app.yml`. When configuring an extension you can point to both the filename and the source file for the extension. If you provide the source file then the framework can compile all of your extensions for you and place them in the specified location.
 
+```
+# app.yml
+
+extensions:
+  - filename: [relative path to .lcm extension file]
+  - folder: [relative path to folder containing .lcm extensions]
+```
+
 In the following example the `filename` points to the actual extension module. The `source` points to the source file used to create the module. If you call `levureBuildExtensions` then the `animated_progress_dots.lcm` file will be recreated using the source file.
 
 ```
