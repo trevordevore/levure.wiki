@@ -63,12 +63,10 @@ You can customize how `helpers` are loaded by modifying the `helpers` section of
 
 ```
 # app.yml
-...
+
 helpers:
-  - filename: [relative path to folder an individual `helper` folder]
-    encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the `helper` folder.
-  - folder: [relative path a folder containing helper folders]
-    encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in each `helper` folder.
-  ...
-...
+  - filename: [relative path to an individual `helper` folder]
+    encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the individual `helper` folder.]
+  - folder: [relative path to a folder containing helper folders]
+    encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in each `helper` folder.
 ```
