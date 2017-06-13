@@ -55,7 +55,7 @@ When your application is packaged into distribution builds, `app.yml` specifies 
 
 Here is the list of settings that Levure looks for in the `app.yml` file. You will use a text editor to enter your settings values.
 
-You can also add your own [custom settings](custom-settings) to the `app.yml` file. Any settings you add will be available via the `levureAppGet()` function.
+You can also add your own [custom settings](#custom-settings) to the `app.yml` file. Any settings you add will be available via the `levureAppGet()` function.
 
 GENERAL
 * [name](#name)
