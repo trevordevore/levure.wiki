@@ -79,7 +79,7 @@ STACKS, HELPERS, AND EXTENSIONS
 
 PACKAGING
 * [build folder](#build-folder)
-* [build profiles](#packager#the-build-profiles-section-in-appyml)
+* [build profiles](packager#the-build-profiles-section-in-appyml)
 
 <br>
 
