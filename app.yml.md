@@ -11,7 +11,6 @@ build: [x]
 encrypt stacks: true|false [If true then create an .env file alongside the app.yml file with PASSWORD=YOUR_PASSWORD_HERE in it. Don't commit the .env file to your version control repository.]
 multiple instances: true|false
 relaunch in background: true|false
-shutdown when all windows are closed: true|false
 creator code: [app creator code registered with Apple]
 application data folder:
   user:
