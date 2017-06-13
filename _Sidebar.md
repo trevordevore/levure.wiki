@@ -19,6 +19,7 @@ LEVURE USER GUIDE
   - [behaviors](behaviors)
   - [frontscripts and backscripts](frontscripts-and-backscripts)
   - [helpers](helpers)
+  - [externals](externals)
   - [extensions](extensions)
   - [assets](assets)
 * [Levure Folder](Levure-Folder)
