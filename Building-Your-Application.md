@@ -72,13 +72,13 @@ The next time you open your application in the LiveCode IDE the stacks will be l
 
 * [Learn about adding helpers](helpers)
 
-## Add extensions
-
-* [Learn about adding extensions](extensions)
-
 ## Add externals
 
 * [Learn about adding externals](externals)
+
+## Add extensions
+
+* [Learn about adding extensions](extensions)
 
 ## Add other assets
 
