@@ -1,4 +1,8 @@
-A `helper` in the Levure framework is a folder containing a collection of files that add a specific feature to a Levure application. The folder can contain stack files meant to be used for UI, libraries, frontscripts, or backscripts. It can also contain externals or extensions. A good example of a `helper` is the preferences helper that ships with the framework. The `./framework/helpers/preferences` `helper` folder has both a library stack and an external. Both files work together in LiveCode to provide the feature. As an app developer you only have to think about adding the `helper` folder to your project.
+## Introduction
+
+In Levure a `helper` is a folder with a feature. A `helper` gathers up the UI, libraries, frontscripts, backscripts, externals, and extensions needed to add a feature to a Levure application into a single distributable folder. The developer creating the helper can easily organize the files needed to add the feature. The developers using the helper simply drop the helper folder into their Levure app to add the feature. Easy peasy lemon squeezy.
+
+A good example of a `helper` is the preferences helper that ships with the framework. The `./framework/helpers/preferences` `helper` folder has both a library stack and an external. Both files work together in LiveCode to provide the feature. As an app developer you only have to think about adding the `preferences` helper folder to your project.
 
 ## Creating a helper
 
