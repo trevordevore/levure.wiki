@@ -26,6 +26,8 @@ A common first step in building your application is to set the `application data
 
 After setting the `application data folder` you can set the `preferences filename` value in `app.yml`. If you leave this value blank your application will not support preferences.
 
+Using preferences requires the `"[[FRAMEWORK]]/helpers/preferences"` helper.
+
 * [Learn about setting up and managing preferences](Helper-preferences)
 
 ## Add a user interface stack
