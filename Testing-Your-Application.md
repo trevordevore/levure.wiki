@@ -1,4 +1,4 @@
-Levure offers a couple of ways to test your application. The nice thing about LiveCode is that you are actually testing your application while you work on it in the IDE. It is a good idea to test your application in simlulators and as a standalone once in a while while developing.
+Levure offers a couple of ways to test your application. The nice thing about LiveCode is that you are actually testing your application while you work on it in the IDE. It is a good idea to test your application in simlulators and as a standalone once in a while while developing, however.
 
 ## Testing in a standalone
 
