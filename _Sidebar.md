@@ -22,6 +22,7 @@ LEVURE USER GUIDE
   - [externals](externals)
   - [extensions](extensions)
   - [assets](assets)
+* [Testing Your Application](Testing-Your-Application)
 * [Levure Folder](Levure-Folder)
   - [framework](framework)
     - [levure.livecodescript](levure.livecodescript)
