@@ -35,7 +35,7 @@ The first parameter of the `ProcessURL` handler is a line delimited list of urls
 
 The first parameter of the `ProcessFiles` handler is a line delimited list of files that your application supports and that you should process. Requires the `"[[FRAMEWORK]]/helpers/files_and_urls"` helper.
 
-## Add a FirstRun message
+## Add a FirstRun command
 
 If your application has code that should only be executed the first time the application is run on a computer then you can add a `FirstRun` command. By checking to see if a preference has a value you can determine whether or not the application has been run before.
 
