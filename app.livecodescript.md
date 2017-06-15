@@ -10,6 +10,7 @@ The `app` stack receives messages from `LevureFramework` during application star
 * [PreShutdownApplication](app.livecodescript#preshutdownapplication)
 * [ProcessURL](app.livecodescript#processurl)
 * [ProcessFiles](app.livecodescript#processfiles)
+* [Add a FirstRun command](#Add-a-FirstRun-command)
 
 ## PreloadApplication
 
