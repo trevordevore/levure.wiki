@@ -29,8 +29,8 @@ The `PreShutdownApplication` handler is called right before the application quit
 
 ## ProcessURL
 
-The first parameter of the `ProcessURL` handler is a line delimited list of urls that your app has been requested to process. Requires the `[[FRAMEWORK]]/helpers/files_and_urls` helper.
+The first parameter of the `ProcessURL` handler is a line delimited list of urls that your app has been requested to process. Requires the `"[[FRAMEWORK]]/helpers/files_and_urls"` helper.
 
 ## ProcessFiles
 
-The first parameter of the `ProcessFiles` handler is a line delimited list of files that your application supports and that you should process. Requires the `[[FRAMEWORK]]/helpers/files_and_urls` helper.
+The first parameter of the `ProcessFiles` handler is a line delimited list of files that your application supports and that you should process. Requires the `"[[FRAMEWORK]]/helpers/files_and_urls"` helper.
