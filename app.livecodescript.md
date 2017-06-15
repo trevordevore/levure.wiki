@@ -21,7 +21,7 @@ The `InitializeApplication` handler is called after script-only stacks, extensio
 
 ## OpenApplication
 
-The `OpenApplication` handler is called after `InitializeApplication`. This is where you open your UI stack. 
+The `OpenApplication` handler is called after `InitializeApplication`. This is where you open your UI stack.
 
 ## PreShutdownApplication
 
@@ -34,3 +34,27 @@ The first parameter of the `ProcessURL` handler is a line delimited list of urls
 ## ProcessFiles
 
 The first parameter of the `ProcessFiles` handler is a line delimited list of files that your application supports and that you should process. Requires the `"[[FRAMEWORK]]/helpers/files_and_urls"` helper.
+
+## Add a FirstRun message
+
+If your application has code that should only be executed the first time the application is run on a computer then you can add a `FirstRun` command. By checking to see if a preference has a value you can determine whether or not the application has been run before.
+
+```
+command InitializeApplication
+  ...
+
+  # If this the first time application has run on this computer, call FirstRun
+  # This method requires the preferences framework helper to be loaded.
+  if prefsGetPref("software build") is empty then
+    FirstRun
+    prefsSetPref "software build", levureAppGet("build")
+  end if
+
+  ...
+end InitializeApplication
+
+command FirstRun
+  # Perform initialization operations only the first time application runs.
+  ...
+end FirstRun
+```
