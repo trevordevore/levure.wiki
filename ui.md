@@ -6,7 +6,7 @@ UI stacks are always binary LiveCode stacks (`.livecode` extension) because they
 
 * [Adding UI stacks](#adding-ui-stacks)
 * [Separating UI scripts into script-only behaviors](#separating-ui-scripts-into-script-only-behaviors)
-* [Creating script-only behaviors with LiveCode 9](#creating-script-only-behaviors-with-livecode-815-and-above)
+* [Creating script-only behaviors with LiveCode 8.15 and above](#creating-script-only-behaviors-with-livecode-815-and-above)
 * [The ui section in app.yml](#the-ui-section-in-appyml)
 
 ## Adding UI stacks
