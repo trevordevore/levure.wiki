@@ -9,7 +9,7 @@ LEVURE USER GUIDE
   - [Loading an Application in the LiveCode IDE](Loading-an-Application-in-the-LiveCode-IDE)
   - [Core Application Files](Core-Application-Files)
   - [Updating Levure](Updating-Levure)
-* [Building Your Application](Building-Your-Application)
+* [Constructing Your Application](Constructing-Your-Application)
   - [Your App Folder](Your-App-Folder)
   - [standalone.livecode](standalone.livecode)
   - [app.livecodescript](app.livecodescript)
