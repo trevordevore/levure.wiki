@@ -4,29 +4,29 @@
 - [levureAppGetConfig](#levureAppGetConfig)
 - [levureAppGetENV](#levureAppGetENV)
 >
+- [levureAppHasProperty](#levureAppHasProperty)
 - [levureApplicationDataFolder](#levureApplicationDataFolder)
 - [levureApplicationState](#levureApplicationState)
 - [levureAppSet](#levureAppSet)
 - [levureAppStackFilename](#levureAppStackFilename)
-- [levureAppStackName](#levureAppStackName)
 >
+- [levureAppStackName](#levureAppStackName)
 - [levureBuildExtensions](#levureBuildExtensions)
 - [levureBuildFolder](#levureBuildFolder)
 - [levureBuildProfile](#levureBuildProfile)
 - [levureBuildStandalonesForTesting](#levureBuildStandalonesForTesting)
-- [levureExternalsLoadedInMemory](#levureExternalsLoadedInMemory)
 >
+- [levureExternalsLoadedInMemory](#levureExternalsLoadedInMemory)
 - [levureFinishLoadingApplication](#levureFinishLoadingApplication)
 - [levureFrameworkFilename](#levureFrameworkFilename)
 - [levureFrameworkFolder](#levureFrameworkFolder)
 - [levureInitializeAndRunApplication](#levureInitializeAndRunApplication)
-- [levureInitializeFramework](#levureInitializeFramework)
 >
+- [levureInitializeFramework](#levureInitializeFramework)
 - [levureIsHelperLoaded](#levureIsHelperLoaded)
 - [levureLoadAppConfig](#levureLoadAppConfig)
 - [levureLoadExternalEditorServer](#levureLoadExternalEditorServer)
 - [levurePackageApplication](#levurePackageApplication)
-- [levurePropExists](#levurePropExists)
 >
 - [levureRelativeAppFolderPath](#levureRelativeAppFolderPath)
 - [levureReloadRegisteredKey](#levureReloadRegisteredKey)
@@ -155,6 +155,26 @@ your application.
 # Assumes your .env file has a PASSWORD=VALUE line in it
 put levureAppGetENV("password") into tPassword
 ```
+
+<br>
+
+## <a name="levureAppHasProperty"></a>levureAppHasProperty
+
+**Type**: function
+
+**Syntax**: `levureAppHasProperty(<pProp>)`
+
+**Summary**: Use to check if a property name is among the keys in the application configuration array.
+
+**Returns**: True/False
+
+**Description**:
+
+This handler targets the internal array that was created when the app.yml file was loaded. If it is possible
+that an application property doesn't exist then use this function before calling `levureAppGet()` or
+`levureAppSet`. Both handlers will throw an error if the target property doesn't exist.
+exist
+
 
 <br>
 
@@ -648,18 +668,6 @@ The `copy files` property determines which files will be copied into the output 
 ```
 levurePackageApplication "release"
 ```
-
-<br>
-
-## <a name="levurePropExists"></a>levurePropExists
-
-**Type**: function
-
-**Syntax**: `levurePropExists(<pProp>)`
-
-**Summary**: Use to check if a property is defined in the application configuration array.
-
-**Returns**: True/False
 
 <br>
 
