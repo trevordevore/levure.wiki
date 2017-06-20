@@ -31,6 +31,10 @@ levurePackageApplication pBuildProfile
 ## The build profiles section in app.yml
 
 ```
+# app.yml
+
+...
+
 build profiles:
   all profiles:
     post build script: [relative path to LiveCode file that will be run post build]
@@ -55,6 +59,8 @@ build profiles:
   development:
   beta:
   release:
+
+...
 ```
 
 ### copy files
