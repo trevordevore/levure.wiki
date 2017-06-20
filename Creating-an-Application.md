@@ -21,6 +21,8 @@ Three folders will be created in your application project folder: `app`, `builds
   - :file_folder: builds
   - :file_folder: levure
 
+[Watch a screencast]((https://www.youtube.com/watch?v=MFm5LWDKZ_g) showing how to create an application.
+
 ### Your app folder
 
 Your `app` folder is where you develop your application. The project creator provides you with an application skeleton to use as a starting point.
