@@ -47,7 +47,6 @@ build profiles:
         ...
       android:
         ...
-    root auto update url: [URL where updates to your application can be found]
   development:
   beta:
   release:
@@ -55,7 +54,7 @@ build profiles:
 
 ### copy files
 
-* [Learn about including additional files and folders in your application builds](How-do-I-include-additional-files-and-
+* [Learn about including additional files and folders in your application builds](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F)
 
 ## Building executables for testing
 
