@@ -13,7 +13,7 @@ The `levure/packager` folder contains the `packager.livecodescript` stack. This 
 Levure will package up an application for distribution. You need to do two things before packaging your application:
 
 1. Configure the standalone settings for the `standalone.livecode` stack file using the File > Standalone Application Settings... menu option in the LiveCode IDE. Configure the settings for each of the platforms your application supports and select any inclusions you want the LiveCode standalone builder to include with your standalone.
-2.Configure the `copy files` section of the `app.yml` file.
+2. Configure the `copy files` section of the `app.yml` file.
 
 Once you have done those two things you can package your application. To package your application for a specific build profile call the following handler:
 
