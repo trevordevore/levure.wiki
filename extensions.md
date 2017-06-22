@@ -30,22 +30,3 @@ You can use the `[[USER_EXTENSIONS]]` variable in a any path to use the value re
 helpers:
   - [[USER_EXTENSIONS]]/Helpers"
 ```
-
-## file extensions example
-
-```
-file extensions:
-  JPEG Files: jpg,jpeg
-```
-
-## file extension groups example
-
-```
-Media Files:
-    - name: All Supported Files
-      extensions: png,gif,bmp,txt
-    - name: Text Files
-      extensions: txt
-    - name: Image Files
-      extensions: png,gif,bmp
-```
