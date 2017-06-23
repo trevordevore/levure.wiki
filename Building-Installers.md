@@ -8,4 +8,4 @@ While Levure doesn't build installers for desktop applications, you can install 
 
 ## Screencast
 
-[Watch an introductory screencast showing how to use these helpers] (https://www.youtube.com/watch?v=zPC3M041Ync)
+[Watch an introductory screencast showing how to use these helpers](https://www.youtube.com/watch?v=zPC3M041Ync)
