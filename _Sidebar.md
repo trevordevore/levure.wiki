@@ -36,4 +36,5 @@ LEVURE USER GUIDE
       - [Undo Manager](helper-undo_manager)
   - [packager](packager)
 * [Builds Folder](Builds-Folder)
+* [Building Installers](Building-Installers)
 * [Using Sublime Text](Using-Sublime-Text-with-Levure)
