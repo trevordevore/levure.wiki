@@ -5,3 +5,7 @@ While Levure doesn't build installers for desktop applications, you can install 
 
 ## Windows
 - Inno Setup: https://github.com/trevordevore/levurehelper-inno-setup
+
+## Screencast
+
+[Watch an introductory screencast showing how to use these helpers] (https://www.youtube.com/watch?v=zPC3M041Ync)
