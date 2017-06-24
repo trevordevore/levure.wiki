@@ -37,7 +37,7 @@ Here are the steps:
 4. In the Message box, run the following:
 
    ```
-   levurePackageApplication "[build profile]"
+   levurePackageApplication [build profile]
    ```
 
    Where [build profile] is "beta", "release", or some other build profile defined in `app.yml`.
