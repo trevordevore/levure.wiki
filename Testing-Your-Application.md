@@ -44,7 +44,9 @@ Here are the steps:
 
    Levure will build an an Android APK file in your `builds` folder.
 
-5. Locate where the Android SDK root is located on your computer. This is the folder referenced in Livecode > Preferences > Mobile Support > Android SDK. Open the command line terminal on your computer and change directories into the `platform-tools` folder in the SDK root:
+5. Locate where the Android SDK root is located on your computer. This is the folder referenced in Livecode > Preferences > Mobile Support > Android SDK.
+
+   Open the command line terminal on your computer and change directories into the `platform-tools` folder in the SDK root:
 
    ```
    cd [path to Android SDK root]/platform-tools
