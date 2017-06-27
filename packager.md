@@ -10,6 +10,8 @@ The `levure/packager` folder contains the `packager.livecodescript` stack. This 
 
 ## Packaging an Application
 
+**Important!** The *Files & Memory* > *If destroyStack is false, when closing the last stack in file:* preference in the LiveCode IDE is set to `ask` you may experience issues when packaging an application. You will need to change the preference to be `Close the file` or `Don’t close the file`.
+
 Levure will package up an application for distribution. You need to do two things before packaging your application:
 
 1. Configure the standalone settings for the `standalone.livecode` stack file using the File > Standalone Application Settings... menu option in the LiveCode IDE. Configure the settings for each of the platforms your application supports and select any inclusions you want the LiveCode standalone builder to include with your standalone.
