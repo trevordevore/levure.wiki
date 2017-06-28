@@ -4,6 +4,8 @@ By default the `standalone.livecode` file has the stack name `LevureStandalone` 
 
 Normally you will not modify any scripts or objects in the standalone stack. It is a bare launcher stack whose purpose is to load the `levure.livecodescript` framework as a behavior. After the framework script is loaded as a behavior it handles everything from there.
 
+**Important note for HTML5:** If you are building for HTML5 then you will need to resize the LevureStandalone stack to be the size that you want your presentation to appear at in the web browser. LiveCode looks at the size of the stack being built as a standalone when determining the size of of the LiveCode app on the web page.
+
 ## Loading your application with the standalone
 
 Whenever you are working with your application in the LiveCode IDE, you should always use the standalone to load your application by doing the following:
