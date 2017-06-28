@@ -2,8 +2,9 @@ The `app.livecodescript` script-only stack file must be located directly alongsi
 
 The `app` stack receives messages from `LevureFramework` during application startup and shutdown and has a handler for each message. You will edit the handlers in the `app` script to control when your application initialization and cleanup operations are called.
 
-The `app` stack is put in use as a library stack at launch as well. You can add handles to this stack that any script in your application can use. It is also a good location to handle messages like `shutdown` and `shutdownrequest`.
+The `app` stack is put in use as a library stack during application startup. You can add your own public handlers to the `app` script and they will be accessible to any other script in your application. This is also a good location to handle messages like `shutdown` and `shutdownrequest`.
 
+Although you can add your own handlers to the `app` script, you should not remove the preexisting handlers listed below.
 ## Handlers
 
 * [PreloadApplication](#preloadapplication)
