@@ -91,6 +91,10 @@ You set `name` to the name of your application.
 name: My Application
 ```
 
+The `name` setting is optional. You might use it to define a name you will use in your application's About section (retrieving it with `levureAppGet`). You might also think of it as a title or heading for the `app.yml`.
+
+The `name` setting is not used in packaging your application builds. It does not override or replace any of the LiveCode IDE Standalone Application Settings.
+
 ### version
 
 You set `version` to the version number of your application. The version format is `x[.x[.x]]`
