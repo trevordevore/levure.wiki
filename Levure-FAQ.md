@@ -4,7 +4,7 @@
 * [How do I include additional files and folders in my application builds?](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F)
 * [How do I use password protection for my application stacks?](How-do-I-use-password-protection-for-my-application-stacks%3F)
 * [How does Levure report unexpected errors?](How-does-Levure-report-unexpected--errors%3F)
-* [I'm being asked to save the LevureStandalone (standalone.livecode) stack when closing LiveCode. I didn't make any changes. Should I save it?](#im-being-asked-tosave-the-levurestandalone-standalonelivecode-stack)
+* [I'm being asked to save the LevureStandalone (standalone.livecode) stack when closing LiveCode. I didn't make any changes. Should I save it?](#im-being-asked-to-save-the-levurestandalone-standalonelivecode-stack)
 
 ## I'm being asked to save the LevureStandalone (standalone.livecode) stack 
 
