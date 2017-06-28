@@ -4,7 +4,7 @@ While Levure doesn't build installers for desktop applications, you can install 
 - DropDMG: https://github.com/trevordevore/levurehelper-dropDMG
 
 ## Windows
-- Inno Setup: https://github.com/trevordevore/levurehelper-inno-setup
+- Inno Setup: https://github.com/trevordevore/levurehelper-inno_setup
 
 ## Screencast
 
