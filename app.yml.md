@@ -163,4 +163,4 @@ build folder: ../builds
 
 The settings defined in the `app.yml` file can be expanded beyond those listed above. For example, Helpers that you include with your application may use the `app.yml` file to store configuration information. You can also add properties specific to your application to the `app.yml` file. You can access the properties by using the `levureAppGet(pProp)` function. 
 
-Note that if you try to access a property using `levureAppGet()` and that property is not defined in the `app.yml` file then an error will be thrown.
+Note that if you try to access a property using `levureAppGet()` and that property is not defined in the `app.yml` file then an error will be thrown. Use `levureAppHasProperty()` to verify that a property is defined.
