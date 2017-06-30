@@ -105,7 +105,9 @@ version: 1.0.0
 
 ### build
 
-You set `build` to the build number of your application.
+You set `build` to the build number of your application. 
+
+[Learn more about version and build information](https://github.com/trevordevore/levure/wiki/packager#version-information).
 
 ```
 build: 5
