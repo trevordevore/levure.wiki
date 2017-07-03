@@ -117,12 +117,12 @@ The table below contains a description of each `kind` as well as the properties 
 | Kind | Description |
 |:---- |:----------- |
 | `ui` |  `key` will be treated like the Levure `ui` key. |
-| `files` | `key` contains a list of files. Levure will resolve the full path to the file. The helper specifies a stack file in the helper folder that will receive the `LoadRegisteredKeyFile` message when each file listed in the `files` section is loaded. The stack file is configured using the `callback stackfile` property. |
+| `files` | `key` contains a list of files. Levure will resolve the full path to the file. The helper specifies a stack file in the helper folder that will receive the `loadRegisteredKeyFile` message when each file listed in the `files` section is loaded. The stack file is configured using the `callback stackfile` property. |
 | `copy files` | `key` can be added to the `copy files` section of `app.yml`. It contains a list of files that will be copied during the appliation packaging process. Each file will be processed using a callback message and copied into the package folder. The `target platform` key specifies which platform the key applies to. Accepted values are `package folder`, `all platforms`, `android`, `ios`, `linux`, `macos`, and `windows`. The `destination` key specifies a folder to copy the files into. The `callback stackfile` specifies the name of a stack file in the helper folder that will receive callback messages.|
 
 Let's look at some examples.
 
-### UI example
+### `ui` example
 
 Here is an example showing how to register a `ui` component. The example shows what goes in the `helper.yml` file as well as the `app.yml` file.
 
@@ -132,13 +132,25 @@ Here is an example showing how to register a `ui` component. The example shows w
 register components:
   - key: templates
     kind: ui
+    callback stackfile: template_levure_callbacks.livecodescript
 ```
 
 ```
 # app.yml
 
 templates:
-  - folder: templates
+  # Treat all folders in the ./templates folder as ui components
+  - folder: ./templates
+```
+
+`ui` components can register a `callback stackfile`. In the example above a callback message will be sent to the `template_levure_callbacks.livecodescript` stack every time a folder from the `./templates` folder is copied during the packaging process. The callback message is `finalizePackagedUIAsset` and the build profile being packaged as well as the path to the folder that was copied are passed in as parameters. Here is an example that deletes a `behaviors` folder from each package component.
+
+```
+command finalizePackagedUIAsset pBuildProfile, pPackagedUIComponentFolder
+  if there is a folder (pPackagedUIComponentFolder & "/behaviors") then
+    revDeleteFolder pPackagedUIComponentFolder & "/behaviors"
+  end if
+end finalizePackagedUIAsset
 ```
 
 ### `files` example
@@ -162,19 +174,19 @@ layouts:
     distribute: false
 ```
 
-In this example a callback message will be sent to the `layout_levure_callbacks.livecodescript` stack every time a file from the `./layouts` folder is loaded at startup. The callback message is `LoadRegisteredKeyFile` and the array representing the file is passed in. Here is an example that treats each file as a YAML file. The file contents are converted into an array and stores the array as a key of the `xFileA` parameter that was passed in.
+In this example a callback message will be sent to the `layout_levure_callbacks.livecodescript` stack every time a file from the `./layouts` folder is loaded at startup. The callback message is `loadRegisteredKeyFile` and the array representing the file is passed in. Here is an example that treats each file as a YAML file. The file contents are converted into an array and stores the array as a key of the `xFileA` parameter that was passed in.
 
 ```
 # layout_levure_callbacks.livecodescript
 
-command LoadRegisteredKeyFile @xFileA
+command loadRegisteredKeyFile @xFileA
   put yamlFileToArray(xFileA["filename"]) into xFileA["data"]
   if the result is not empty then
     return "unable to read layout yaml file" && xFileA["filename"] && ":" && the result for error
   else
     return empty for value
   end if
-end LoadRegisteredKeyFile
+end loadRegisteredKeyFile
 ```
 
 With the YAML file having been converted to an array other helper scripts can acccess the `data` key.
@@ -246,22 +258,30 @@ Note in the example that the `distribute` property has been set to false. If a `
 
 Once registered, a stack will receive the following callbacks:
 
-- finalizePackageForBuildProfile
-- postPackagForBuildProfile
+- finalizePackagedAssets
+- finalizePackage
+- packagingComplete
 
-`finalizePackageForBuildProfile` is sent after the application files have been copied into the output folder but before any code signing or final operations have been performed.
+`finalizePackagedAssets` is sent right before the packager starts copying files and folders into the destination folder. The app array that will be packaged up with the application is passed in so that it can be modified. For example, if you have a helper that needs to add to the list of `behaviors` then the helper could use this callback to do that. You could also remove keys from the array. For example, your helper may use keys that are only applicable to the IDE and shouldn't be packaged.
 
-`postPackagForBuildProfile` is sent after the packager has finished doing all of it's work. If you want to automate building an installer for your application then this is the place to do it.
+`finalizePackage` is sent after the application files have been copied into the output folder but before any code signing or final operations have been performed.
+
+`packagingComplete` is sent after the packager has finished doing all of it's work. If you want to automate building an installer for your application then this is the place to do it.
 
 ```
 # app_updater_packager.livecodescript
 
-command finalizePackageForBuildProfile pBuildProfile, pOutputFolder
+command finalizePackagedAssets pBuildProfiles, @xAppA
   ...
-end finalizePackageForBuildProfile
+end finalizePackagedAssets
 
 
-command postPackagForBuildProfile pBuildProfile, pOutputFolder
+command finalizePackage pBuildProfile, pOutputFolder
   ...
-end postPackagForBuildProfile
+end finalizePackage
+
+
+command packagingComplete pBuildProfile, pOutputFolder
+  ...
+end packagingComplete
 ```
