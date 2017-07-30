@@ -26,11 +26,19 @@ levurePackageApplication pBuildProfile
 - Creates a folder named after the build profile in the `builds folder`.
 - Within that folder a folder is created using the version and build number.
 - The packaged applications will be placed in folders for each platform you build your application for.
-- Any files in your `copy files` settings will be copied over. Variable replacement will be performed on any files.
+- All applicable files listed in the `ui`, `libraries`, `frontscripts`, `backscripts`, and `helpers` sections of the `app.yml` file will be copied over.
+- Any files listed under a `helper` defined section in the `app.yml` that copies files. For example, the `font_loader` helepr defines the `fonts` section. Any font file listed under this section is copied over.
+- Any files in the `copy files` section of the `app.yml` file will be copied over. Variable replacement will be performed on any files.
 - If you are building on OS X and have configured a `certificate name` then the app will be signed.
-- If you are building for a profile named "mas" or "Mac App Store" then the app will be signed, zipped up, and prepared for upload to the Mac App Store.
+- If you are building for a profile named Mac App Store" then the app will be signed, zipped up, and prepared for upload to the Mac App Store.
+
+In addition, when calling `levureBuildProfile()` in the packaged application `pBuildProfile` will be returned. This allows you to customize behavior in the application at run-time.
 
 ## The build profiles section in app.yml
+
+Build profiles allow you to customize behavior. When packaging an application you can use build profiles to customize the files that are included in the packaged application. 
+
+Here is an example of the `build profiles` section. The example defines the `development`, `beta`, and `release` profiles. 
 
 ```
 # app.yml
@@ -39,7 +47,7 @@ levurePackageApplication pBuildProfile
 
 build profiles:
   all profiles:
-    post build script: [relative path to LiveCode file that will be run post build]
+    packager callbacks stackfile: [relative path to LiveCode file that will be run post build]
     certificates:
       macos:
         name: [name of certificate to sign OS X applications with]
@@ -65,7 +73,33 @@ build profiles:
 ...
 ```
 
-### copy files
+The above example doesn't define any behavior that is specific to the build profiles. Let's look at some scenarios where you would want to customize the files that are copied.
+
+### Development
+
+If you are working on experimental functionality and you send out builds to people testing then you can use the `development` build profile to add those files to your packaged application. The following snippet copies in an sftp export plugin that is being worked on.
+
+```
+development:
+    copy files:
+      all platforms:
+        - filename: web plugins/sftp
+```
+
+### Mac App Store
+
+An application that has been packaged for the Mac App Store requires an `.entitlements` file. The following snippet copies an entitlement file stored into the packaged application folder when packaging the application using the `mac app store` build profile. The entitlement file is located in a `packager resources/sandbox files/` folder that sites alongside the `app` folder.
+
+```
+build profiles:
+  mac app store:
+    copy files:
+      - filename: ../packager resources/sandbox files/My App.entitlements
+```
+
+### copy files section
+
+For more information on using the `copy files` section refer to the following documentation.
 
 * [Learn about including additional files and folders in your application builds](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F)
 
