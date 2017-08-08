@@ -27,7 +27,7 @@ levurePackageApplication pBuildProfile
 - Within that folder a folder is created using the version and build number.
 - The packaged applications will be placed in folders for each platform you build your application for.
 - All applicable files listed in the `ui`, `libraries`, `behaviors`, `frontscripts`, `backscripts`, and `helpers` sections of the `app.yml` file will be copied over.
-- Any files listed under a `helper` defined section in the `app.yml` that copies files. For example, the `font_loader` helepr defines the `fonts` section. Any font file listed under this section is copied over.
+- Any files listed under a `helper` defined section in the `app.yml` that copies files. For example, the `font_loader` helper defines the `fonts` section. Any font file listed under this section is copied over.
 - Any files in the `copy files` section of the `app.yml` file will be copied over. Variable replacement will be performed on any files.
 - If you are building on OS X and have configured a `certificate name` then the app will be signed.
 - If you are building for a profile named Mac App Store" then the app will be signed, zipped up, and prepared for upload to the Mac App Store.
