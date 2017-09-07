@@ -7,39 +7,41 @@
 - [levureAppHasProperty](#levureAppHasProperty)
 - [levureApplicationDataFolder](#levureApplicationDataFolder)
 - [levureApplicationState](#levureApplicationState)
+- [levureAppPrintConfig](#levureAppPrintConfig)
 - [levureAppSet](#levureAppSet)
-- [levureAppStackFilename](#levureAppStackFilename)
 >
+- [levureAppStackFilename](#levureAppStackFilename)
 - [levureAppStackName](#levureAppStackName)
 - [levureBuildExtensions](#levureBuildExtensions)
 - [levureBuildFolder](#levureBuildFolder)
 - [levureBuildProfile](#levureBuildProfile)
-- [levureBuildStandalonesForTesting](#levureBuildStandalonesForTesting)
 >
+- [levureBuildStandalonesForTesting](#levureBuildStandalonesForTesting)
 - [levureExternalsLoadedInMemory](#levureExternalsLoadedInMemory)
 - [levureFinishLoadingApplication](#levureFinishLoadingApplication)
 - [levureFrameworkFilename](#levureFrameworkFilename)
 - [levureFrameworkFolder](#levureFrameworkFolder)
-- [levureInitializeAndRunApplication](#levureInitializeAndRunApplication)
 >
+- [levureGetUIStacks](#levureGetUIStacks)
+- [levureInitializeAndRunApplication](#levureInitializeAndRunApplication)
 - [levureInitializeFramework](#levureInitializeFramework)
 - [levureIsHelperLoaded](#levureIsHelperLoaded)
 - [levureLoadAppConfig](#levureLoadAppConfig)
+>
 - [levureLoadExternalEditorServer](#levureLoadExternalEditorServer)
 - [levurePackageApplication](#levurePackageApplication)
->
 - [levureRelativeAppFolderPath](#levureRelativeAppFolderPath)
 - [levureReloadRegisteredKey](#levureReloadRegisteredKey)
 - [levureRunApplication](#levureRunApplication)
+>
 - [levureShutdownApplication](#levureShutdownApplication)
 - [levureStandaloneFilename](#levureStandaloneFilename)
->
 - [levureStandaloneFolder](#levureStandaloneFolder)
 - [levureStandaloneStackName](#levureStandaloneStackName)
 - [levureVersion](#levureVersion)
+>
 - [packagerDidFinishBuildingStandaloneForTesting](#packagerDidFinishBuildingStandaloneForTesting)
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
->
 - [yamlFileToArray](#yamlFileToArray)
 
 <br>
@@ -236,6 +238,23 @@ on appleEvent pClass, pId, pSender
 
   ...
 end appleEvent
+```
+
+<br>
+
+## <a name="levureAppPrintConfig"></a>levureAppPrintConfig
+
+**Type**: function
+
+**Syntax**: `levureAppPrintConfig()`
+
+**Summary**: Returns a text representation of the internal array that was created when reading the `app.yml` file.
+
+**Returns**: Array
+
+**Example**:
+```
+put levureAppPrintConfig()
 ```
 
 <br>
@@ -478,6 +497,18 @@ put the levureFrameworkFolder() into tFolder
 
 <br>
 
+## <a name="levureGetUIStacks"></a>levureGetUIStacks
+
+**Type**: function
+
+**Syntax**: `levureGetUIStacks()`
+
+**Summary**: Returns an array of all `ui` category assets.
+
+**Returns**: Numerically indexed array. "name", "filename", and "key". "key" is the key the UI assets is listed under in app.yml.
+
+<br>
+
 ## <a name="levureInitializeAndRunApplication"></a>levureInitializeAndRunApplication
 
 **Type**: command
@@ -509,7 +540,7 @@ dispatch "levureInitializeAndRunApplication" to stack "MyStandalone"
 
 **Type**: command
 
-**Syntax**: `levureInitializeFramework <pRootFolder>`
+**Syntax**: `levureInitializeFramework `
 
 **Summary**: Initializes the application without running it.
 
@@ -563,11 +594,17 @@ put levureIsHelperLoaded("preferences") into tUsePrefs
 
 **Type**: command
 
-**Syntax**: `levureLoadAppConfig `
+**Syntax**: `levureLoadAppConfig <pBuildProfile>`
 
 **Summary**: Loads the app configuration data into memory and resolves all file references in it.
 
 **Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pBuildProfile` |  This will be used to filter out assets using the "build profiles filter" property of each asset. |
 
 **Description**:
 
@@ -650,13 +687,15 @@ project in a version control system) or in the `.env` file that sits alongside t
 During the packaging process any properties defined in the `build profiles` > `all profiles` and `build profiles` > `pBuildProfile`
 sections of your `app.yml` file will affect how the application is packaged. Below is a description of properties you can define.
 
-The `packager callback stackfiles` property in `app.yml` points to a stack that will receive the `finalizePackagedAssets pBuildProfile, @xAppA`,
-`finalizePackage pBuildProfile, pOutputFolder`, and `packagingComplete pBuildProfile, pOutputFolder` messages.
+The `packager callback stackfiles` property in `app.yml` points to a stack that will receive the `finalizePackagedAssets pBuildProfile, pBuildProfile, @xAppA`,
+`finalizePackageForPlatform pBuildProfile, pPlatform, pAppFolder, pOutputFolder`, and `packagingComplete pBuildProfile, pOutputFolder` messages.
 
 The `certificates` > `macos` > `name` property is the name of the certificate that the packager should use to sign your applications on macOS.
 The packager will prefix the certificate with `Developer ID Application:` for apps being distributed outside of the Mac App Store
-and with `3rd Party Mac Developer Application:` for apps being distributed through the Mac App Store. The packager assumes you are
-distributing through the Mac App Store if the name of pBuildProfile is "mas" or "mac app store".
+and with `3rd Party Mac Developer Application:` for apps being distributed through the Mac App Store, and with `Mac Developer:` for apps built
+for testing Mac App Store applications. The packager assumes you are
+distributing through the Mac App Store if the name of pBuildProfile is "mac app store" and for development if pBuildProfile is
+"mac app store development".
 
 The `copy files` property determines which files will be copied into the output folder.
 
