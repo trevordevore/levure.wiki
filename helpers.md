@@ -58,6 +58,8 @@ extensions:
   - filename: [relative path to .lcm file]
     resource folder: [optional relative path to folder containing resources that extension relies on]
     source file: [optional relative path to .lcb file]
+distribute: [set to false if the helper should not be packaged for distribution with the application]
+build profiles filter: [comma delimited list of build profiles. If build profile is prefixed with `!` then the helper will not be packaged with that build profile (e.g. '!mac app store'). If the helper is not prefixed with `!` then the helper will be packaged with the build profile (e.g. mac app store). If this property is empty or not defined then the helper is packaged with all build profiles.]
 ```
 
 If your helper includes an extension then you can also specify a `resource folder` for the extension. This is the folder where any resources that your widget loads will come from. For example, if you use `image from resource file mResource` in your widget LiveCode Builder code and it is a relative reference then the LiveCode engine will look in the resource folder.
