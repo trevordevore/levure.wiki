@@ -4,7 +4,7 @@ To load a Levure application in the LiveCode IDE, do the following:
 
 1. Open the `standalone.livecode` stack in the `app` folder of your project folder.
 
-2. Switch to the __Browse__ tool and click the _Open Application_ button. The Levure framework will be activated and the application will be loaded into the IDE.
+2. Switch to the __Browse__ tool and click the _Open Application_ button. The Levure framework will be activated and the application will be loaded into the IDE. When the application loads various messages will dispatched by the Levure framework which are handled in `app.livecodescript`. To change which UI stack is loaded when the application is launched change the `OpenApplication` handler.
 
 You must always start your application with the standalone to ensure all the stacks in your application are properly loaded.
 
