@@ -26,7 +26,7 @@ The `InitializeApplication` handler is called after script-only stacks, extensio
 
 ## OpenApplication
 
-The `OpenApplication` handler is called after `InitializeApplication`. This is where you open your UI stack.
+The `OpenApplication` handler is called after `InitializeApplication`. This is where you open the UI stack that will be presented to the end user first.
 
 ## PreShutdownApplication
 
