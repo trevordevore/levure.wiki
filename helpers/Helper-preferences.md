@@ -311,3 +311,4 @@ store changes on disk use this command.
 | `pType` |  Pass in "binary" to force pref to be stored as binary (OS X). By default if value contains NULL then it will be stored as binary. |
 
 
+
