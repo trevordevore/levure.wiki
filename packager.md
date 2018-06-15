@@ -23,6 +23,8 @@ Once you have done those two things you can package your application. To package
 levurePackageApplication pBuildProfile
 ```
 
+The following will occur when `levurePackageApplication` is run:
+
 - Creates a folder named after the build profile in the `builds folder`.
 - Within that folder a folder is created using the version and build number.
 - The packaged applications will be placed in folders for each platform you build your application for.
@@ -30,7 +32,8 @@ levurePackageApplication pBuildProfile
 - Any files listed under a `helper` defined section in the `app.yml` that copies files. For example, the `font_loader` helper defines the `fonts` section. Any font file listed under this section is copied over.
 - Any files in the `copy files` section of the `app.yml` file will be copied over. Variable replacement will be performed on any files.
 - If you are building on OS X and have configured a `certificate name` then the app will be signed.
-- If you are building for a profile named Mac App Store" then the app will be signed, zipped up, and prepared for upload to the Mac App Store.
+- If you are building for a profile named "Mac App Store" then the app will be signed, zipped up, and prepared for upload to the Mac App Store.
+- During the packaging process messages will be sent to the `packager callbacks stackfile`. Refer to the [`levurePackageApplication` documention](https://github.com/trevordevore/levure/wiki/Levure-API#levurepackageapplication) for more information.
 
 In addition, when calling `levureBuildProfile()` in the packaged application `pBuildProfile` will be returned. This allows you to customize behavior in the application at run-time.
 
