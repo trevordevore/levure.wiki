@@ -1,6 +1,6 @@
 Levure provides your LiveCode application with a preferences management system.
 
-On Macintosh OS X an external is used so you can set preferences using the OS X APIs. On Windows, Linux, iOS, and Android preferences are stored in a file containing data serialized using arrayEncode.
+On macOS an extension (>= LC 9) or an external (< LC 9) is used so you can set preferences using the macOS NSUserDefaults API. On iOS an extension is used to access NSUserDefaults. On Windows, Linux, and Android preferences are stored in a file containing data serialized using arrayEncode.
 
 ## Contents
 
@@ -63,7 +63,7 @@ preferences filename:
     macos: com.mycompany.myapplication
     windows:
     linux:
-    ios:
+    ios: com.mycompany.myapplication
     android:
 ```
 
@@ -74,10 +74,10 @@ Will cause your application to create and use these user preferences file names:
 | macOS |  com.mycompany.myapplication |
 | Windows |  My Application.prefs |
 | Linux |  My Application.prefs |
-| iOS |  My Application.prefs |
+| iOS |  com.mycompany.myapplication |
 | Android |  My Application.prefs |
 
-Note that in this example the `default:` preferences file name is used for all platforms except for macOS where it is overridden with the `macos:` file name.
+Note that in this example the `default:` preferences file name is used for all platforms except for macOS and iOS where it is overridden with the `macos:` and `ios:` file names.
 
 ## Set default preferences values
 
@@ -124,9 +124,10 @@ Levure will automatically call `prefsSave` when your application is running as a
 - [prefsGetDefaults](#prefsGetDefaults)
 - [prefsGetPref](#prefsGetPref)
 - [prefsGetPreferenceFile](#prefsGetPreferenceFile)
+- [prefsIsCategoryConfigured](#prefsIsCategoryConfigured)
 - [prefsIsPrefSet](#prefsIsPrefSet)
-- [prefsReload](#prefsReload)
 >
+- [prefsReload](#prefsReload)
 - [prefsReset](#prefsReset)
 - [prefsSave](#prefsSave)
 - [prefsSetPref](#prefsSetPref)
@@ -189,9 +190,20 @@ Levure will automatically call `prefsSave` when your application is running as a
 
 **Description**:
 
-Returns the filename of the preference file. If an external is being used on OS X
-then empty will be returned.
+Returns the filename of the preference file.
 
+
+<br>
+
+## <a name="prefsIsCategoryConfigured"></a>prefsIsCategoryConfigured
+
+**Type**: function
+
+**Syntax**: `prefsIsCategoryConfigured(<pUserOrShared>)`
+
+**Summary**: Use this to check if preferences have been configured for "user" or "shared".
+
+**Returns**: Boolean
 
 <br>
 
@@ -235,7 +247,7 @@ then empty will be returned.
 This handler will clear out any values that are stored internally and reloads
 preferences from the file on disk.
 
-Note that this command does nothing on OS X which handles preferences using Cocoa
+Note that this command does nothing on macOS or iOS which handle preferences using the NSUserDefaults
 APIs.
 
 
@@ -262,7 +274,7 @@ APIs.
 Use this handler if you would like to reset all preferences to their default values as defined
 in `prefs.yml` and `prefs_shared.yml`.
 
-Note that on OS X this command currently does not work.
+Note that on macOS this command currently does not work.
 
 
 <br>
@@ -308,7 +320,7 @@ store changes on disk use this command.
 | `pKey` |  Name of preference to set. |
 | `pValue` |  Value to set preference to. This can be a string or an array. |
 | `pUserOrShared` |  Preferences category. "user" or "shared". Default is "user". |
-| `pType` |  Pass in "binary" to force pref to be stored as binary (OS X). By default if value contains NULL then it will be stored as binary. |
+| `pType` |  Pass in "binary" to force pref to be stored as binary (macOS and iOS). By default if value contains NULL then it will be stored as binary. |
 
 
 

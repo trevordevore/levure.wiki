@@ -331,11 +331,17 @@ dispatch "MyCustomMessage" to stack levureAppStackName()
 
 **Type**: command
 
-**Syntax**: `levureBuildExtensions `
+**Syntax**: `levureBuildExtensions <pOnlyBuildMissing>`
 
 **Summary**: Builds extensions configured in the app.yml file.
 
 **Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pOnlyBuildMissing` |  Pass in true to only build extensions which don't already exist. |
 
 **Description**:
 
@@ -687,8 +693,11 @@ project in a version control system) or in the `.env` file that sits alongside t
 During the packaging process any properties defined in the `build profiles` > `all profiles` and `build profiles` > `pBuildProfile`
 sections of your `app.yml` file will affect how the application is packaged. Below is a description of properties you can define.
 
-The `packager callback stackfiles` property in `app.yml` points to a stack that will receive the `finalizePackagedAssets pBuildProfile, pBuildProfile, @xAppA`,
-`finalizePackageForPlatform pBuildProfile, pPlatform, pAppFolder, pOutputFolder`, and `packagingComplete pBuildProfile, pOutputFolder` messages.
+The `packager callback stackfiles` property in `app.yml` points to a stack that will receive the
+`finalizePackagedAssets pBuildProfile, pBuildProfile, @xAppA, pAppFolder`,
+`finalizeStandaloneForPlatform pBuildProfile, pPlatform, pAppA, pAppFolder, pFolderSavedIn`,
+`finalizePackageForPlatform pBuildProfile, pPlatform, pAppFolder, pOutputFolder`,
+and `packagingComplete pBuildProfile, pOutputFolder` messages.
 
 The `certificates` > `macos` > `name` property is the name of the certificate that the packager should use to sign your applications on macOS.
 The packager will prefix the certificate with `Developer ID Application:` for apps being distributed outside of the Mac App Store
@@ -815,7 +824,7 @@ put levureStandaloneFilename() into tAppFilename
 
 **Description**:
 
-On OS X the path points to the folder where the application bundle is located,
+On macOS the path points to the folder where the application bundle is located,
 not the actual executable file inside of the application bundle.
 
 If called in the IDE this returns the path where the standalone.livecode stack file is located.

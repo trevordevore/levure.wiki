@@ -31,7 +31,7 @@ The following will occur when `levurePackageApplication` is run:
 - All applicable files listed in the `ui`, `libraries`, `behaviors`, `frontscripts`, `backscripts`, and `helpers` sections of the `app.yml` file will be copied over.
 - Any files listed under a `helper` defined section in the `app.yml` that copies files. For example, the `font_loader` helper defines the `fonts` section. Any font file listed under this section is copied over.
 - Any files in the `copy files` section of the `app.yml` file will be copied over. Variable replacement will be performed on any files.
-- If you are building on OS X and have configured a `certificate name` then the app will be signed.
+- If you are building on macOS and have configured a `certificate name` then the app will be signed.
 - If you are building for a profile named "Mac App Store" then the app will be signed, zipped up, and prepared for upload to the Mac App Store.
 - During the packaging process messages will be sent to the `packager callbacks stackfile`. Refer to the [`levurePackageApplication` documention](https://github.com/trevordevore/levure/wiki/Levure-API#levurepackageapplication) for more information.
 
@@ -53,7 +53,7 @@ build profiles:
     packager callbacks stackfile: [relative path to LiveCode file that will be run post build]
     certificates:
       macos:
-        name: [name of certificate to sign OS X applications with]
+        name: [name of certificate to sign macOS applications with]
     copy files:
       all platforms:
         - filename: [relative path to file or folder that should be copied to build folder]

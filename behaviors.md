@@ -1,6 +1,6 @@
 The `behaviors` folder in [your app folder](Your-App-Folder) is where you store behavior stacks for your application. Behavior stacks can be script-only stacks or binary stacks.
 
-When a behavior stack is loaded into memory the `LoadBehavior` message is dispatched to it. This enables a script-only stack to set its own behavior which makes it possible to chain behaviors.
+When a behavior stack is loaded into memory the `LoadBehavior` message is dispatched to it. This enables a script-only stack to set its own behavior which makes it possible to chain behaviors. The `LoadBehavior` is dispatched after all behaviors in the `behaviors` folder and helpers have been loaded so you can count on other behavior stacks in that folder or helpers being available in memory.
 
 Note that script-only behavior stacks tied to specific objects in your user interface (UI) stacks do not go into this `behaviors` folder. They will go into `behaviors` folders within the UI stack folders in the `ui` folder, as documented [here](ui).
 

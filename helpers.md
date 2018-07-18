@@ -108,7 +108,7 @@ But what if your helper has more sophisticated needs? For example, what if your 
 - key
 - kind
 
-The `key` property is the key in the `app.yml` file that will be registered. The `kind` property specifies how the `key` will be processed by Levure. Additional properties will be configured as well depending on the value of `kind`. `kind` can be set to one of the following values:
+The `key` property is the key in the `app.yml` file that will be registered. You can specify nested keys by separating the key names with the `>` character. The `kind` property specifies how the `key` will be processed by Levure. Additional properties will be configured as well depending on the value of `kind`. `kind` can be set to one of the following values:
 
 - ui
 - files
@@ -286,4 +286,32 @@ end finalizePackage
 command packagingComplete pBuildProfile, pOutputFolder
   ...
 end packagingComplete
+```
+
+## Additional Properties
+
+`package folders` can be set to a list of folders in the helper folder that should be packaged with the finished application. Any folder not listed will not be copied (e.g. help files).
+
+```
+ui:
+  - filename: my_helper.livecode
+package folders:
+  - filename: behaviors
+```
+
+
+`engine version` can be used with externals and extensions to target specific LC engines. For example, the preferences helper uses an external on macOS in versions of LC < 9.
+
+```
+externals:
+  macos:
+    - filename: preferences.bundle
+      name: Preferences
+      engine version: "<9.0"
+libraries:
+  - filename: preferences.livecodescript
+extensions:
+  - filename: nsuserdefaults.lcm
+    engine version: ">=9.0"
+    platform: macos,ios
 ```

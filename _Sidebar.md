@@ -15,6 +15,7 @@ LEVURE USER GUIDE
   - [app.livecodescript](app.livecodescript)
   - [app.yml](app.yml)
   - [ui](ui)
+  - [templates](templates)
   - [libraries](libraries)
   - [behaviors](behaviors)
   - [frontscripts and backscripts](frontscripts-and-backscripts)
