@@ -15,7 +15,7 @@ Why should you build your application on top of Levure? Let's take a look.
 
 ### Levure uses text-based YAML files for configuration
 
-- The application configuration file is written in YAML (.yml). YAML files which are human readable and don't require you to open up the LiveCode IDE to peruse and edit them. Your file will look something [like this](https://github.com/trevordevore/levure/blob/master/utils/create_levure_app_files/app.yml).
+- The application configuration file is written in YAML (.yml). YAML files are human readable and don't require you to open up the LiveCode IDE to peruse and edit them. Your file will look something [like this](https://github.com/trevordevore/levure/blob/master/utils/create_levure_app_files/app.yml).
 - Define all files that will be packaged with your application for distribution using YAML. Easy to write. Easy to read.
 
 ### Levure is efficient when it comes to loading your user interface stacks
