@@ -70,7 +70,7 @@ Each `helper` is stored in the `helpers` folder that sits alongside the `app.yml
 
 ## Customizing the `helpers` section of the `app.yml` file
 
-You can customize how `helpers` are loaded by modifying the `helpers` section of the `app.yml` file. For example, you can point to `helpers` that are stored in other directories or change the encryption settings to be different than the encryption setting for the reset of the application.
+You can customize how `helpers` are loaded by modifying the `helpers` section of the `app.yml` file. For example, you can point to `helpers` that are stored in other directories or change the encryption settings to be different than the encryption setting for the rest of the application.
 
 ```
 # app.yml
