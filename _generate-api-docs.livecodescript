@@ -170,7 +170,13 @@ private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
         break
 
       case "Example"
-        put "**" & tElementsA[i]["name"] & "**:" & cr & "```" & cr & tElementsA[i]["content"] & cr & "```" into tExample
+        if tExample is empty then
+          put "**" & tElementsA[i]["name"] & "s**:" & cr into tExample
+        else
+          put cr & cr after tExample
+        end if
+
+        put "```" & cr & tElementsA[i]["content"] & cr & "```" after tExample
         break
 
       default
