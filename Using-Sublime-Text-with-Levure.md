@@ -7,7 +7,7 @@
 * [Notifying LiveCode of script-only stack updates in Sublime Text](#notifying-livecode-of-script-only-stack-updates)
 
 ## Overview
-With the introduction of text based script-only stacks in LiveCode, and the ability to use them for object behaviors as well as libraries, it is now practical to write, edit, and manage most LiveCode scripts with a text editor such as Sublime Text. This article describes how to set up Sublime Text as a LiveCode script editor. As of July 18, 2018 Sublime Text is the only text editor that will notify the Levure IDE plug-in when saving a script only stack so that the script can be updated in memory. This allows you to edit in the text editor while working on your Levure application in the IDE.
+With the introduction of text based script-only stacks in LiveCode, and the ability to use them for object behaviors as well as libraries, it is now practical to write, edit, and manage most LiveCode scripts with a text editor such as Sublime Text. This article describes how to set up Sublime Text as a LiveCode script editor. As of October 12, 2018 Sublime Text is the only text editor that will notify the Levure IDE plug-in when saving a script only stack so that the script can be updated in memory. This allows you to edit in the text editor while working on your Levure application in the IDE.
 
 Levure provides support for Sublime Text in the following ways:
 
@@ -53,7 +53,7 @@ You can get the LiveCode linter and installation instructions here:
 
 ## Notifying LiveCode of script only stack updates
 
-**Important** - you should only work on one Levure-based application in Sublime Text and the LiveCode IDE at a time.
+**Important** - you should only have one Levure-based application open in an instance of the LiveCode IDE at a time.
 
 In order for Sublime Text to notify LiveCode that a script has been updated three things need to be in place:
 
@@ -76,7 +76,19 @@ end InitializeApplication
 
 ### Example Sublime Text project settings
 
-To send requests to a specified server and port whenever LiveCode files are saved, create a Sublime Text project for your folder tree. Once you have done that, edit the `.sublime-project file`. Here is an example. You will need to modify "MyProject" and possibly the port number that you are using.
+By default the Levure listens on port 61373 for updates from Sublime. If you want to work on more than one Levure project at a time you can configure SublimeText and Levure to use a different port.
+
+#### Configuring Levure to use a differnet port
+
+Create an `.env` file in the `./app` folder. It may already exist if you created it to store the password used to encrypt your stacks when packaging your application. Add the following line to the `.env` file:
+
+```
+EXTERNAL_EDITOR_PORT=61374
+```
+
+#### Updating Sublime Text project file
+
+To send requests to a specified server and port whenever LiveCode files are saved, create a Sublime Text project for your Levure application. Once you have done that, edit the `.sublime-project` file and add `livecode` configuration options. You will find an example below. You will need to modify "MyProject" and possibly the port number that you are using.
 
 ```
 {
@@ -97,12 +109,14 @@ To send requests to a specified server and port whenever LiveCode files are save
         "notify_server":
         {
             "host": "localhost",
-            "port": 61373,
+            "port": 61374,
             "debug": false
         }
     }
 }
 ```
+
+With the `.env` file in place and the `.sublime-project` file updated you can now control the port that LiveCode and Sublime Text use to communicate.
 
 ### Screencast
 
