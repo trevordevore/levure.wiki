@@ -36,6 +36,7 @@ LEVURE USER GUIDE
       - [Window Manager](helper-window_manager)
       - [Undo Manager](helper-undo_manager)
   - [packager](packager)
+* [3rd party Helpers](3rd-party-helpers)
 * [Builds Folder](Builds-Folder)
 * [Building Installers](Building-Installers)
 * [Using Sublime Text](Using-Sublime-Text-with-Levure)
