@@ -73,7 +73,7 @@ unexpected happened and you don't want your application lingering around in memo
 
 **Returns**: Path to file
 
-**Example**:
+**Examples**:
 ```
 put levureAppFolder() into tAppFolder
 ```
@@ -97,7 +97,7 @@ was loaded.
 
 If the property passed in does not exist then an error will be thrown.
 
-**Example**:
+**Examples**:
 ```
 put levureAppGet("multiple instances")
 
@@ -120,7 +120,7 @@ put levureAppGet(tLookupA)
 
 **Returns**: Array
 
-**Example**:
+**Examples**:
 ```
 put levureAppGetConfig() into tAppA
 put tAppA["name"]
@@ -151,7 +151,7 @@ will not be stored in the repository.
 The Levure application packager will use this function to check for a password when packaging
 your application.
 
-**Example**:
+**Examples**:
 ```
 # Assumes your .env file has a PASSWORD=VALUE line in it
 put levureAppGetENV("password") into tPassword
@@ -199,7 +199,7 @@ that an application property doesn't exist then use this function before calling
 This handler combines the standard folder where application data is stored
 on the current system with the application data folder defined in the `app.yml` file.
 
-**Example**:
+**Examples**:
 ```
 put levureApplicationDataFolder("user") into tUserDataFolder
 ```
@@ -229,7 +229,7 @@ the state is `shutting down`.
 
 In all other cases the state is `running`.
 
-**Example**:
+**Examples**:
 ```
 # In app.livecodescript
 on appleEvent pClass, pId, pSender
@@ -252,7 +252,7 @@ end appleEvent
 
 **Returns**: Array
 
-**Example**:
+**Examples**:
 ```
 put levureAppPrintConfig()
 ```
@@ -275,7 +275,7 @@ This handler targets the internal array that was created when the app.yml file
 was loaded. The value will only be updated for the current session. The app.yml
 file is not updated.
 
-**Example**:
+**Examples**:
 ```
 levureAppSet "multiple instances", true
 
@@ -298,7 +298,7 @@ levureAppSet tLookupA, "com.mycompanyname.myapp-shared"
 
 **Returns**: Path to file
 
-**Example**:
+**Examples**:
 ```
 put levureAppStackFilename() into tAppStackFilename
 ```
@@ -320,7 +320,7 @@ put levureAppStackFilename() into tAppStackFilename
 If you ever need to refer to the `app` stack by name you can call this function. It
 saves you from hard coding `app` in your code.
 
-**Example**:
+**Examples**:
 ```
 dispatch "MyCustomMessage" to stack levureAppStackName()
 ```
@@ -351,7 +351,7 @@ this command will compile the source code and update the .lcm file for the exten
 This command can be useful if you are running the application for the first time on a system
 that doesn't have compiled versions of the extensions.
 
-**Example**:
+**Examples**:
 ```
 levureBuildExtensions
 ```
@@ -368,7 +368,7 @@ levureBuildExtensions
 
 **Returns**: Path to folder
 
-**Example**:
+**Examples**:
 ```
 put levureBuildFolder() into tBuildFolder
 launch document tBuildFolder & "/build.log"
@@ -392,7 +392,7 @@ When you package an application you package a specific build profile. This handl
 returns the name of the build profile that was used. When running in the IDE "development"
 is returned.
 
-**Example**:
+**Examples**:
 ```
 put levureAppGet("version") into tVersionString
 if the levureBuildProfile() is "beta" then
@@ -426,7 +426,7 @@ to quickly test changes while running from a standalone.
 The Levure packager will attempt to include the Remote Debugger
 (available in LiveCode 9 and above for Business licenses) if it is available.
 
-**Example**:
+**Examples**:
 ```
 levureBuildStandalonesForTesting
 ```
@@ -443,7 +443,7 @@ levureBuildStandalonesForTesting
 
 **Returns**: CR delimited list of external package names
 
-**Example**:
+**Examples**:
 ```
 set the wholematches to true
 put levureExternalsLoadedInMemory() into tExternals
@@ -479,7 +479,7 @@ in your code.
 
 **Returns**: Path to stack file
 
-**Example**:
+**Examples**:
 ```
 put the levureFrameworkFilename() into tFile
 ```
@@ -496,7 +496,7 @@ put the levureFrameworkFilename() into tFile
 
 **Returns**: Path to folder
 
-**Example**:
+**Examples**:
 ```
 put the levureFrameworkFolder() into tFolder
 ```
@@ -533,7 +533,7 @@ Typically you will never need to call this handler as it is called automatically
 when your application is running in a standalone or when you click the button in the
 `standalone.livecode` stack.
 
-**Example**:
+**Examples**:
 ```
 # In this example "MyStandalone" is the name of the standalone.livecode stack
 start using stack "MyStandalone"
@@ -562,7 +562,7 @@ Typically you will never need to call this handler. If you need to troubleshoot 
 without runing your application you can call this handler after opening the `standalone.livecode`
 file in the IDE. See example.
 
-**Example**:
+**Examples**:
 ```
 # In this example "MyStandalone" is the name of the standalone.livecode stack
 start using stack "MyStandalone"
@@ -589,7 +589,7 @@ put tA["version"]
 |:---- |:----------- |
 | `pHelperFolderName` |  The name of the helper folder. |
 
-**Example**:
+**Examples**:
 ```
 put levureIsHelperLoaded("preferences") into tUsePrefs
 ```
@@ -621,7 +621,7 @@ custom property of the `app` stack.
 The app.yml file can contain relative folder and file references. All relative references
 will be resolved when calling this handler.
 
-**Example**:
+**Examples**:
 ```
 levureLoadAppConfig
 answer levureAppGet("name")
@@ -653,7 +653,7 @@ This handler is typically called in the `InitializeApplication` message that is 
 Currently Sublime Text is the only editor that will work using this setup. If you have the LiveCode language module
 installed for LiveCode then each time you save a LiveCode file in Sublime Text a request is sent to the server.
 
-**Example**:
+**Examples**:
 ```
 command InitializeApplication
   if the environment is "development" then
@@ -708,7 +708,7 @@ distributing through the Mac App Store if the name of pBuildProfile is "mac app 
 
 The `copy files` property determines which files will be copied into the output folder.
 
-**Example**:
+**Examples**:
 ```
 levurePackageApplication "release"
 ```
@@ -729,7 +729,7 @@ levurePackageApplication "release"
 
 If standalone.livecode and app.yml are in the same directory then this function returns empty.
 
-**Example**:
+**Examples**:
 ```
 put levureRelativeAppFolderPath() into tRelativePath
 ```
@@ -805,7 +805,7 @@ When this handler is called it will dispatch `PreShutdownApplication` to the `ap
 
 **Returns**: Path to file
 
-**Example**:
+**Examples**:
 ```
 put levureStandaloneFilename() into tAppFilename
 ```
@@ -829,7 +829,7 @@ not the actual executable file inside of the application bundle.
 
 If called in the IDE this returns the path where the standalone.livecode stack file is located.
 
-**Example**:
+**Examples**:
 ```
 put levureStandaloneFolder() into tAppFolder
 ```
@@ -846,7 +846,7 @@ put levureStandaloneFolder() into tAppFolder
 
 **Returns**: Stack short name
 
-**Example**:
+**Examples**:
 ```
 put levureStandaloneStackName() into tStackName
 ```
@@ -919,7 +919,7 @@ Note that there are some limitations with regards to YAML that is supported:
 1. Comments are not supported.
 2. - is not supported
 
-**Example**:
+**Examples**:
 ```
 put yamlFileToArray(tFilename) into tYamlA
 put the keys of tYamlA
