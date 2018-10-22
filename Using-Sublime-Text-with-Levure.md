@@ -61,6 +61,8 @@ In order for Sublime Text to notify LiveCode that a script has been updated thre
 2. A Sublime Text project must exist and be configured to notify LiveCode (see below for an example).
 3. The `levureLoadExternalEditorServer` command must be called within the LiveCode IDE.
 
+NOTE: it's important that you always launch your Sublime livecode project by opening the associated Sublime project file (not for example by opening one of the Livecodescript files directly).  Otherwise Sublime won't load the project settings, and Livecode will not be sent updates as you save.
+
 With the above setup the LiveCode IDE will be acting as a server and Sublime Text will be a client. Whenever you save a LiveCode file in Sublime Text a request will be sent from Sublime Text (the client) to the LiveCode IDE (the server). A Levure application script running in the LiveCode IDE will find the stack that was updated in Sublime Text and update the script in the IDE.
 
 A good place to call `levureLoadExternalEditorServer` is in the `InitializeApplication` command in the `app.livecodescript` stack file. For example:
