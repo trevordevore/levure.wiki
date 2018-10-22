@@ -76,7 +76,7 @@ end InitializeApplication
 
 ### Example Sublime Text project settings
 
-By default the Levure listens on port 61373 for updates from Sublime. If you want to work on more than one Levure project at a time you can configure SublimeText and Levure to use a different port.
+By default Levure listens on port 61373 for updates from Sublime. If you want to work on more than one Levure project at a time you can configure SublimeText and Levure to use a different port.
 
 #### Configuring Levure to use a differnet port
 
