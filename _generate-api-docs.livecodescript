@@ -119,7 +119,7 @@ private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
 
   local tHandlers, tHandler
   local i
-  local tSummary, tReturns, tDescription, tExample, tParameters
+  local tSummary, tSyntax, tReturns, tDescription, tExample, tParameters
 
   put the keys of tAPIData into tHandlers
   sort lines of tHandlers by each
@@ -130,6 +130,7 @@ private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
     if tCounter > 1 then put "<br>" & cr & cr after rMarkdown
 
     put empty into tSummary
+    put empty into tSyntax
     put empty into tReturns
     put empty into tDescription
     put empty into tExample
@@ -145,9 +146,17 @@ private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
     end if
     put "- [" & tHandler & "](#" & tHandler & ")" & cr after rHandlerLinks
 
+    put tAPIData[tHandler]["syntax"][1] into tSyntax
+
+    repeat with i = 1 to the number of elements of tElementsA
+      if tElementsA[i]["name"] is "syntax" then
+        put tElementsA[i]["content"] into tSyntax
+      end if
+    end repeat
+
     put "##" && "<a name=" & quote & tHandler & quote & "></a>" & tHandler & cr & cr after rMarkdown
     put "**Type**:" && tAPIData[tHandler]["type"] & cr & cr after rMarkdown
-    put "**Syntax**:" && "`" & tAPIData[tHandler]["syntax"][1] & "`" & cr & cr after rMarkdown
+    put "**Syntax**:" && "`" & tSyntax & "`" & cr & cr after rMarkdown
 
     repeat with i = 1 to the number of elements of tElementsA
       switch tElementsA[i]["name"]
