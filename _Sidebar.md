@@ -35,7 +35,6 @@ LEVURE USER GUIDE
       - [Broadcaster](helper-broadcaster)
       - [Window Manager](helper-window_manager)
       - [Undo Manager](helper-undo_manager)
-      - [SQL Yoga](helper-sql-yoga)
   - [packager](packager)
 * [3rd party Helpers](3rd-party-helpers)
 * [Builds Folder](Builds-Folder)
