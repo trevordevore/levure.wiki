@@ -84,11 +84,18 @@ put levureAppFolder() into tAppFolder
 
 **Type**: function
 
-**Syntax**: `levureAppGet(<pProp>)`
+**Syntax**: `levureAppGet(<pIndexedArray>)`
 
 **Summary**: Gets an app property.
 
 **Returns**: Mixed as it depends on property value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProp` |  The property to check. This can be a string or an indexed lookup array. If a string then nested keys can be separated by the `>` character. |
+| `pCheckExistence` |  Pass in `true` to throw an error if `pProp` does not exist in the internal `sAppA` array. This can be used to ensure that a valid setting is being added to `app.yml`. |
 
 **Description**:
 
@@ -99,13 +106,15 @@ If the property passed in does not exist then an error will be thrown.
 
 **Examples**:
 ```
-put levureAppGet("multiple instances")
+put levureAppGet("preferences filename>user>default")
+```
 
-# Get a multi-dimensional value
-put "preferences filename" into tLookupA[1]
-put "shared" into tLookupA[2]
-put "macos" into tLookupA[3]
-put levureAppGet(tLookupA)
+```
+# Use an indexed lookup array
+put "preferences filename" into tIndexA[1]
+put "user" into tIndexA[2]
+put "default" into tIndexA[3]
+put levureAppGet(tIndexA)
 ```
 
 <br>
@@ -163,11 +172,17 @@ put levureAppGetENV("password") into tPassword
 
 **Type**: function
 
-**Syntax**: `levureAppHasProperty(<pProp>)`
+**Syntax**: `levureAppHasProperty(<pIndexedArray>)`
 
 **Summary**: Use to check if a property name is among the keys in the application configuration array.
 
 **Returns**: True/False
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProp` |  The property to check. This can be a string or an indexed lookup array. If a string then nested keys can be separated by the `>` character. |
 
 **Description**:
 
@@ -175,6 +190,18 @@ This handler targets the internal array that was created when the app.yml file w
 that an application property doesn't exist then use this function before calling `levureAppGet()` or
 `levureAppSet`. Both handlers will throw an error if the target property doesn't exist.
 
+**Examples**:
+```
+put levureAppHasProperty("preferences filename>user>default")
+```
+
+```
+# Use an indexed lookup array
+put "preferences filename" into tIndexA[1]
+put "user" into tIndexA[2]
+put "default" into tIndexA[3]
+put levureAppHasProperty(tIndexA)
+```
 
 <br>
 
@@ -263,11 +290,19 @@ put levureAppPrintConfig()
 
 **Type**: command
 
-**Syntax**: `levureAppSet <pProp>,<pValue>`
+**Syntax**: `levureAppSet <pIndexedArray>, <pValue>`
 
 **Summary**: Sets an app property for the life of the current session.
 
 **Returns**: Empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProp` |  The property to check. This can be a string or an indexed lookup array. If a string then nested keys can be separated by the `>` character. |
+| `pValue` |  The value to set the property to. |
+| `pCheckExistence` |  Pass in `true` to throw an error if `pProp` does not exist in the internal `sAppA` array. This can be used to ensure that a valid setting is being added to `app.yml`. |
 
 **Description**:
 
@@ -278,12 +313,13 @@ file is not updated.
 **Examples**:
 ```
 levureAppSet "multiple instances", true
+```
 
-# Set a multi-dimensional property
-put "preferences filename" into tLookupA[1]
-put "shared" into tLookupA[2]
-put "macos" into tLookupA[3]
-levureAppSet tLookupA, "com.mycompanyname.myapp-shared"
+```
+put "preferences filename" into tIndexA[1]
+put "user" into tIndexA[2]
+put "default" into tIndexA[3]
+levureAppSet tIndexA, "com.mycompanyname.myapp-shared"
 ```
 
 <br>
