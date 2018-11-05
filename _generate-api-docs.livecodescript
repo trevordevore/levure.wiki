@@ -30,6 +30,10 @@ command generateLevureAPIDocs pRootFolder, pDocFolder
 
   _extractDocs tFilename, tScript, tContent, tHandlerLinks
 
+  # Clean up handler links
+  delete the last char of tHandlerLinks
+  if the last char of tHandlerLinks is ">" then delete the last char of tHandlerLinks
+
   put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & pDocFolder & "/Levure-API.md")
 end generateLevureAPIDocs
 
@@ -99,19 +103,22 @@ private command extractAPIDocsFromHelperFolder pHelperFolder, @rMarkdown, @rHand
     put pHelperFolder & "/" & tFile into tFilename
     put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
 
-    _extractDocs tFilename, tScript, tContent, tHandlerLinks
+    _extractDocs tFilename, tScript, tContent, rHandlerLinks
 
-    if tHandlerLinks is not empty then
-      put tHandlerLinks & cr after rHandlerLinks
+    if tContent is not empty then
       put tContent & cr & cr after rMarkdown
     end if
   end repeat
+
+  # Clean up handler links
+  delete the last char of rHandlerLinks
+  if the last char of rHandlerLinks is ">" then delete the last char of rHandlerLinks
 
   return empty
 end extractAPIDocsFromHelperFolder
 
 
-private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
+private command _extractDocs pFilename, pScript, @rMarkdown, @xHandlerLinks
   local tAPIData, tLibraryA
   local tElementsA, tEntriesA, tCounter
 
@@ -123,6 +130,9 @@ private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
 
   put the keys of tAPIData into tHandlers
   sort lines of tHandlers by each
+
+  put empty into rMarkdown
+  put the number of lines of xHandlerLinks into tCounter
 
   repeat for each line tHandler in tHandlers
     add 1 to tCounter
@@ -142,9 +152,9 @@ private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
     put the result into tEntriesA
 
     if tCounter > 1 and tCounter mod 5 is 1 then
-      put ">" & cr after rHandlerLinks
+      put ">" & cr after xHandlerLinks
     end if
-    put "- [" & tHandler & "](#" & tHandler & ")" & cr after rHandlerLinks
+    put "- [" & tHandler & "](#" & tHandler & ")" & cr after xHandlerLinks
 
     put tAPIData[tHandler]["syntax"][1] into tSyntax
 
@@ -209,9 +219,6 @@ private command _extractDocs pFilename, pScript, @rMarkdown, @rHandlerLinks
     if tDescription is not empty then put tDescription & cr & cr after rMarkdown
     if tExample is not empty then put tExample & cr & cr after rMarkdown
   end repeat
-
-  delete the last char of rHandlerLinks
-  if the last char of rHandlerLinks is ">" then delete the last char of rHandlerLinks
 
   return empty
 end _extractDocs
