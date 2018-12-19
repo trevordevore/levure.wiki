@@ -1,4 +1,4 @@
-You can configure LiveCode Builder (LCB) library and widget extensions used by the application in `app.yml`. When configuring an extension you can point to both the filename and the source file for the extension. If you provide the source file then the framework can compile all of your extensions for you and place them in the specified location.
+You can configure LiveCode Builder (LCB) library and widget extensions used by the application in `app.yml`. When configuring an extension you can point to both the filename and the source file(s) for the extension. If you provide the source file(s) then the framework can compile all of your extensions for you and place them in the specified location.
 
 ```
 # app.yml
@@ -6,6 +6,7 @@ You can configure LiveCode Builder (LCB) library and widget extensions used by t
 extensions:
   - filename: [relative path to .lcm extension file]
   - folder: [relative path to folder containing .lcm extensions]
+  - distribute: [optional booleann. Default is true.]
 ```
 
 In the following example the `filename` points to the actual extension module. The `source` points to the source file used to create the module. If you call `levureBuildExtensions` then the `animated_progress_dots.lcm` file will be recreated using the source file.
@@ -14,6 +15,15 @@ In the following example the `filename` points to the actual extension module. T
 extensions:
   - filename: extensions/animated_progress_dots.lcm
     source: ../extensions_source/animated_progress_dots.lcb
+```
+
+The `source` property also supports multiple files using a list. The first element in the list is the main module and others are support modules. Here is an example:
+
+```
+- filename: my-widget.lcm
+  source:
+    - ./extensions_source/my-widget/my-widget.lcb
+    - ./extensions_source/my-widget/my-widget-support.lcb
 ```
 
 If your extensions rely on any other modules then put the `.lci` files for the other modules in the same directory as the source file or in an `lci` subfolder.
