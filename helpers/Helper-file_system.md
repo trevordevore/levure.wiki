@@ -351,7 +351,7 @@ be accessible using the `fileSystemFilesToProcessOnOpen()` and `fileSystemURLsTo
 
 **Summary**: Adds a file to the list of recently opened files for a specific category.
 
-**Returns**: Error message
+**Returns**: <br>**the result**: Error message<br>**it**: Numerically indexed array
 
 **Parameters**:
 
@@ -364,8 +364,12 @@ be accessible using the `fileSystemFilesToProcessOnOpen()` and `fileSystemURLsTo
 
 **Description**:
 
-Calling this handler will save preferences.
+If adding the file will exceed the maximum number of recent files that can be stored then
+a numerically indexed array will be returned. The array representes the files that were
+removed from the recently opened list. Each value is an array with "file" and "tag"
+keys.
 
+Calling this handler will save preferences.
 
 <br>
 
@@ -598,7 +602,8 @@ in the `app.yml` file.
 **Description**:
 
 Each line of the returned list will be prefixed with a tab and will have special characters escaped
-for display in a menu.
+for display in a menu. The filename will be urlencoded so make sure to urldecode it in your `menuPick`
+handler.
 
 
 <br>
