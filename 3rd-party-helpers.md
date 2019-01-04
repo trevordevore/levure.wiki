@@ -6,3 +6,7 @@ This page contains links to 3rd party Helpers that are not included with Levure 
 - [Mikey's Error Handler](https://github.com/macMikey/mikeys-error-handler) – Replaces LiveCode's error dialog.  Carries its own error list so it also works on mobile.
 - [Sandbox](https://github.com/trevordevore/levurehelper-sandbox) - A helper that provides access to files across app sessions in the macOS sandbox.
 - [SQL Yoga](https://github.com/trevordevore/sql-yoga) - An advanced database library.
+- DataView
+  - [DataView Helper](https://github.com/trevordevore/levurehelper-dataview) - A modern DataGrid Form-like control for displaying data in highly-customized rows.
+  - [DataView Tree Helper](https://github.com/trevordevore/levurehelper-dataview_tree/blob/master/README.md) - Supports displaying nested trees in a DataView (e.g. a file browser).
+  - [DataView Database Cursor Helper](https://github.com/trevordevore/levurehelper-database_dbcursor) - Uses a database cursor as a data source for a DataView and display the data in a very efficient way.
