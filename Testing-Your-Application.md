@@ -10,17 +10,29 @@ Levure offers a couple of ways to test your application. The nice thing about Li
 
 Levure can build standalones that can be used for testing your application on desktop platforms. The `levureBuildStandalonesForTesting` command will build standalones for the desktop platforms your application supports and place them in the `./builds/test` folder. The standalones don't have any of your application code in them, however. The standalones will load your application files from the `./app` folder. You can launch these test standalones at any point during development to see how your code works in a standalone.
 
+To build standalone for testing do the following:
+
+1. Open the standalone.livecode stack in a new instance of LiveCode. Do not click the "Open Application" button, we only want the standalone.
+2. In the Message box, run the following:
+
+   ```
+   levureBuildStandalonesForTesting
+   ```
+
 ## Testing in a simulator
 
-To test your application in the Android or iOS simulator run the following commands in the message box:
+To test your application in the Android or iOS simulator do the following:
 
-```
-levurePackageApplication "ios simulator"
-```
+1. Open the standalone.livecode stack in a new instance of LiveCode. Do not click the "Open Application" button, we only want the standalone.
+2. In the Message box, run one of the following commands depending on which platform you are going to test:
 
-```
-levurePackageApplication "android simulator"
-```
+   ```
+   levurePackageApplication "ios simulator"
+   ```
+
+   ```
+   levurePackageApplication "android simulator"
+   ```
 
 # Testing on an Android device
 
