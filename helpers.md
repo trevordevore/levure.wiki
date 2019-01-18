@@ -21,11 +21,14 @@ In addition to the above components, a helper can specify that additional keys i
 - register components
 - packager callbacks stackfile
 
+A helper can also list dependencies. `dependencies` is a comma delimited list of other helper names that the helper is dependent on. If a helper is dependent on another helper then the other helper will be loaded before it. In order to be listed as a dependency to another helper, a helper must define the `name` property in the `helper.yml` file.
+
 More on these two settings [below](#registering-components-with-levure).
 
 A `helper.yml` file looks like this:
 
 ```
+name: [Optional helper name. Set the name if this helper can be listed as a dependency for other helpers.]
 ui:
   - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
@@ -60,6 +63,7 @@ extensions:
     source file: [optional relative path to .lcb file]
 distribute: [set to false if the helper should not be packaged for distribution with the application]
 build profiles filter: [comma delimited list of build profiles. If build profile is prefixed with `!` then the helper will not be packaged with that build profile (e.g. '!mac app store'). If the helper is not prefixed with `!` then the helper will be packaged with the build profile (e.g. mac app store). If this property is empty or not defined then the helper is packaged with all build profiles.]
+dependencies: [comma delimited list of helpers that this helper depends on in order to work]
 ```
 
 If your helper includes an extension then you can also specify a `resource folder` for the extension. This is the folder where any resources that your widget loads will come from. For example, if you use `image from resource file mResource` in your widget LiveCode Builder code and it is a relative reference then the LiveCode engine will look in the resource folder.
