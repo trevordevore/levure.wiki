@@ -197,16 +197,16 @@ Note: On macOS and iOS you need to manually add your protocol to the `Info.plist
 By configuring `file extensions` the File System helper can help you process requests to open supported files. The helper does two things:
 
 1. Creates a list of supported files that were passed to the application on the command line.
-2. Sends the `ProcessFiles` message to `app.yml` whenever the operating system requests that your application open a supported file.
+2. Sends the `ProcessFiles` message to `app.livecodescript` whenever the operating system requests that your application open a supported file.
 
 When an application is launched the command line parameters will be checked for files with supported extensions. A CR-delimited list of files is stored and will be accessible via the `fileSystemFilesToProcessOnOpen()` function. You can then check this function in the `OpenApplication` message. Here is an example:
 
 ```
-# app.yml
+# app.livecodescript
 
 command OpenApplication
   if fileSystemFilesToProcessOnOpen() is not empty then
-    ProcessMyFiles fileSystemFilesToProcessOnOpen()
+    ProcessMyFiles fileSystemFilesToProcessOnOpen()  # YOU MUST WRITE A 'ProcessMyFiles' ROUTINE
   end if
 end OpenApplication
 ```
@@ -214,10 +214,10 @@ end OpenApplication
 If the operating system notifies your application that a supported file should be opened (e.g. the user drops a file on your application) then the `ProcessFiles` message will be sent. Here is an example:
 
 ```
-# app.yml
+# app.livecodescript
 
 command ProcessFiles pFiles
-  ProcessMyFiles pFiles
+  ProcessMyFiles pFiles # YOU MUST WRITE A 'ProcessMyFiles' ROUTINE
 end ProcessFiles
 ```
 
@@ -227,11 +227,11 @@ A similiar function and message exist for URLs.
 
 
 ```
-# app.yml
+# app.livecodescript
 
 command OpenApplication
   if fileSystemURLsToProcessOnOpen() is not empty then
-    ProcessMyURL fileSystemURLsToProcessOnOpen()
+    ProcessMyURL fileSystemURLsToProcessOnOpen() # YOU MUST WRITE A 'ProcessMyURL' ROUTINE
   end if
 end OpenApplication
 ```
@@ -240,10 +240,10 @@ end OpenApplication
 
 
 ```
-# app.yml
+# app.livecodescript
 
 command ProcessURL pURL
-  ProcessMyFiles pURL
+  ProcessMyFiles pURL # YOU MUST WRITE A 'ProcessMyURL' ROUTINE
 end ProcessURL
 ```
 
@@ -296,7 +296,7 @@ put fileSystemSecurityBookmarkForRecentlyOpenedFile("articles", tFilename) into 
 # Use tSecurityBookmark to generate a security scoped filename...
 ```
 
-The helper does not currently provide an API for working with security scoped filenames. You will need an external to help you manage them on macos.
+The helper does not currently provide an API for working with security scoped filenames. Consider using the [sandbox](https://github.com/trevordevore/levurehelper-sandbox) helper if you are working in a sandboxed enviroment on macOS.
 
 <br>
 
@@ -311,15 +311,16 @@ The helper does not currently provide an API for working with security scoped fi
 - [fileSystemFileExtensionGroupExtensionsForCategory](#fileSystemFileExtensionGroupExtensionsForCategory)
 - [fileSystemFileExtensionsForTypes](#fileSystemFileExtensionsForTypes)
 - [fileSystemFilesToProcessOnOpen](#fileSystemFilesToProcessOnOpen)
+- [fileSystemGetFilenameFromMenuOption](#fileSystemGetFilenameFromMenuOption)
 - [fileSystemRecentlyOpened](#fileSystemRecentlyOpened)
-- [fileSystemRecentlyOpenedMenuText](#fileSystemRecentlyOpenedMenuText)
 >
+- [fileSystemRecentlyOpenedMenuText](#fileSystemRecentlyOpenedMenuText)
 - [fileSystemRegisterURLProtocol](#fileSystemRegisterURLProtocol)
 - [fileSystemRemoveFromRecentlyOpened](#fileSystemRemoveFromRecentlyOpened)
 - [fileSystemSecurityBookmarkForRecentlyOpenedFile](#fileSystemSecurityBookmarkForRecentlyOpenedFile)
 - [fileSystemSetMaxRecentFiles](#fileSystemSetMaxRecentFiles)
-- [fileSystemURLsToProcessOnOpen](#fileSystemURLsToProcessOnOpen)
 >
+- [fileSystemURLsToProcessOnOpen](#fileSystemURLsToProcessOnOpen)
 - [ProcessCommandLineParameters](#ProcessCommandLineParameters)
 - [urlWakeUp](#urlWakeUp)
 
@@ -564,6 +565,47 @@ in the `app.yml` file.
 
 <br>
 
+## <a name="fileSystemGetFilenameFromMenuOption"></a>fileSystemGetFilenameFromMenuOption
+
+**Type**: function
+
+**Syntax**: `fileSystemGetFilenameFromMenuOption(<pMenuPickItem>)`
+
+**Summary**: Extracts the filename from the parameter passed to a menuPick message.
+
+**Returns**: String
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pMenuPickItem` |  The first parameter passed to the `menuPick` message. |
+
+**Description**:
+
+The `fileSystemRecentlyOpenedMenuText()` function is used to create menu items
+for a recently opened files menu. The full path to the file is encoded as
+UTF-8 and the passed through `urlEncode()` and used as the tag for the menu line.
+This function will grab the tag from the selected menu item, urldecode it and
+then convert the text back to LiveCode text.
+**Examples**:
+
+```
+on menuPick pItemName
+  set the itemdelimiter to "|"
+
+  switch item 1 of pItemName
+    case "open recent"
+      put fileSystemGetFilenameFromMenuOption(pItemName) into tFilename
+      uiOpenDocument tFilename
+      break
+    ...
+  end switch
+end menuPick
+```
+
+<br>
+
 ## <a name="fileSystemRecentlyOpened"></a>fileSystemRecentlyOpened
 
 **Type**: function
@@ -602,8 +644,8 @@ in the `app.yml` file.
 **Description**:
 
 Each line of the returned list will be prefixed with a tab and will have special characters escaped
-for display in a menu. The filename will be urlencoded so make sure to urldecode it in your `menuPick`
-handler.
+for display in a menu. The filename will be encoded as UTF-8 and urlencoded. To extract
+the filename in the `menuPick` message use the `fileSystemGetFilenameFromMenupick()` function.
 
 
 <br>
