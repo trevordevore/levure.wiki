@@ -2,13 +2,13 @@ Commercial versions of LiveCode allow you to set the password property of a stac
 
 To encrypt stacks in your distribution builds, do the following:
 
-1. In `app.yml` set the `encrypt stacks` entry to true.
+1. In `app.yml` set the `encrypt stacks` entry to `random` or `password`. `random` uses `uuid()` to generate a password each time you package your application.
 
    ```
-   encrypt stacks: true
+   encrypt stacks: random
    ```
 
-2. Create an `.env` file alongside the app.yml file with `PASSWORD=YOUR_PASSWORD_HERE` in it.
+2. If you set `encrypt stacks` to `password` then create an `.env` file alongside the app.yml file with `PASSWORD=YOUR_PASSWORD_HERE` in it.
 
    If you are using Git, don't commit the `.env` file to your version control repository.
 
