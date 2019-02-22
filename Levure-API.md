@@ -1,48 +1,68 @@
+- [__useLevureFileWithThisEngine](#__useLevureFileWithThisEngine)
 - [errorDialog](#errorDialog)
 - [levureAppFolder](#levureAppFolder)
 - [levureAppGet](#levureAppGet)
 - [levureAppGetConfig](#levureAppGetConfig)
-- [levureAppGetENV](#levureAppGetENV)
 >
+- [levureAppGetENV](#levureAppGetENV)
 - [levureAppHasProperty](#levureAppHasProperty)
 - [levureApplicationDataFolder](#levureApplicationDataFolder)
 - [levureApplicationState](#levureApplicationState)
 - [levureAppPrintConfig](#levureAppPrintConfig)
-- [levureAppSet](#levureAppSet)
 >
+- [levureAppSet](#levureAppSet)
 - [levureAppStackFilename](#levureAppStackFilename)
 - [levureAppStackName](#levureAppStackName)
 - [levureBuildExtensions](#levureBuildExtensions)
 - [levureBuildFolder](#levureBuildFolder)
-- [levureBuildProfile](#levureBuildProfile)
 >
+- [levureBuildProfile](#levureBuildProfile)
 - [levureBuildStandalonesForTesting](#levureBuildStandalonesForTesting)
 - [levureExternalsLoadedInMemory](#levureExternalsLoadedInMemory)
 - [levureFinishLoadingApplication](#levureFinishLoadingApplication)
 - [levureFrameworkFilename](#levureFrameworkFilename)
-- [levureFrameworkFolder](#levureFrameworkFolder)
 >
+- [levureFrameworkFolder](#levureFrameworkFolder)
 - [levureGetUIStacks](#levureGetUIStacks)
 - [levureInitializeAndRunApplication](#levureInitializeAndRunApplication)
 - [levureInitializeFramework](#levureInitializeFramework)
 - [levureIsHelperLoaded](#levureIsHelperLoaded)
-- [levureLoadAppConfig](#levureLoadAppConfig)
 >
+- [levureLoadAppConfig](#levureLoadAppConfig)
 - [levureLoadExternalEditorServer](#levureLoadExternalEditorServer)
 - [levurePackageApplication](#levurePackageApplication)
 - [levureRelativeAppFolderPath](#levureRelativeAppFolderPath)
 - [levureReloadRegisteredKey](#levureReloadRegisteredKey)
-- [levureRunApplication](#levureRunApplication)
 >
+- [levureRunApplication](#levureRunApplication)
 - [levureShutdownApplication](#levureShutdownApplication)
 - [levureStandaloneFilename](#levureStandaloneFilename)
 - [levureStandaloneFolder](#levureStandaloneFolder)
 - [levureStandaloneStackName](#levureStandaloneStackName)
-- [levureVersion](#levureVersion)
 >
+- [levureTestApplicationInSimulator](#levureTestApplicationInSimulator)
+- [levureVersion](#levureVersion)
 - [packagerDidFinishBuildingStandaloneForTesting](#packagerDidFinishBuildingStandaloneForTesting)
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
 - [yamlFileToArray](#yamlFileToArray)
+
+<br>
+
+## <a name="__useLevureFileWithThisEngine"></a>__useLevureFileWithThisEngine
+
+**Type**: function
+
+**Syntax**: `__useLevureFileWithThisEngine(<pVersionRange>)`
+
+**Summary**: Checks that all dependencies are present and performs a simple check for circular dependencies.
+
+**Returns**: nothing
+
+**Description**:
+
+The check only looks for circular dependencies between A and B.
+It doesn't look for circular connections between A, B, and C where
+A depends on B and B depends on C but C depends on A.
 
 <br>
 
@@ -543,11 +563,23 @@ put the levureFrameworkFolder() into tFolder
 
 **Type**: function
 
-**Syntax**: `levureGetUIStacks()`
+**Syntax**: `levureGetUIStacks(<pFilterByKeys>)`
 
 **Summary**: Returns an array of all `ui` category assets.
 
 **Returns**: Numerically indexed array. "name", "filename", and "key". "key" is the key the UI assets is listed under in app.yml.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pFilterByKeys` |  If you only want UI components of a specific key(s) then pass in a list using this parameter. |
+
+**Examples**:
+```
+put levureGetUIStacks() into tAllUIStacksA
+put levureGetUIStacks("templates") into tTemplateUIStacksA
+```
 
 <br>
 
@@ -889,6 +921,31 @@ put levureStandaloneStackName() into tStackName
 
 <br>
 
+## <a name="levureTestApplicationInSimulator"></a>levureTestApplicationInSimulator
+
+**Type**: command
+
+**Syntax**: `levureTestApplicationInSimulator <pSimulator>,<pBuildProfile>`
+
+**Summary**: Packages the application and launches it in a simulator.
+
+**Returns**: nothing
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pSimulator` |  `ios` or `android`. |
+| `pBuildProfile` |  The profile to build (e.g. `release` or `beta`). The profile must be defined in your `app.yml` file. Default is `release`. |
+
+**Description**:
+
+See `levurePackageApplication` for details about packaging process. The only difference
+is that this handler will build the application in a temporary folder
+and will launch the simulator after packaging is complete.
+
+<br>
+
 ## <a name="levureVersion"></a>levureVersion
 
 **Type**: function
@@ -920,7 +977,7 @@ Move along. Nothing to see here.
 
 **Type**: command
 
-**Syntax**: `packagerDidFinishPackagingApplication <pStandaloneStackFilename>,<pBuildProfile>`
+**Syntax**: `packagerDidFinishPackagingApplication <pStandaloneStackFilename>,<pBuildProfile>,<pSimulator>`
 
 **Summary**: Message sent from the packager script.
 
