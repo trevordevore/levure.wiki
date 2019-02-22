@@ -588,8 +588,8 @@ for a recently opened files menu. The full path to the file is encoded as
 UTF-8 and the passed through `urlEncode()` and used as the tag for the menu line.
 This function will grab the tag from the selected menu item, urldecode it and
 then convert the text back to LiveCode text.
-**Examples**:
 
+**Examples**:
 ```
 on menuPick pItemName
   set the itemdelimiter to "|"
