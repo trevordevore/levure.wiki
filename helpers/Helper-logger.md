@@ -317,6 +317,12 @@ InitializeApplication
 
 **Returns**: Empty
 
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pColDelim` |  One or more ascii (numeric) codes, joined by "+". |
+
 <br>
 
 ## <a name="loggerSetIncludeLogType"></a>loggerSetIncludeLogType
@@ -373,6 +379,12 @@ You can set network traffic log filters to remove sensitive data from logs that 
 **Summary**: Sets row delimiter in the log.
 
 **Returns**: Empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pRowDelim` |  One or more ascii (numeric) codes, joined by "+" |
 
 <br>
 
