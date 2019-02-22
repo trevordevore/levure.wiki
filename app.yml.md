@@ -115,13 +115,13 @@ build: 5
 
 ### encrypt stacks
 
-You set `encrypt stacks` to true or false.
+You set `encrypt stacks` to `random`, `password`, or leave it empty.
 
 ```
-encrypt stacks: false
+encrypt stacks: random
 ```
 
-If you set `encrypt stacks` to true, then you will need to create an `.env` file alongside the `app.yml` file with PASSWORD=YOUR_PASSWORD_HERE in it. If you are using version control, don't commit the `.env` file to your repository.
+The `random` setting will use `uuid()` to change password every time you package your application. If you set `encrypt stacks` to `password`, then you will need to create an `.env` file alongside the `app.yml` file with PASSWORD=YOUR_PASSWORD_HERE in it. If you are using version control, don't commit the `.env` file to your repository.
 
 * [Learn about encrypting and unencrypting your application stacks](How-do-I-use-password-protection-for-my-application-stacks%3F)
 
