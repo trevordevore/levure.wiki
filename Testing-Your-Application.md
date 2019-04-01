@@ -23,7 +23,6 @@ To build standalone for testing do the following:
 
 To test your application in the Android or iOS simulator do the following:
 
-```
 1. Open the standalone.livecode stack in a new instance of LiveCode. Do not click the "Open Application" button, we only want the standalone.
 2. In the Message box, run one of the following commands depending on which platform you are going to test:
 
@@ -35,9 +34,7 @@ levureTestApplicationInSimulator "ios", "beta"
 levureTestApplicationInSimulator "android", "release"
 ```
 
-   ```
 These commands will package up your application in a temporary folder and then use the LiveCode IDE libraries to launch them in the simulator.
-   ```
 
 # Testing on an Android device
 
