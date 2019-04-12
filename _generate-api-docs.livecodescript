@@ -21,18 +21,33 @@ command generateDocs
 end generateDocs
 
 
+command generateDocsForFile pFilename, @rContent, @rHandlerLinks
+  local tScript
+  
+  if pFilename is empty then
+    answer file "Select file"
+    put it into pFilename
+  end if
+  
+  if pFilename is not empty then
+    put textDecode(url ("binfile:" & pFilename), "utf8") into tScript
+    _extractDocs pFilename, tScript, rContent, rHandlerLinks
+
+    delete the last char of rHandlerLinks
+    if the last char of rHandlerLinks is ">" then delete the last char of rHandlerLinks
+  end if
+    
+  return empty
+end generateDocsForFile
+
+
 command generateLevureAPIDocs pRootFolder, pDocFolder
-  local tFilename, tScript
-  local tHandlerLinks, tContent
+  local tFilename, tHandlerLinks, tContent
 
   put pRootFolder & "/framework/levure.livecodescript" into tFilename
   put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
 
-  _extractDocs tFilename, tScript, tContent, tHandlerLinks
-
-  # Clean up handler links
-  delete the last char of tHandlerLinks
-  if the last char of tHandlerLinks is ">" then delete the last char of tHandlerLinks
+  generateDocsForFile tFilename, tContent, tHandlerLinks
 
   put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & pDocFolder & "/Levure-API.md")
 end generateLevureAPIDocs
