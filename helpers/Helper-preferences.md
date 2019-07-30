@@ -93,6 +93,19 @@ my preference 2: 100
 my preference 3: true
 ```
 
+### Copying the prefs.yml 
+
+If you create a `prefs.yml` file then remember to include it when packaging your application. This is done by adding `prefs.yml` to [the `copy files` section](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F). Here is an example:
+
+```
+
+build profiles:
+  all profiles:
+    copy files:
+      all platforms:
+        - filename: prefs.yml
+```
+
 ## Set a preference to a value
 
 While your application is running you can set an application preference to a value with the `prefsSetPref` command. If the preference does not already exist, it will be created and set to the value.
@@ -320,6 +333,5 @@ store changes on disk use this command.
 | `pValue` |  Value to set preference to. This can be a string or an array. |
 | `pUserOrShared` |  Preferences category. "user" or "shared". Default is "user". |
 | `pType` |  Pass in "binary" to force pref to be stored as binary (macOS and iOS). By default if value contains NULL then it will be stored as binary. |
-
 
 
