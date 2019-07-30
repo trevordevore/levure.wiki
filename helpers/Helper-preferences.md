@@ -93,7 +93,7 @@ my preference 2: 100
 my preference 3: true
 ```
 
-### Copying the prefs.yml 
+### Packaging prefs.yml 
 
 If you create a `prefs.yml` file then remember to include it when packaging your application. This is done by adding `prefs.yml` to [the `copy files` section](How-do-I-include-additional-files-and-folders-in-my-application-builds%3F). Here is an example:
 
