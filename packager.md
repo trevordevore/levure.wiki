@@ -54,6 +54,8 @@ build profiles:
     certificates:
       macos:
         name: [name of certificate to sign macOS applications with]
+      windows:
+        filename: [path to certificate that can be used to sign applications]
     copy files:
       all platforms:
         - filename: [relative path to file or folder that should be copied to build folder]
