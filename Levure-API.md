@@ -38,12 +38,14 @@
 - [levureShutdownApplication](#levureShutdownApplication)
 - [levureStandaloneFilename](#levureStandaloneFilename)
 - [levureStandaloneFolder](#levureStandaloneFolder)
-- [levureStandaloneStackName](#levureStandaloneStackName)
+- [levureStandaloneName](#levureStandaloneName)
 >
+- [levureStandaloneStackName](#levureStandaloneStackName)
 - [levureTestApplicationInSimulator](#levureTestApplicationInSimulator)
 - [levureVersion](#levureVersion)
 - [packagerDidFinishBuildingStandaloneForTesting](#packagerDidFinishBuildingStandaloneForTesting)
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
+>
 - [yamlFileToArray](#yamlFileToArray)
 
 <br>
@@ -161,14 +163,14 @@ put tAppA["name"]
 
 **Syntax**: `levureAppGetENV()`
 
-**Summary**: Returns an environmental variable stored in the `.env` file.
+**Summary**: Returns the environmental variables stored in the `.env` file.
 
 **Returns**: String
 
 **Description**:
 
 During development you can place an `.env` file alongside the `app.yml` file. The format is
-a key=value pair, one per line. This function will return a key value.
+a key=value pair, one per line. This function will return an array of key/values.
 
 Use the `.env` file to store values you don't want stored in a git repository. For example,
 you should store the `password` used to password protect your application in the `.env` file.
@@ -181,7 +183,8 @@ your application.
 **Examples**:
 ```
 # Assumes your .env file has a PASSWORD=VALUE line in it
-put levureAppGetENV("password") into tPassword
+put levureAppGetENV() into tEnvA
+put tEnvA["PASSWORD"]
 ```
 
 <br>
@@ -763,7 +766,7 @@ The `packager callback stackfiles` property in `app.yml` points to a stack that 
 `finalizePackagedAssets pBuildProfile, pBuildProfile, @xAppA, pAppFolder`,
 `finalizeStandaloneForPlatform pBuildProfile, pPlatform, pAppA, pAppFolder, pFolderSavedIn`,
 `finalizePackageForPlatform pBuildProfile, pPlatform, pAppA, pAppFolder, pOutputFolder`,
-and `packagingComplete pBuildProfile, pOutputFolder` messages.
+and `packagingComplete pBuildProfile, pOutputFolder, pAppA` messages.
 
 The `certificates` > `macos` > `name` property is the name of the certificate that the packager should use to sign your applications on macOS.
 The packager will prefix the certificate with `Developer ID Application:` for apps being distributed outside of the Mac App Store
@@ -898,6 +901,28 @@ If called in the IDE this returns the path where the standalone.livecode stack f
 **Examples**:
 ```
 put levureStandaloneFolder() into tAppFolder
+```
+
+<br>
+
+## <a name="levureStandaloneName"></a>levureStandaloneName
+
+**Type**: function
+
+**Syntax**: `levureStandaloneName()`
+
+**Summary**: Returns the name used for the application executable on the current platform.
+
+**Returns**: Name
+
+**Description**:
+
+The standalone name is the value assigned to the Name in the Standalone Builder with the
+appropriate suffix added (e.g. `.app` for macOS, `.exe` for Windows, and nothing for Linux).
+
+**Examples**:
+```
+put levureStandaloneName() into tAppExecutable
 ```
 
 <br>
