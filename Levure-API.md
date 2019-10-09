@@ -122,8 +122,6 @@ put levureAppFolder() into tAppFolder
 This handler targets the internal array that was created when the app.yml file
 was loaded.
 
-If the property passed in does not exist then an error will be thrown.
-
 **Examples**:
 ```
 put levureAppGet("preferences filename>user>default")
