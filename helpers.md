@@ -32,35 +32,46 @@ name: [Optional helper name. Set the name if this helper can be listed as a depe
 ui:
   - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
+    distribute: [Boolean specifying whether or not to include when packaging]
 libraries:
   - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
     autoload: [set to false if you want the stack loaded into memory but not put in use]
+    distribute: [Boolean specifying whether or not to include when packaging]
 frontscripts:
   - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
     autoload: [set to false if you want the stack loaded into memory but not inserted into front]
+    distribute: [Boolean specifying whether or not to include when packaging]
 backscripts:
   - filename: [relative path to stack file]
     encrypt: [Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
     autoload: [set to false if you want the stack loaded into memory but not inserted into back]
+    distribute: [Boolean specifying whether or not to include when packaging]
 behaviors:
   - filename: [relative path to stack file]
     encrypt: Optional parameter that can override the `encrypt stacks` setting for all stacks in the folder.
+    distribute: [Boolean specifying whether or not to include when packaging]
 externals:
   macos:
     - filename: [relative path to bundle]
       name: [name of external that appears in the externalPackages]
+      distribute: [Boolean specifying whether or not to include when packaging]
   windows:
     - filename: [relative path to dll]
       name: [name of external that appears in the externalPackages]
+      distribute: [Boolean specifying whether or not to include when packaging]
   linux:
     - filename: [relative path to library]
       name: [name of external that appears in the externalPackages]
+      distribute: [Boolean specifying whether or not to include when packaging]
 extensions:
   - filename: [relative path to .lcm file]
     resource folder: [optional relative path to folder containing resources that extension relies on]
     source file: [optional relative path to .lcb file]
+    distribute: [Boolean specifying whether or not to include when packaging]
+    engine version: [See notes below]
+    platform: [Optional. Specify specific platform to use on.]
 distribute: [set to false if the helper should not be packaged for distribution with the application]
 build profiles filter: [comma delimited list of build profiles. If build profile is prefixed with `!` then the helper will not be packaged with that build profile (e.g. '!mac app store'). If the helper is not prefixed with `!` then the helper will be packaged with the build profile (e.g. mac app store). If this property is empty or not defined then the helper is packaged with all build profiles.]
 dependencies: [comma delimited list of helpers that this helper depends on in order to work]
@@ -287,7 +298,7 @@ command finalizePackage pBuildProfile, pOutputFolder
 end finalizePackage
 
 
-command packagingComplete pBuildProfile, pOutputFolder
+command packagingComplete pBuildProfile, pOutputFolder, @xAppA
   ...
 end packagingComplete
 ```
@@ -304,7 +315,35 @@ package folders:
 ```
 
 
+`package files` can be set to a list of files in the helper folder that should be packaged with the finished application.
+
+```
+ui:
+  - filename: my_helper.livecode
+package files:
+  - filename: command_line_tool.exe
+    platform: windows
+```
+
+
 `engine version` can be used with externals and extensions to target specific LC engines. For example, the preferences helper uses an external on macOS in versions of LC < 9.
+
+```
+externals:
+  macos:
+    - filename: preferences.bundle
+      name: Preferences
+      engine version: "<9.0"
+libraries:
+  - filename: preferences.livecodescript
+extensions:
+  - filename: nsuserdefaults.lcm
+    engine version: ">=9.0"
+    platform: macos,ios
+```
+
+
+`platform` can be used with extensions to target specific platforms. Valid values are `macos`, `ios`, `windows`, `linux`, `android`, and `emscripten`.
 
 ```
 externals:
