@@ -4,6 +4,7 @@ To get started with Levure you will need a copy of the LiveCode development envi
 
 * [Get LiveCode](#get-livecode)
 * [Install Git (optional)](#install-git-optional)
+* [Install the Baker's Assistant LiveCode IDE plugin (optional)](#install-the-bakers-assistant-livecode-ide-plugin-optional)
 * [Create a Levure application](#create-a-levure-application)
 
 ## Get LiveCode
@@ -21,6 +22,16 @@ The advantages of using Git to manage your development are:
 2. It allows you to enjoy the proven benefits of version control to manage your application development.
 
 3. It allows you to use GitHub and take advantage of industry standard version control, collaboration, and documentation features.
+
+## Install the Baker's Assistant LiveCode IDE plugin (optional)
+
+The Baker's Assistant IDE plugin helps you browse your Levure application and edit your UI stacks. Visit the Github repo to learn more:
+
+https://github.com/trevordevore/bakers-assistant
+
+Download the latest version from the Releases page:
+
+https://github.com/trevordevore/bakers-assistant/releases
 
 ## Create a Levure application
 
