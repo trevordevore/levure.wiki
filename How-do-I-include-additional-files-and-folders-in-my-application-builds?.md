@@ -41,7 +41,7 @@ IMPORTANT: Do not use the "Copy Files" pane in the LiveCode Standalone Applicati
 * [Include folders in the root of app folder](#include-folders-in-the-root-of-app-folder)
 * [Include specific subfolders in nested folders in app folder](#include-specific-subfolders-in-nested-folders-in-app-folder)
 * [Copy files into the folder where the application is being packaged](#copy-files-into-the-folder-where-the-application-is-being-packaged)
-* [Copy files into the ./Contents/Resources folder of your packaged macOS application](copy-files-into-the---contents-resources-folder-of-your-packaged-macos-application)
+* [Copy files into the ./Contents/Resources folder of your packaged macOS application](copy-files-into-the-contentsresources-folder-of-your-packaged-macos-application)
 
 ## Include files in the root of app folder
 
