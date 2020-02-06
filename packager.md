@@ -63,6 +63,8 @@ build profiles:
         ...
       macos:
         ...
+      macos resources:
+        ...
       windows:
         ...
       linux:
@@ -91,16 +93,24 @@ development:
         - filename: web plugins/sftp
 ```
 
-### Mac App Store
+### Entitlements for Mac App Store or Notarized macOS Apps
 
-An application that has been packaged for the Mac App Store requires an `.entitlements` file. The following snippet copies an entitlement file stored into the packaged application folder when packaging the application using the `mac app store` build profile. The entitlement file is located in a `packager resources/sandbox files/` folder that sites alongside the `app` folder.
+An application that has been packaged for the Mac App Store requires an `.entitlements` file as do some apps that will be notarized. If your application needs to use entitlements then you can tell Levure to copy an entitlements file into the proper location. The following snippet uses the `macos resources` section to copy an entitlement file from the `packager resources` folder into the packaged application's `./Contents/Resources` folder. The entitlement file is located in a `packager resources/sandbox files/` folder that sites alongside the `app` folder. 
 
 ```
 build profiles:
   mac app store:
+    platform filter: macos
     copy files:
+      macos resources:
       - filename: ../packager resources/sandbox files/My App.entitlements
 ```
+
+*Note:* When Levure finds an .entitlements file in the Resources folder that has the same name as the application then it will include the file when code signing the application.
+
+If you need to sign an executable included with your application's `app` folder using an entitlements file then just place an `.entitlements` file that has the same name as the executable alongside the executable. As along as the executable and the entitlements file are included in the packaged application Levure will will use the entitlements file to sign the executable during the packaging process.
+
+Note: Make sure your executable has the executable bit set otherwise the Levure packager script won't sign the file. You can use `chmod 755 `/path/to/file` to set the bit.
 
 ### copy files section
 
