@@ -35,17 +35,19 @@
 - [levureReloadRegisteredKey](#levureReloadRegisteredKey)
 >
 - [levureRunApplication](#levureRunApplication)
+- [levureSetApplicationFont](#levureSetApplicationFont)
+- [levureSetApplicationFontSize](#levureSetApplicationFontSize)
 - [levureShutdownApplication](#levureShutdownApplication)
 - [levureStandaloneFilename](#levureStandaloneFilename)
+>
 - [levureStandaloneFolder](#levureStandaloneFolder)
 - [levureStandaloneName](#levureStandaloneName)
->
 - [levureStandaloneStackName](#levureStandaloneStackName)
 - [levureTestApplicationInSimulator](#levureTestApplicationInSimulator)
 - [levureVersion](#levureVersion)
+>
 - [packagerDidFinishBuildingStandaloneForTesting](#packagerDidFinishBuildingStandaloneForTesting)
 - [packagerDidFinishPackagingApplication](#packagerDidFinishPackagingApplication)
->
 - [yamlFileToArray](#yamlFileToArray)
 
 <br>
@@ -841,6 +843,42 @@ by reference in the handler definition.
 
 This handler is called "in time" during the startup sequence. You will not call this handler
 in your code.
+
+<br>
+
+## <a name="levureSetApplicationFont"></a>levureSetApplicationFont
+
+**Type**: command
+
+**Syntax**: `levureSetApplicationFont <pFont>`
+
+**Summary**: Sets the default font that all open stacks will inherit.
+
+**Returns**: nothing
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pFont` |  The font to assign to the `textFont` property. |
+
+<br>
+
+## <a name="levureSetApplicationFontSize"></a>levureSetApplicationFontSize
+
+**Type**: command
+
+**Syntax**: `levureSetApplicationFontSize <pSize>`
+
+**Summary**: Sets the default font size that all open stacks will inherit.
+
+**Returns**: nothing
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pSize` |  The value to assign to the `textSize` of the stack. |
 
 <br>
 
