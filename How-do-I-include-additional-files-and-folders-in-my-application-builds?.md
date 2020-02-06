@@ -9,6 +9,7 @@ build profiles:
       package folder:
       all platforms:
       macos:
+      macos resources:
       windows:
       linux:
       ios:
@@ -40,6 +41,7 @@ IMPORTANT: Do not use the "Copy Files" pane in the LiveCode Standalone Applicati
 * [Include folders in the root of app folder](#include-folders-in-the-root-of-app-folder)
 * [Include specific subfolders in nested folders in app folder](#include-specific-subfolders-in-nested-folders-in-app-folder)
 * [Copy files into the folder where the application is being packaged](#copy-files-into-the-folder-where-the-application-is-being-packaged)
+* [Copy files into the ./Contents/Resources folder of your packaged macOS application](copy-files-into-the---contents-resources-folder-of-your-packaged-macos-application)
 
 ## Include files in the root of app folder
 
@@ -62,6 +64,7 @@ build profiles:
         - filename: ./file_to_copy_1.ext
         - filename: ./file_to_copy_2.ext
       macos:
+      macos resources:
       windows:
       linux:
       ios:
@@ -76,6 +79,7 @@ build profiles:
     copy files:
       all platforms:
       macos:
+      macos resources:
       windows:
       linux:
       ios:
@@ -110,6 +114,7 @@ build profiles:
         - filename: ./nested_folder_2/sub_folder/file_to_copy_2.ext
           destination: ./nested_folder_2/sub_folder
       macos:
+      macos resources:
       windows:
       linux:
       ios:
@@ -137,6 +142,7 @@ build profiles:
         - filename: ./folder_to_copy_1
         - filename: ./folder_to_copy_2
       macos:
+      macos resources:
       windows:
       linux:
       ios:
@@ -168,6 +174,7 @@ build profiles:
         - filename: ./nested_folder/sub_folder_to_copy_2
           destination: ./nested_folder
       macos:
+      macos resources:
       windows:
       linux:
       ios:
@@ -202,4 +209,35 @@ build profiles:
         - filename: ../build files/MyApp.iss
 ```
 
-The above example copies files for buildling a Windows installer using Inno Setup.
+The above example copies files for building a Windows installer using Inno Setup.
+
+## Copy files into the ./Contents/Resources folder of your packaged macOS application
+
+When packaging an application for macOS you may need to add files to the `./Contents/Resources` folder of the app. Entitlement files used for code signing an app that will be notarized or submitted to the Mac App Store are good examples.
+
+To copy specific files stored outside of the `app` folder into the `./Contents/Resources` folder of the packaged application...
+
+- :open_file_folder: myapp
+  - :open_file_folder: app
+    - app.yml
+    - app.livecodescript
+    - standalone.livecode
+  - :open_file_folder: build files
+    - MyApp.entitlements
+
+...put this in the `copy files` section in `app.yml`:
+
+```
+build profiles:
+  all profiles:
+    copy files:
+      macos:
+      macos resources:
+        - filename: ../build files/MyApp.entitlements
+      windows:
+      linux:
+      ios:
+      android:
+```
+
+Note: When Levure finds an `.entitlements` file in the `Resources` folder that has the same name as the application then it will include the file when code signing the application.
