@@ -110,7 +110,7 @@ build profiles:
 
 If you need to sign an executable included with your application's `app` folder using an entitlements file then just place an `.entitlements` file that has the same name as the executable alongside the executable. As along as the executable and the entitlements file are included in the packaged application Levure will will use the entitlements file to sign the executable during the packaging process.
 
-**Note:** Make sure your executable has the executable bit set otherwise the Levure packager script won't sign the file. You can use `chmod 755 `/path/to/file` to set the bit.
+**Note:** Make sure your executable has the executable bit set otherwise the Levure packager script won't sign the file. You can use `chmod 755 /path/to/file` to set the bit.
 
 ### copy files section
 
