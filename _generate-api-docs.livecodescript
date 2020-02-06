@@ -1,6 +1,19 @@
 script "levureGenerateDocs"
-# To generate API docs open this stack in the LiveCode IDE and run the following script:
-# dispatch "generateDocs" to stack "levuregeneratedocs"
+/*
+To generate API docs open this stack in the LiveCode IDE and run the following script:
+
+```
+dispatch "generateDocs" to stack "levuregeneratedocs"
+```
+
+The script expects to find the levure repo alongside this repo. It does the following:
+
+1. Extracts the API docs from the ./levure/framework/levure.livecodescript file.
+2. For each helper the API docs are extracted from the ./levure/framework/helpers/HELPER files
+   and combined with the current contents of the ./levure.wiki/helpers/HELPER.md file. The reason
+   for this is that it allows contributors to update the instructions using the wiki.
+
+*/
 command generateDocs
   local tRootFolder, tDocFolder
 
@@ -23,12 +36,12 @@ end generateDocs
 
 command generateDocsForFile pFilename, @rContent, @rHandlerLinks
   local tScript
-  
+
   if pFilename is empty then
     answer file "Select file"
     put it into pFilename
   end if
-  
+
   if pFilename is not empty then
     put textDecode(url ("binfile:" & pFilename), "utf8") into tScript
     _extractDocs pFilename, tScript, rContent, rHandlerLinks
@@ -36,13 +49,13 @@ command generateDocsForFile pFilename, @rContent, @rHandlerLinks
     delete the last char of rHandlerLinks
     if the last char of rHandlerLinks is ">" then delete the last char of rHandlerLinks
   end if
-    
+
   return empty
 end generateDocsForFile
 
 
 command generateLevureAPIDocs pRootFolder, pDocFolder
-  local tFilename, tHandlerLinks, tContent
+  local tFilename, tHandlerLinks, tContent, tScript
 
   put pRootFolder & "/framework/levure.livecodescript" into tFilename
   put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
