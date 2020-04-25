@@ -5,6 +5,7 @@ This page contains links to 3rd party Helpers that are not included with Levure 
 - [Inno Setup](https://github.com/trevordevore/levurehelper-inno_setup) – A helper for creating Inno Setup .iss files when packaging your Levure application.
 - [macOS Notary](https://github.com/trevordevore/levurehelper-macos_notary) – A helper for notarizing a DMG file when packaging your Levure application.
 - [Mikey's Error Handler](https://github.com/macMikey/mikeys-error-handler) – Replaces LiveCode's error dialog.  Carries its own error list so it also works on mobile.
+- [Spell Checker](https://github.com/trevordevore/spell_checker) - a helper which adds spell checking capabilities. Uses the built-in spell checker on macOS and Hunspell on other platforms.
 - [Sandbox](https://github.com/trevordevore/levurehelper-sandbox) - A helper that provides access to files across app sessions in the macOS sandbox.
 - [SQL Yoga](https://github.com/trevordevore/sql-yoga) - An advanced database library.
 - DataView
