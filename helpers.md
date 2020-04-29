@@ -15,6 +15,8 @@ Helpers consist of a folder with a `helper.yml` file in it. The `helper.yml` fil
 - behaviors
 - externals
 - extensions
+- package files
+- package folders
 
 In addition to the above components, a helper can specify that additional keys in the `app.yml` file are processed a certain way. The helper can also register a stack so that it will receive callback messages when an application is being packaged. The following two keys are available:
 
@@ -71,6 +73,18 @@ extensions:
     source file: [optional relative path to .lcb file]
     distribute: [Boolean specifying whether or not to include when packaging]
     engine version: [See notes below]
+    platform: [Optional. Specify specific platform to use on.]
+    code: [List of libararies that the extension needs. If it is for a single platform you can specify the extension. If same file is available for multiple platforms just put the file name without the extension.]
+      - libhunspell.dll # Example of a Windows dll
+      - libtidy # Levure will use appropriate extension for platform (.so, .dll, or .dylib)
+package files:
+  - filename: [relative path to file in helper folder]
+    destination: [Folders are copied to helper folder by default. Set to `./Externals` if your helper has a .dll, .so, .dylib, etc. that must be added to the `./Externals` folder that sits alongside the LiveCode engine when a standalone is built.]
+    platform: [Optional. Specify specific platform to use on.]
+    architecture: [32 or 64 bit [optional]
+package folders:
+  - filename: behaviors
+    desintation: [Folders are copied to helper folder by default. Set to `./Externals` if your helper uses a .framework that must be added to the `./Externals` folder that sits alongside the LiveCode engine when a standalone is built.]
     platform: [Optional. Specify specific platform to use on.]
 distribute: [set to false if the helper should not be packaged for distribution with the application]
 build profiles filter: [comma delimited list of build profiles. If build profile is prefixed with `!` then the helper will not be packaged with that build profile (e.g. '!mac app store'). If the helper is not prefixed with `!` then the helper will be packaged with the build profile (e.g. mac app store). If this property is empty or not defined then the helper is packaged with all build profiles.]
