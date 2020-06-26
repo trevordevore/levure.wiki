@@ -1,13 +1,18 @@
+Behaviors are stacks (binary or script-only) that add features to other stacks or objects, but *only if they are specifically used by that other stack or object*.  Unlike *libraries*, *behaviors* are not inserted into the message path for your application.
+
+An example of a behavior is a stack that causes a button to flash when you click on it.  Only the buttons that use the behavior will flash when clicked.
+
 The `behaviors` folder in [your app folder](Your-App-Folder) is where you store behavior stacks for your application. Behavior stacks can be script-only stacks or binary stacks.
 
-When a behavior stack is loaded into memory the `LoadBehavior` message is dispatched to it. This enables a script-only stack to set its own behavior which makes it possible to chain behaviors. The `LoadBehavior` is dispatched after all behaviors in the `behaviors` folder and helpers have been loaded so you can count on other behavior stacks in that folder or helpers being available in memory.
+You can chain behaviors together in Levure - one behavior can use another behavior which can use another behavior, etc.  The `LoadBehavior` is dispatched after all behaviors in the `behaviors` folder and all helpers have been loaded.
 
-Note that script-only behavior stacks tied to specific objects in your user interface (UI) stacks do not go into this `behaviors` folder. They will go into `behaviors` folders within the UI stack folders in the `ui` folder, as documented [here](ui).
+***Note:*** Script-only behavior stacks tied to specific objects in your user interface (UI) stacks do not go into this `behaviors` folder. They will go into `behaviors` folders within the UI stack folders in the `ui` folder, as documented [here](ui).
 
 ## Contents
 
 * [Adding behaviors](#adding-behaviors)
 * [The behaviors section in app.yml](#the-behaviors-section-in-appyml)
+* [Using *loadBehavior* to chain behaviors](#loadBehavior-Example)
 
 ## Adding behaviors
 
@@ -66,3 +71,26 @@ behaviors:
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
 
 ```
+
+## loadBehavior Example
+In the `behaviors` folder, there is a script-only stack `behavior1.livecodescript`.  Its contents are
+```
+script "behavior1"
+on loadBehavior
+   set the behavior of this stack to the long id of stack "behavior2"
+end loadBehavior
+```
+
+... and another stack called `behavior2.livecodescript`.  Its contents are
+```
+script "behavior2"
+on loadBehavior
+   set the behavior of this stack to the long id of stack "behavior3"
+end loadBehavior
+
+on hello
+   answer "hello"
+end hello
+```
+
+You have now chained the behaviors together.  If `behavior1` receives a message that it does not handle (such as `hello`), it will be passed to `behavior2`.  If `behavior2` does not handle the message, it will be passed to `behavior3`.
