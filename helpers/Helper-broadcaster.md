@@ -30,7 +30,7 @@ Assuming your app is using the Broadcaster helper, each time `prefsSetPref` is c
 
 ```
 # pKey is the preference key that was modified.
-broadcasterBroadcast "prefs", pKey, pKey
+broadcasterBroadcast "prefs", pKey, pValue
 ```
 
 With that in mind your application can ask to be notified whenever a specific preference key is updated.
