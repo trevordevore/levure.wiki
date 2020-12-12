@@ -27,7 +27,7 @@ To add the File System helper to your application add it under the `helpers` sec
 
 helpers:
   - folder: ./helpers
-  - filename: "[[FRAMEWORK]]/helpers/files_and_urls"
+  - filename: "[[FRAMEWORK]]/helpers/file_system"
 ```
 
 ## Configuration
