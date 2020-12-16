@@ -19,6 +19,15 @@ To build standalone for testing do the following:
    levureBuildStandalonesForTesting
    ```
 
+Please note:  if your application uses a Livecode external such as the web browser widget, you should manually include these in your standalone by:
+
+1. Open the standalone.livecode stack
+2. Select Standalone application settings from the File menu
+3. Choose "Select inclusions for the standalone application from the radio button list on General tab
+4. Select the required inclusions in the inclusions tab by enabling checkboxes.
+
+If you fail to include required externals it is possible that your standalone app may launch and immediately exit on startup, for example when your application code attempts to load a widget that requires a missing external.
+
 ## Testing in a simulator
 
 To test your application in the Android or iOS simulator do the following:
