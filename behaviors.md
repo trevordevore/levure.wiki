@@ -10,11 +10,12 @@ You can chain behaviors together in Levure - one behavior can use another behavi
 
 ## Contents
 
-* [Adding behaviors](#adding-behaviors)
+* [Adding behaviors to your application](#adding-behaviors-to-your-application)
 * [The behaviors section in app.yml](#the-behaviors-section-in-appyml)
+* [Assigning a behavior](#assigning-a-behavior)
 * [Using *loadBehavior* to chain behaviors](#loadBehavior-Example)
 
-## Adding behaviors
+## Adding behaviors to your application
 
 To add a behavior to your application simply add the stack or script-only stack to the `behaviors` folder. The next time you [load your application](Loading-an-Application-in-the-LiveCode-IDE) in the LiveCode IDE all stacks in the `behaviors` folder will be loaded into memory and available globally for use as behaviors.
 
@@ -70,6 +71,31 @@ behaviors:
   - folder: [relative path to a folder containing behavior stack files]
     encrypt: true|false [optional parameter that can override the `encrypt stacks` setting for all stacks in the folder]
 
+```
+
+## Assigning a behavior
+Assign a behavior using the `with behavior` keyword on the `script` line of a script-only stack.
+### Example:
+In your *behaviors* folder you have a stack *flash.livecodescript*:
+```livecode
+script "flash"
+on flash
+   doSomething
+end flash
+```
+
+Assume that you have a script-only stack called *button1 behavior* that contains the behavior for *button1*.
+```livecode
+script "button1 behavior"
+```
+
+You assign the *flash* behavior by adding `with behavior "flash"` to the `script` line:
+```livecode
+script "button1 behavior" with behavior "flash"
+on mouseUp
+   flash
+   answer "in mouseUp"
+end mouseUp
 ```
 
 ## loadBehavior Example
