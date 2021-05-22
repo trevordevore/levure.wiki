@@ -467,7 +467,7 @@ end if
 
 **Syntax**: `levureBuildStandalonesForTesting `
 
-**Summary**: Builds a standalone that loads all of your development files when launched.
+**Summary**: (Desktop apps only) Builds a standalone that loads all of your development files when launched.
 
 **Returns**: Error message
 
