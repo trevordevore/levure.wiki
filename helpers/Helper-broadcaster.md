@@ -1,4 +1,4 @@
-The `Broadcaster` helper adds messaging APIs to your application. Objects within an aplication can register to be notified when certain events within the application occur. When an event of a certain kind is broadcast then all listeners are notified. There are two reasons you might want to use the Broadcaster helepr in your application:
+The `Broadcaster` helper adds messaging APIs to your application. Objects within an application can register to be notified when certain events within the application occur. When an event of a certain kind is broadcast then all listeners are notified. There are two reasons you might want to use the Broadcaster helper in your application:
 
 - So the broadcaster doesn't need to know in advance who the listeners are.
 - So multiple objects can respond to a message that is being broadcast.
@@ -22,9 +22,9 @@ helpers:
 
 ## Using the Broadcaster API
 
-The Broadcaster API provides a means whereby intersted controls (e.g. stacks, cards, buttons, etc.) can be notified when a specific event occurs. The event that generates a broadcast is not interested in who is listening. It simply broadcasts a message. Controls that have registered for a specific event will be sent a message when the event occurs.
+The Broadcaster API provides a means whereby interested controls (e.g. stacks, cards, buttons, etc.) can be notified when a specific event occurs. The event that generates a broadcast is not interested in who is listening. It simply broadcasts a message. Controls that have registered for a specific event will be sent a message when the event occurs.
 
-To illustrate how this helper can be used consider preferences in an application. An application typically has a preferences window where settings can be modified. Each time a preference that affects your appliction's user interface your code must make that update. The code that allows the user to change a preference should not have to know about all of the controls that might change, however. This is where broadcasting comes in. The `Preferences` helper uses the broadcaster APIs which means you can register to be notified whenever "prefs" are updated.
+To illustrate how this helper can be used consider preferences in an application. An application typically has a preferences window where settings can be modified. Each time a preference that affects your application's user interface changes, your code must make that update. The code that allows the user to change a preference should not have to know about all of the controls that might change, however. This is where broadcasting comes in. The `Preferences` helper uses the broadcaster APIs which means you can register to be notified whenever "prefs" are updated.
 
 Assuming your app is using the Broadcaster helper, each time `prefsSetPref` is called the following broadcaster API call is made:
 
@@ -54,7 +54,7 @@ command UpdateUIWithDefaultTextSize pPreferenceKey
   # as the first parameter.
   put prefsGetPref(pPreferenceKey) into tNewValue
 
-  # Use tNewValue ot update the UI
+  # Use tNewValue to update the UI
   ...
 end UpdateUIWithDefaultTextSize
 ```
@@ -201,7 +201,7 @@ put tText
 
 **Description**:
 
-Broadcasts are separated into different catgories. For example, the Preferences helper uses the `prefs` category when
+Broadcasts are separated into different categories. For example, the Preferences helper uses the `prefs` category when
 broadcasting messages. Broadcasts generated from your app might use the `app` category. Categories are simply a means of organizing broadcasts
 based on who is generating the broadcast.
 
